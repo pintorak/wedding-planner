@@ -1121,7 +1121,7 @@
         sectionText: "พื้นที่สำหรับจัดการทุกรายละเอียดของวันสำคัญ",
         checklistDesc: "รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน",
         budgetDesc: "วางแผนงบประมาณและติดตามค่าใช้จ่าย",
-        timelineDesc: "กำหนดการเตรียมงานและตารางวันแต่งงาน",
+        timelineDesc: "กำหนดเวลาและกิจกรรมในวันแต่งงาน",
         vendorDesc: "รวบรวมข้อมูลผู้ให้บริการและการจอง",
         workspaceWelcome: "พื้นที่วางแผนงานแต่งงานของคุณ",
         modalSubtitle: "เริ่มต้นวางแผนวันสำคัญของคุณ",
@@ -1146,7 +1146,7 @@
         sectionText: "A considered space for every detail of your special day.",
         checklistDesc: "Keep track of everything you need to prepare.",
         budgetDesc: "Plan your budget and track expenses.",
-        timelineDesc: "Organize your planning dates and wedding-day schedule.",
+        timelineDesc: "Create a schedule of activities for your wedding day.",
         vendorDesc: "Keep your wedding vendor information in one place.",
         workspaceWelcome: "Your private wedding planning space",
         modalSubtitle: "YOUR WEDDING JOURNEY BEGINS HERE",
@@ -2519,6 +2519,7 @@ function applyLanguage() {
     window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();});
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
+      document.getElementById("timelineView").style.display = "none";
       if (currentUser && currentWorkspace) {
         document.getElementById("homeView").style.display = "none";
         document.getElementById("workspaceView").style.display = "block";
@@ -3101,6 +3102,7 @@ async function saveWeddingDate(){
 
       document.getElementById("workspaceView").style.display = "none";
       document.getElementById("checklistView").style.display = "none";
+      document.getElementById("timelineView").style.display = "none";
       document.getElementById("loadingView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
 
@@ -3176,6 +3178,7 @@ async function saveWeddingDate(){
         currentWorkspace = null;
 
         document.getElementById("workspaceView").style.display = "none";
+        document.getElementById("timelineView").style.display = "none";
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
 
