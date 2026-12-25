@@ -910,7 +910,7 @@
       <button class="text-button" id="loginOpenBtn" onclick="openAuth('login')" data-i18n="login">
         เข้าสู่ระบบ
       </button>
-      <button class="logout-button" id="settingsBtn" onclick="showSettingsNotice()" style="display:none;" data-i18n="settings">
+      <button class="logout-button" id="settingsBtn" onclick="openSettings()" style="display:none;" data-i18n="settings">
         ตั้งค่า
       </button>
       <button class="logout-button" id="logoutBtn" onclick="logout()" style="display:none;" data-i18n="logout">
@@ -1142,6 +1142,37 @@
     </section>
   </section>
 
+  <section id="settingsView" class="module-view">
+    <div class="module-header">
+      <div>
+        <div class="eyebrow" id="settingsEyebrow">PREFERENCES</div>
+        <h1 class="module-title" id="settingsTitle">Settings</h1>
+        <p class="module-subtitle" id="settingsSubtitle">จัดการการตั้งค่าบัญชีและพื้นที่งานแต่งงาน</p>
+      </div>
+      <button type="button" class="secondary-button" onclick="openWorkspaceHome()" id="settingsBackBtn">← กลับไปหน้า My Wedding</button>
+    </div>
+    <section class="wedding-reminder-panel">
+      <div class="eyebrow" id="settingsAccountEyebrow">ACCOUNT</div>
+      <h2 id="settingsAccountTitle">ข้อมูลบัญชี</h2>
+      <p id="settingsAccountDescription">อีเมลที่ใช้เข้าสู่ระบบ</p>
+      <div class="form-field" style="max-width:520px;margin:18px 0 0">
+        <label id="settingsEmailLabel" for="settingsAccountEmail">อีเมล</label>
+        <input id="settingsAccountEmail" type="email" readonly style="width:100%;height:45px;border:1px solid var(--line);background:var(--white);padding:0 13px;color:var(--brown)">
+      </div>
+    </section>
+    <section class="wedding-reminder-panel">
+      <div class="eyebrow" id="settingsLanguageEyebrow">LANGUAGE</div>
+      <h2 id="settingsLanguageTitle">Language</h2>
+      <p id="settingsLanguageDescription">Choose the language used on the website</p>
+      <div class="form-field" style="max-width:300px;margin:18px 0 0">
+        <label id="settingsLanguageLabel" for="settingsLanguageSelect">Website language</label>
+        <select id="settingsLanguageSelect" style="width:100%;height:45px;border:1px solid var(--line);background:var(--white);padding:0 13px;color:var(--brown)">
+          <option value="th">ภาษาไทย</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </section>
+  </section>
 
   <section id="checklistView" class="module-view">
     <div class="module-header"><div><div class="eyebrow" id="checklistEyebrow">YOUR WEDDING, STEP BY STEP</div><h1 class="module-title">Wedding Checklist</h1><div class="module-subtitle" id="checklistSubtitle">จัดการรายการเตรียมงานและติดตามความคืบหน้าในที่เดียว</div></div>
@@ -2716,16 +2747,19 @@ function applyLanguage() {
  document.getElementById("loadingView").textContent=t("loading");
  document.getElementById("loginOpenBtn").textContent=t("login");
  const logoutButton=document.getElementById("logoutBtn");if(logoutButton)logoutButton.textContent=t("logout");
- const settingsButton=document.getElementById("settingsBtn");if(settingsButton)settingsButton.textContent=document.getElementById("languageSelect").value==="th"?"ตั้งค่า":document.getElementById("languageSelect").value==="ko"?"설정":"Settings";
+ const settingsButton=document.getElementById("settingsBtn");if(settingsButton)settingsButton.textContent=document.getElementById("languageSelect").value==="th"?"ตั้งค่า":"Settings";
+ const settingsLang=document.getElementById("settingsLanguageSelect");if(settingsLang&&settingsLang.value!==document.getElementById("languageSelect").value)settingsLang.value=document.getElementById("languageSelect").value;
+ const settingsText={th:{eyebrow:"การตั้งค่า",title:"ตั้งค่า",subtitle:"จัดการการตั้งค่าบัญชีและพื้นที่งานแต่งงาน",back:"← กลับไปหน้า My Wedding",accountEyebrow:"บัญชีผู้ใช้",accountTitle:"ข้อมูลบัญชี",accountDescription:"อีเมลที่ใช้เข้าสู่ระบบ",email:"อีเมล",languageEyebrow:"ภาษา",languageTitle:"ภาษา",languageDescription:"เลือกภาษาที่ต้องการใช้ในเว็บไซต์",languageLabel:"ภาษาเว็บไซต์"},en:{eyebrow:"PREFERENCES",title:"Settings",subtitle:"Manage your account and wedding workspace preferences",back:"← Back to My Wedding",accountEyebrow:"ACCOUNT",accountTitle:"Account information",accountDescription:"Email address used to sign in",email:"Email address",languageEyebrow:"LANGUAGE",languageTitle:"Language",languageDescription:"Choose the language used on the website",languageLabel:"Website language"}};
+ const st=settingsText[document.getElementById("languageSelect").value]||settingsText.th;
+ [["settingsEyebrow","eyebrow"],["settingsTitle","title"],["settingsSubtitle","subtitle"],["settingsBackBtn","back"],["settingsAccountEyebrow","accountEyebrow"],["settingsAccountTitle","accountTitle"],["settingsAccountDescription","accountDescription"],["settingsEmailLabel","email"],["settingsLanguageEyebrow","languageEyebrow"],["settingsLanguageTitle","languageTitle"],["settingsLanguageDescription","languageDescription"],["settingsLanguageLabel","languageLabel"]].forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=st[key];});
  document.getElementById("submitBtn").textContent=currentTab==="signup"?t("signup"):t("login");
 }
 
     document.getElementById("languageSelect").addEventListener("change", applyLanguage);
+    document.getElementById("settingsLanguageSelect").addEventListener("change",function(){document.getElementById("languageSelect").value=this.value;applyLanguage();});
 
-    function showSettingsNotice() {
-      const lang=document.getElementById("languageSelect").value;
-      alert(lang==="th"?"หน้า Settings กำลังอยู่ระหว่างพัฒนา":lang==="ko"?"설정 페이지를 준비 중입니다.":"The Settings page is coming soon.");
-    }
+    function openSettings(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#settings")history.pushState({appView:"settings"},"","#settings");const email=document.getElementById("settingsAccountEmail");if(email)email.value=currentUser.email||"";showAppView("settings");applyGlobalUiLanguage();}
+    function openWorkspaceHome(){if(location.hash!=="#workspace")history.pushState({appView:"workspace"},"","#workspace");showAppView("workspace");if(currentUser&&currentWorkspace)refreshWeddingProgress();}
 
     function openAuth(tab) {
       document.getElementById("authModal").classList.add("show");
@@ -2737,9 +2771,10 @@ function applyLanguage() {
       setMessage("");
     }
 
-    function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView","vendorView","afterWeddingView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="afterWedding"?"afterWeddingView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
-    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":location.hash==="#after-wedding"?"afterWedding":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();if(view==="afterWedding"&&currentUser&&currentWorkspace)refreshAfterWedding();if(view==="workspace"&&currentUser&&currentWorkspace)refreshWeddingProgress();});
+    function showAppView(view){["homeView","workspaceView","settingsView","checklistView","budgetView","timelineView","vendorView","afterWeddingView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="settings"?"settingsView":view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="afterWedding"?"afterWeddingView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
+    window.addEventListener("popstate",()=>{const view=location.hash==="#settings"?"settings":location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":location.hash==="#after-wedding"?"afterWedding":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();if(view==="afterWedding"&&currentUser&&currentWorkspace)refreshAfterWedding();if(view==="workspace"&&currentUser&&currentWorkspace)refreshWeddingProgress();});
     function showHome() {
+      document.getElementById("settingsView").style.display = "none";
       document.getElementById("checklistView").style.display = "none";
       if (currentUser && currentWorkspace) {
         document.getElementById("homeView").style.display = "none";
