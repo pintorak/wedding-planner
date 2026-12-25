@@ -2636,11 +2636,16 @@ function applyLanguage() {
         renderWeddingDate();
 
         document.getElementById("loadingView").style.display = "none";
-        if (location.hash === "#checklist") {
-          showAppView("checklist");
-          await refreshChecklist();
-        } else {
-          document.getElementById("workspaceView").style.display = "block";
+        const savedView = location.hash === "#checklist" ? "checklist"
+          : location.hash === "#budget" ? "budget"
+          : location.hash === "#timeline" ? "timeline"
+          : "workspace";
+        showAppView(savedView);
+        if (savedView === "checklist") await refreshChecklist();
+        if (savedView === "budget") await refreshBudget();
+        if (savedView === "timeline") {
+          applyTimelineLanguage();
+          await refreshTimeline();
         }
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
