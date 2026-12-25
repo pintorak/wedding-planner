@@ -1631,11 +1631,11 @@
       const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,due_date").eq("workspace_id",currentWorkspace.id).eq("is_completed",false).not("due_date","is",null).lte("due_date",iso(horizon)).order("due_date",{ascending:true}).limit(5);
       if(error){panel.textContent="โหลดการแจ้งเตือนไม่สำเร็จ: "+error.message;return;}
       const rows=data||[];
-      intro.textContent="รายการที่ใกล้ถึงกำหนดหรือเลยกำหนดแล้ว (แสดงสูงสุด 5 รายการ)";
-      if(!rows.length){panel.innerHTML='<div class="wedding-reminder-empty">ตอนนี้ยังไม่มีรายการที่ใกล้ถึงกำหนด ลองตรวจสอบรายการใน Wedding Checklist ได้เลย</div>';return;}
+      intro.textContent="รายการที่ควรเริ่มทำตอนนี้หรือใกล้ถึงกำหนด (แสดงสูงสุด 5 รายการ)";
+      if(!rows.length){panel.innerHTML='<div class="wedding-reminder-empty">ตอนนี้ยังไม่มีรายการที่ต้องรีบดำเนินการ ลองตรวจสอบรายการใน Wedding Checklist ได้เลย</div>';return;}
       panel.innerHTML=rows.map(item=>{
         const due=new Date(item.due_date+"T00:00:00");const diff=Math.round((due-today)/86400000);
-        const status=diff<0?"เลยกำหนด "+Math.abs(diff)+" วัน":diff===0?"ครบกำหนดวันนี้":"อีก "+diff+" วัน";
+        const status=diff<0?"ควรเริ่มดำเนินการ":diff===0?"ครบกำหนดวันนี้":"อีก "+diff+" วัน";
         return '<div class="wedding-reminder-item"><span>'+escapeChecklistText(item.title)+'</span><small>'+escapeChecklistText(status)+'</small></div>';
       }).join("");
     }
