@@ -891,9 +891,9 @@
 
   <section id="workspaceView" class="workspace-view">
     <div class="workspace-top">
-      <div class="eyebrow">YOUR PRIVATE SPACE</div>
+      <div class="eyebrow" id="workspaceEyebrow">YOUR PRIVATE SPACE</div>
       <h1 id="workspaceTitle">My Wedding</h1>
-      <p data-i18n="workspaceWelcome">พื้นที่วางแผนงานแต่งงานของคุณ</p>
+      <p id="workspaceWelcomeText" data-i18n="workspaceWelcome">พื้นที่วางแผนงานแต่งงานของคุณ</p>
     </div>
 
     <section class="wedding-date-panel" aria-label="Wedding date">
@@ -903,7 +903,7 @@
         <p id="weddingDateDescription">ตั้งวันแต่งงานเพื่อให้ระบบช่วยจัดลำดับสิ่งที่ควรเตรียม</p>
         <div class="wedding-date-actions">
           <input type="date" id="weddingDateInput" aria-label="Wedding date">
-          <button type="button" onclick="saveWeddingDate()">บันทึกวันแต่งงาน</button>
+          <button type="button" id="weddingDateSaveBtn" onclick="saveWeddingDate()">บันทึกวันแต่งงาน</button>
         </div>
         <div class="wedding-date-message" id="weddingDateMessage"></div>
       </div>
@@ -915,7 +915,7 @@
 
     <section class="wedding-reminder-panel" id="weddingReminderPanel">
       <div class="eyebrow">YOUR NEXT STEPS</div>
-      <h2>สิ่งที่ควรเตรียมต่อไป</h2>
+      <h2 id="weddingReminderHeading">สิ่งที่ควรเตรียมต่อไป</h2>
       <p id="weddingReminderIntro">ระบบจะช่วยเตือนตามระยะเวลาก่อนถึงวันแต่งงาน</p>
       <div id="weddingReminderList" class="wedding-reminder-list">กำลังตรวจสอบรายการ...</div>
     </section>
@@ -979,10 +979,10 @@
     <div class="checklist-list" id="checklistList"></div>
   </section>
   <section id="budgetView" class="module-view">
-    <div class="module-header"><div><div class="eyebrow">YOUR WEDDING FINANCES</div><h1 class="module-title">Wedding Budget</h1><div class="module-subtitle">สรุปค่าใช้จ่ายจากข้อมูลใน Wedding Checklist โดยอัตโนมัติ ไม่ต้องกรอกซ้ำ</div></div><button class="secondary-button" type="button" onclick="backFromBudget()">← กลับไปหน้าหลัก</button></div>
-    <div class="budget-summary-grid"><article class="budget-summary-card"><span>ยอดประเมิน</span><strong id="budgetEstimated">฿0</strong></article><article class="budget-summary-card"><span>ค่าใช้จ่ายจริง</span><strong id="budgetActual">฿0</strong></article><article class="budget-summary-card"><span>จ่ายแล้ว</span><strong id="budgetPaid">฿0</strong></article><article class="budget-summary-card"><span>ยอดค้างชำระ</span><strong id="budgetOutstanding">฿0</strong></article></div>
-    <div class="budget-content-grid"><section class="budget-panel"><div class="eyebrow">EXPENSE BREAKDOWN</div><h2>สัดส่วนค่าใช้จ่าย</h2><div id="budgetDonut" class="budget-donut-wrap"><div class="budget-donut"><div><strong id="budgetDonutTotal">฿0</strong><span>ค่าใช้จ่ายจริง</span></div></div></div><div id="budgetLegend" class="budget-legend"></div></section><section class="budget-panel"><div class="eyebrow">PAYMENT OVERVIEW</div><h2>รายการค่าใช้จ่าย</h2><div id="budgetExpenseList" class="budget-expense-list"><div class="checklist-empty">กำลังโหลดข้อมูล...</div></div></section></div>
-    <p class="budget-footnote">ต้องการเพิ่มหรือแก้ไขค่าใช้จ่าย ให้เข้าไปที่ Wedding Checklist แล้วแก้ไขรายการนั้น ข้อมูลจะอัปเดตที่หน้านี้อัตโนมัติ</p>
+    <div class="module-header"><div><div class="eyebrow">YOUR WEDDING FINANCES</div><h1 class="module-title">Wedding Budget</h1><div class="module-subtitle" id="budgetSubtitle">สรุปค่าใช้จ่ายจากข้อมูลใน Wedding Checklist โดยอัตโนมัติ ไม่ต้องกรอกซ้ำ</div></div><button class="secondary-button" id="budgetBackBtn" type="button" onclick="backFromBudget()">← กลับไปหน้าหลัก</button></div>
+    <div class="budget-summary-grid"><article class="budget-summary-card"><span id="budgetLabelEstimated">ยอดประเมิน</span><strong id="budgetEstimated">฿0</strong></article><article class="budget-summary-card"><span id="budgetLabelActual">ค่าใช้จ่ายจริง</span><strong id="budgetActual">฿0</strong></article><article class="budget-summary-card"><span id="budgetLabelPaid">จ่ายแล้ว</span><strong id="budgetPaid">฿0</strong></article><article class="budget-summary-card"><span id="budgetLabelOutstanding">ยอดค้างชำระ</span><strong id="budgetOutstanding">฿0</strong></article></div>
+    <div class="budget-content-grid"><section class="budget-panel"><div class="eyebrow">EXPENSE BREAKDOWN</div><h2 id="budgetExpenseBreakdownTitle">สัดส่วนค่าใช้จ่าย</h2><div id="budgetDonut" class="budget-donut-wrap"><div class="budget-donut"><div><strong id="budgetDonutTotal">฿0</strong><span>ค่าใช้จ่ายจริง</span></div></div></div><div id="budgetLegend" class="budget-legend"></div></section><section class="budget-panel"><div class="eyebrow">PAYMENT OVERVIEW</div><h2 id="budgetExpenseListTitle">รายการค่าใช้จ่าย</h2><div id="budgetExpenseList" class="budget-expense-list"><div class="checklist-empty">กำลังโหลดข้อมูล...</div></div></section></div>
+    <p class="budget-footnote" id="budgetFootnote">ต้องการเพิ่มหรือแก้ไขค่าใช้จ่าย ให้เข้าไปที่ Wedding Checklist แล้วแก้ไขรายการนั้น ข้อมูลจะอัปเดตที่หน้านี้อัตโนมัติ</p>
   </section>
   <div class="checklist-modal" id="checklistModal"><div class="checklist-form-panel">
     <button class="modal-close" type="button" onclick="closeChecklistForm()">×</button><div class="eyebrow" id="checklistFormEyebrow">YOUR PLANNING NOTES</div>
@@ -1222,27 +1222,32 @@ if(document.getElementById("checklistView").style.display!=="none"&&typeof check
       return translations[lang][key] || translations.th[key] || key;
     }
 
-    function applyLanguage() {
-      const lang = document.getElementById("languageSelect").value;
-      document.documentElement.lang = lang;
-      applyChecklistLanguage();
-
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          element.textContent = translations[lang][key];
-        }
-      });
-
-      document.getElementById("loadingView").textContent = t("loading");
-      document.getElementById("loginOpenBtn").textContent = t("login");
-
-      const logoutButton = document.getElementById("logoutBtn");
-      if (logoutButton) logoutButton.textContent = t("logout");
-
-      document.getElementById("submitBtn").textContent =
-        currentTab === "signup" ? t("signup") : t("login");
-    }
+    const globalUiI18n={
+th:{privateSpace:"พื้นที่วางแผนส่วนตัว",saveDate:"บันทึกวันแต่งงาน",ourDate:"วันสำคัญของเรา",ourWedding:"วันแต่งงานของเรา",dateHelp:"ตั้งวันแต่งงานเพื่อให้ระบบช่วยจัดลำดับสิ่งที่ควรเตรียม",reminderTitle:"สิ่งที่ควรเตรียมต่อไป",reminderIntro:"ระบบจะช่วยเตือนตามระยะเวลาก่อนถึงวันแต่งงาน",checking:"กำลังตรวจสอบรายการ...",noDate:"ตั้งวันแต่งงานก่อน แล้วระบบจะคำนวณสิ่งที่ควรเตรียมให้",noDateSet:"ยังไม่ได้ตั้งวันแต่งงาน",reminderLead:"รายการที่ควรเริ่มทำตอนนี้หรือใกล้ถึงกำหนด (แสดงสูงสุด 5 รายการ)",reminderEmpty:"ตอนนี้ยังไม่มีรายการที่ต้องรีบดำเนินการ ลองตรวจสอบรายการใน Wedding Checklist ได้เลย",startNow:"ควรเริ่มดำเนินการ",dueToday:"ครบกำหนดวันนี้",days:"อีก {n} วัน",saving:"กำลังบันทึก...",savedDate:"บันทึกวันแต่งงานแล้ว และปรับกำหนดการอัตโนมัติแล้ว",clearedDate:"ล้างวันแต่งงานแล้ว",saveFail:"บันทึกไม่สำเร็จ: ",dateSavedLoadFail:"บันทึกวันแล้ว แต่โหลดกำหนดการไม่สำเร็จ: ",dateSavedUpdateFail:"บันทึกวันแล้ว แต่ปรับบางรายการไม่สำเร็จ: ",budgetSubtitle:"สรุปค่าใช้จ่ายจากข้อมูลใน Wedding Checklist โดยอัตโนมัติ ไม่ต้องกรอกซ้ำ",back:"← กลับไปหน้าหลัก",estimated:"ยอดประเมิน",actual:"ค่าใช้จ่ายจริง",paid:"จ่ายแล้ว",outstanding:"ยอดค้างชำระ",expenseBreakdown:"สัดส่วนค่าใช้จ่าย",expenseList:"รายการค่าใช้จ่าย",actualShort:"ค่าใช้จ่ายจริง",loading:"กำลังโหลดข้อมูล...",loadFail:"โหลดข้อมูลไม่สำเร็จ: ",noActual:"ยังไม่มีค่าใช้จ่ายจริงให้แสดงในกราฟ",paidFull:"ชำระครบแล้ว",paidPart:"ชำระบางส่วน",unpaid:"ยังไม่ชำระ",payDue:"กำหนดชำระ ",estimate:"ประเมิน",deposit:"มัดจำ",remaining:"คงเหลือ",noExpense:"ยังไม่มีข้อมูลค่าใช้จ่าย",addExpense:"เพิ่มค่าใช้จ่ายได้จากรายการใน Wedding Checklist",budgetFoot:"ต้องการเพิ่มหรือแก้ไขค่าใช้จ่าย ให้เข้าไปที่ Wedding Checklist แล้วแก้ไขรายการนั้น ข้อมูลจะอัปเดตที่หน้านี้อัตโนมัติ",close:"ปิด"},
+en:{privateSpace:"YOUR PRIVATE SPACE",saveDate:"Save wedding date",ourDate:"Our special date",ourWedding:"Our wedding day",dateHelp:"Set your wedding date so we can organize what needs to be prepared.",reminderTitle:"Your next steps",reminderIntro:"Helpful reminders based on the time remaining until your wedding.",checking:"Checking your tasks...",noDate:"Set your wedding date to see suggested next steps.",noDateSet:"Your wedding date has not been set.",reminderLead:"Tasks to start now or due soon (up to 5 items)",reminderEmpty:"There are no urgent tasks right now. Review your Wedding Checklist for what comes next.",startNow:"Needs attention",dueToday:"Due today",days:"In {n} days",saving:"Saving...",savedDate:"Wedding date saved and automatic task dates updated.",clearedDate:"Wedding date cleared.",saveFail:"Could not save: ",dateSavedLoadFail:"Date saved, but scheduled tasks could not be loaded: ",dateSavedUpdateFail:"Date saved, but some task dates could not be updated: ",budgetSubtitle:"Expense totals are synced from Wedding Checklist automatically. No duplicate entry needed.",back:"← Back to workspace",estimated:"Estimated",actual:"Actual expenses",paid:"Paid",outstanding:"Outstanding",expenseBreakdown:"EXPENSE BREAKDOWN",expenseList:"Expense items",actualShort:"Actual expenses",loading:"Loading...",loadFail:"Could not load data: ",noActual:"No actual expenses to display in the chart yet.",paidFull:"Paid in full",paidPart:"Partially paid",unpaid:"Unpaid",payDue:"Due ",estimate:"Estimate",deposit:"Deposit",remaining:"Remaining",noExpense:"No expense details yet.",addExpense:"Add expenses from the relevant items in Wedding Checklist.",budgetFoot:"To add or edit an expense, open Wedding Checklist and update the relevant item. This page will refresh automatically.",close:"Close"},
+ko:{privateSpace:"나만의 웨딩 플래닝 공간",saveDate:"결혼 날짜 저장",ourDate:"우리의 특별한 날",ourWedding:"우리의 결혼식 날",dateHelp:"결혼 날짜를 설정하면 준비할 항목의 일정을 자동으로 정리할 수 있습니다.",reminderTitle:"다음 준비 항목",reminderIntro:"결혼식까지 남은 기간에 맞춰 준비할 항목을 알려드립니다.",checking:"준비 항목을 확인하는 중...",noDate:"결혼 날짜를 설정하면 다음 준비 항목을 계산해 드립니다.",noDateSet:"아직 결혼 날짜가 설정되지 않았습니다.",reminderLead:"지금 시작하거나 마감일이 가까운 항목 (최대 5개)",reminderEmpty:"지금 바로 진행해야 할 항목이 없습니다. 웨딩 체크리스트에서 다음 준비 사항을 확인하세요.",startNow:"진행을 시작해 주세요",dueToday:"오늘 마감",days:"{n}일 후",saving:"저장 중...",savedDate:"결혼 날짜를 저장하고 자동 일정을 업데이트했습니다.",clearedDate:"결혼 날짜를 삭제했습니다.",saveFail:"저장하지 못했습니다: ",dateSavedLoadFail:"날짜는 저장했지만 일정을 불러오지 못했습니다: ",dateSavedUpdateFail:"날짜는 저장했지만 일부 항목의 일정을 업데이트하지 못했습니다: ",budgetSubtitle:"웨딩 체크리스트의 비용 정보가 자동으로 반영됩니다. 중복 입력할 필요가 없습니다.",back:"← 워크스페이스로",estimated:"예상 금액",actual:"실제 지출",paid:"지불 완료",outstanding:"미결제 금액",expenseBreakdown:"비용 구성",expenseList:"비용 항목",actualShort:"실제 지출",loading:"데이터를 불러오는 중...",loadFail:"데이터를 불러오지 못했습니다: ",noActual:"차트에 표시할 실제 지출이 아직 없습니다.",paidFull:"결제 완료",paidPart:"일부 결제",unpaid:"미결제",payDue:"결제 기한 ",estimate:"예상",deposit:"예약금",remaining:"잔액",noExpense:"아직 등록된 비용이 없습니다.",addExpense:"웨딩 체크리스트의 해당 항목에서 비용을 추가하세요.",budgetFoot:"비용을 추가하거나 수정하려면 웨딩 체크리스트에서 해당 항목을 수정하세요. 이 페이지에 자동으로 반영됩니다.",close:"닫기"}
+};
+function ui(k){const l=document.getElementById("languageSelect").value;return globalUiI18n[l]?.[k]??globalUiI18n.th[k]??k;}
+function applyGlobalUiLanguage(){
+ const put=(id,key)=>{const e=document.getElementById(id);if(e)e.textContent=ui(key);};
+ put("workspaceWelcomeText","privateSpace");put("weddingDateHeading",currentWorkspace?.wedding_date?"ourWedding":"ourDate");put("weddingDateDescription","dateHelp");put("weddingDateSaveBtn","saveDate");put("weddingReminderHeading","reminderTitle");put("weddingReminderIntro","reminderIntro");put("weddingReminderList","checking");
+ put("budgetSubtitle","budgetSubtitle");put("budgetBackBtn","back");put("budgetLabelEstimated","estimated");put("budgetLabelActual","actual");put("budgetLabelPaid","paid");put("budgetLabelOutstanding","outstanding");put("budgetExpenseBreakdownTitle","expenseBreakdown");put("budgetExpenseListTitle","expenseList");put("budgetDonutLabel","actualShort");put("budgetFootnote","budgetFoot");
+ const heading=document.getElementById("workspaceEyebrow");if(heading)heading.textContent=ui("privateSpace");
+ if(currentWorkspace?.wedding_date)renderWeddingDate();
+ if(currentWorkspace&&document.getElementById("workspaceView").style.display!=="none")refreshWeddingReminders();
+ if(currentWorkspace&&document.getElementById("budgetView").style.display!=="none")refreshBudget();
+}
+function applyLanguage() {
+ const lang=document.getElementById("languageSelect").value;
+ document.documentElement.lang=lang;
+ applyChecklistLanguage();
+ document.querySelectorAll("[data-i18n]").forEach(element=>{const key=element.getAttribute("data-i18n");if(translations[lang][key])element.textContent=translations[lang][key];});
+ document.getElementById("loadingView").textContent=t("loading");
+ document.getElementById("loginOpenBtn").textContent=t("login");
+ const logoutButton=document.getElementById("logoutBtn");if(logoutButton)logoutButton.textContent=t("logout");
+ document.getElementById("submitBtn").textContent=currentTab==="signup"?t("signup"):t("login");
+ applyGlobalUiLanguage();
+}
 
     document.getElementById("languageSelect").addEventListener("change", applyLanguage);
 
@@ -1393,84 +1398,22 @@ if(document.getElementById("checklistView").style.display!=="none"&&typeof check
 
 
     function renderWeddingDate() {
-      const dateValue = currentWorkspace && currentWorkspace.wedding_date;
-      const heading = document.getElementById("weddingDateHeading");
-      const description = document.getElementById("weddingDateDescription");
-      const countdown = document.getElementById("weddingCountdown");
-      const label = document.getElementById("weddingCountdownLabel");
-      if (!dateValue) {
-        heading.textContent = "วันสำคัญของเรา";
-        description.textContent = "ตั้งวันแต่งงานเพื่อให้ระบบช่วยจัดลำดับสิ่งที่ควรเตรียม";
-        countdown.textContent = "—";
-        label.textContent = "DAYS TO GO";
-        return;
-      }
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      const weddingDay = new Date(dateValue + "T00:00:00");
-      const days = Math.ceil((weddingDay - today) / 86400000);
-      heading.textContent = "วันแต่งงานของเรา";
-      description.textContent = weddingDay.toLocaleDateString(document.documentElement.lang || "th", {year:"numeric",month:"long",day:"numeric"});
-      if (days > 0) {
-        countdown.textContent = String(days);
-        label.textContent = "DAYS TO GO";
-      } else if (days === 0) {
-        countdown.textContent = "TODAY";
-        label.textContent = "HAPPY WEDDING DAY";
-      } else {
-        countdown.textContent = String(Math.abs(days));
-        label.textContent = "DAYS SINCE";
-      }
-    }
-
-    async function saveWeddingDate() {
-      if (!currentWorkspace) return;
-      const input = document.getElementById("weddingDateInput");
-      const message = document.getElementById("weddingDateMessage");
-      const dateValue = input.value || null;
-      message.textContent = "กำลังบันทึก...";
-      const { data, error } = await supabaseClient
-        .from("workspaces")
-        .update({ wedding_date: dateValue })
-        .eq("id", currentWorkspace.id)
-        .select("id, name, wedding_date")
-        .single();
-      if (error) {
-        message.textContent = "บันทึกไม่สำเร็จ: " + error.message;
-        return;
-      }
-      currentWorkspace = data;
-      if (dateValue) {
-        const { data: scheduledItems, error: scheduledReadError } = await supabaseClient
-          .from("wedding_checklist")
-          .select("id, title")
-          .eq("workspace_id", currentWorkspace.id)
-          .eq("auto_scheduled", true);
-        if (scheduledReadError) {
-          message.textContent = "บันทึกวันแล้ว แต่โหลดกำหนดการไม่สำเร็จ: " + scheduledReadError.message;
-          renderWeddingDate();
-          return;
-        }
-        for (const item of (scheduledItems || [])) {
-          const task = weddingChecklistTemplate.find(row => row.title === item.title);
-          if (!task) continue;
-          const { error: updateError } = await supabaseClient
-            .from("wedding_checklist")
-            .update({ due_date: dateBeforeWedding(dateValue, task.daysBefore) })
-            .eq("id", item.id)
-            .eq("workspace_id", currentWorkspace.id);
-          if (updateError) {
-            message.textContent = "บันทึกวันแล้ว แต่ปรับบางรายการไม่สำเร็จ: " + updateError.message;
-            renderWeddingDate();
-            return;
-          }
-        }
-      }
-      renderWeddingDate();
-      await refreshWeddingReminders();
-      message.textContent = dateValue ? "บันทึกวันแต่งงานแล้ว และปรับกำหนดการอัตโนมัติแล้ว" : "ล้างวันแต่งงานแล้ว";
-    }
-
+ const dateValue=currentWorkspace&&currentWorkspace.wedding_date;
+ const heading=document.getElementById("weddingDateHeading"),description=document.getElementById("weddingDateDescription"),countdown=document.getElementById("weddingCountdown"),label=document.getElementById("weddingCountdownLabel");
+ if(!dateValue){heading.textContent=ui("ourDate");description.textContent=ui("dateHelp");countdown.textContent="—";label.textContent="DAYS TO GO";return;}
+ const today=new Date();today.setHours(0,0,0,0);const weddingDay=new Date(dateValue+"T00:00:00");const days=Math.ceil((weddingDay-today)/86400000);
+ heading.textContent=ui("ourWedding");description.textContent=weddingDay.toLocaleDateString(document.documentElement.lang||"th",{year:"numeric",month:"long",day:"numeric"});
+ if(days>0){countdown.textContent=String(days);label.textContent="DAYS TO GO";}else if(days===0){countdown.textContent="TODAY";label.textContent="HAPPY WEDDING DAY";}else{countdown.textContent=String(Math.abs(days));label.textContent="DAYS SINCE";}
+}
+async function saveWeddingDate(){
+ if(!currentWorkspace)return;const input=document.getElementById("weddingDateInput"),message=document.getElementById("weddingDateMessage"),dateValue=input.value||null;message.textContent=ui("saving");
+ const {data,error}=await supabaseClient.from("workspaces").update({wedding_date:dateValue}).eq("id",currentWorkspace.id).select("id,name,wedding_date").single();
+ if(error){message.textContent=ui("saveFail")+error.message;return;}currentWorkspace=data;
+ if(dateValue){const {data:scheduledItems,error:readError}=await supabaseClient.from("wedding_checklist").select("id,title").eq("workspace_id",currentWorkspace.id).eq("auto_scheduled",true);
+ if(readError){message.textContent=ui("dateSavedLoadFail")+readError.message;renderWeddingDate();return;}
+ for(const item of(scheduledItems||[])){const task=weddingChecklistTemplate.find(row=>row.title===item.title);if(!task)continue;const {error:updateError}=await supabaseClient.from("wedding_checklist").update({due_date:dateBeforeWedding(dateValue,task.daysBefore)}).eq("id",item.id).eq("workspace_id",currentWorkspace.id);if(updateError){message.textContent=ui("dateSavedUpdateFail")+updateError.message;renderWeddingDate();return;}}}
+ renderWeddingDate();await refreshWeddingReminders();message.textContent=dateValue?ui("savedDate"):ui("clearedDate");
+}
     const weddingChecklistTemplate = [
 {title:"กำหนดงบประมาณเบื้องต้น",category:"งบประมาณ",phase:"12+ months",daysBefore:365,description:"กำหนดงบรวมและแบ่งงบสำหรับแต่ละส่วน"},
       {title:"พูดคุยรูปแบบและธีมงานแต่งงาน",category:"วางแผน",phase:"12+ months",daysBefore:350,description:"รวบรวมไอเดีย สี และบรรยากาศที่ต้องการ"},
@@ -1698,30 +1641,15 @@ if(document.getElementById("checklistView").style.display!=="none"&&typeof check
         currentWorkspace.checklist_seeded=true;
       }
     }
-    async function refreshWeddingReminders() {
-      const panel=document.getElementById("weddingReminderList");
-      const intro=document.getElementById("weddingReminderIntro");
-      if(!panel||!currentWorkspace)return;
-      if(!currentWorkspace.wedding_date){
-        intro.textContent="ตั้งวันแต่งงานก่อน แล้วระบบจะคำนวณสิ่งที่ควรเตรียมให้";
-        panel.innerHTML='<div class="wedding-reminder-empty">ยังไม่ได้ตั้งวันแต่งงาน</div>';
-        return;
-      }
-      const today=new Date();today.setHours(0,0,0,0);
-      const horizon=new Date(today);horizon.setDate(horizon.getDate()+30);
-      const iso=value=>value.getFullYear()+"-"+String(value.getMonth()+1).padStart(2,"0")+"-"+String(value.getDate()).padStart(2,"0");
-      const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,due_date").eq("workspace_id",currentWorkspace.id).eq("is_completed",false).not("due_date","is",null).lte("due_date",iso(horizon)).order("due_date",{ascending:true}).limit(5);
-      if(error){panel.textContent="โหลดการแจ้งเตือนไม่สำเร็จ: "+error.message;return;}
-      const rows=data||[];
-      intro.textContent="รายการที่ควรเริ่มทำตอนนี้หรือใกล้ถึงกำหนด (แสดงสูงสุด 5 รายการ)";
-      if(!rows.length){panel.innerHTML='<div class="wedding-reminder-empty">ตอนนี้ยังไม่มีรายการที่ต้องรีบดำเนินการ ลองตรวจสอบรายการใน Wedding Checklist ได้เลย</div>';return;}
-      panel.innerHTML=rows.map(item=>{
-        const due=new Date(item.due_date+"T00:00:00");const diff=Math.round((due-today)/86400000);
-        const status=diff<0?"ควรเริ่มดำเนินการ":diff===0?"ครบกำหนดวันนี้":"อีก "+diff+" วัน";
-        return '<div class="wedding-reminder-item"><span>'+escapeChecklistText(item.title)+'</span><small>'+escapeChecklistText(status)+'</small></div>';
-      }).join("");
-    }
-
+    async function refreshWeddingReminders(){
+ const panel=document.getElementById("weddingReminderList"),intro=document.getElementById("weddingReminderIntro");if(!panel||!currentWorkspace)return;
+ if(!currentWorkspace.wedding_date){intro.textContent=ui("noDate");panel.innerHTML='<div class="wedding-reminder-empty">'+ui("noDateSet")+'</div>';return;}
+ const today=new Date();today.setHours(0,0,0,0);const horizon=new Date(today);horizon.setDate(horizon.getDate()+30);const iso=value=>value.getFullYear()+"-"+String(value.getMonth()+1).padStart(2,"0")+"-"+String(value.getDate()).padStart(2,"0");
+ const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,due_date").eq("workspace_id",currentWorkspace.id).eq("is_completed",false).not("due_date","is",null).lte("due_date",iso(horizon)).order("due_date",{ascending:true}).limit(5);
+ if(error){panel.textContent=ui("loadFail")+error.message;return;}const rows=data||[];intro.textContent=ui("reminderLead");
+ if(!rows.length){panel.innerHTML='<div class="wedding-reminder-empty">'+ui("reminderEmpty")+'</div>';return;}
+ panel.innerHTML=rows.map(item=>{const due=new Date(item.due_date+"T00:00:00"),diff=Math.round((due-today)/86400000),status=diff<0?ui("startNow"):diff===0?ui("dueToday"):ui("days").replace("{n}",diff);return '<div class="wedding-reminder-item"><span>'+escapeChecklistText(clTaskText(item,"title"))+'</span><small>'+escapeChecklistText(status)+'</small></div>';}).join("");
+ }
     let checklistItems = [];
     let selectedChecklistCategory = "__all__";
     function backToWorkspace(){document.getElementById("checklistView").style.display="none";document.getElementById("workspaceView").style.display="block";}
@@ -1743,20 +1671,18 @@ if(document.getElementById("checklistView").style.display!=="none"&&typeof check
     async function openBudget(){if(!currentUser||!currentWorkspace){openAuth("login");return;}document.getElementById("homeView").style.display="none";document.getElementById("workspaceView").style.display="none";document.getElementById("budgetView").style.display="block";await refreshBudget();}
     function moneyTHB(value){return new Intl.NumberFormat("th-TH",{style:"currency",currency:"THB",maximumFractionDigits:0}).format(Number(value)||0);}
     async function refreshBudget(){
-      const box=document.getElementById("budgetExpenseList");box.innerHTML='<div class="checklist-empty">กำลังโหลดข้อมูล...</div>';
-      const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,category,estimated_cost,actual_cost,deposit_amount,paid_amount,payment_due_date").eq("workspace_id",currentWorkspace.id).order("sort_order",{ascending:true});
-      if(error){box.innerHTML='<div class="checklist-empty">โหลดข้อมูลไม่สำเร็จ: '+escapeChecklistText(error.message)+'</div>';return;}
-      const rows=(data||[]).filter(x=>Number(x.estimated_cost||0)>0||Number(x.actual_cost||0)>0||Number(x.deposit_amount||0)>0||Number(x.paid_amount||0)>0);
-      const sum=key=>rows.reduce((total,x)=>total+Number(x[key]||0),0);
-      const estimated=sum("estimated_cost"),actual=sum("actual_cost"),paid=sum("paid_amount"),outstanding=Math.max(0,actual-paid);
-      document.getElementById("budgetEstimated").textContent=moneyTHB(estimated);document.getElementById("budgetActual").textContent=moneyTHB(actual);document.getElementById("budgetPaid").textContent=moneyTHB(paid);document.getElementById("budgetOutstanding").textContent=moneyTHB(outstanding);document.getElementById("budgetDonutTotal").textContent=moneyTHB(actual);
-      const grouped={};rows.forEach(x=>{const key=x.category||"ไม่ระบุหมวดหมู่";grouped[key]=(grouped[key]||0)+Number(x.actual_cost||0);});
-      const colors=["#ad9068","#8d7662","#b7a58d","#756b5c","#c8b69b","#9b8876","#d0c4b2","#655346"];
-      const parts=Object.entries(grouped).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);let cursor=0;
-      const gradient=parts.length&&actual>0?parts.map(([name,value],i)=>{const start=cursor;cursor+=value/actual*360;return colors[i%colors.length]+" "+start+"deg "+cursor+"deg";}).join(", "):"#e8dfd2 0deg 360deg";
-      document.querySelector("#budgetDonut .budget-donut").style.background="conic-gradient("+gradient+")";
-      document.getElementById("budgetLegend").innerHTML=parts.length?parts.map(([name,value],i)=>'<div class="budget-legend-row"><span class="budget-legend-name"><i class="budget-legend-dot" style="background:'+colors[i%colors.length]+'"></i>'+escapeChecklistText(name)+'</span><strong>'+moneyTHB(value)+'</strong></div>').join(""):'<div class="checklist-empty">ยังไม่มีค่าใช้จ่ายจริงให้แสดงในกราฟ</div>';
-      box.innerHTML=rows.length?rows.map(x=>{const balance=Math.max(0,Number(x.actual_cost||0)-Number(x.paid_amount||0));const status=balance<=0&&Number(x.actual_cost||0)>0?"ชำระครบแล้ว":Number(x.paid_amount||0)>0?"ชำระบางส่วน":"ยังไม่ชำระ";return '<div class="budget-expense-row"><div>'+escapeChecklistText(x.title)+'<small>'+escapeChecklistText(x.category||"ไม่ระบุหมวดหมู่")+' · '+status+(x.payment_due_date?" · กำหนดชำระ "+formatChecklistDate(x.payment_due_date):"")+'</small><small>ประเมิน '+moneyTHB(x.estimated_cost)+' · มัดจำ '+moneyTHB(x.deposit_amount)+' · จ่ายแล้ว '+moneyTHB(x.paid_amount)+' · คงเหลือ '+moneyTHB(balance)+'</small></div><strong>'+moneyTHB(x.actual_cost)+'</strong></div>';}).join(""):'<div class="checklist-empty">ยังไม่มีข้อมูลค่าใช้จ่าย<br>เพิ่มค่าใช้จ่ายได้จากรายการใน Wedding Checklist</div>';
+ const box=document.getElementById("budgetExpenseList");box.innerHTML='<div class="checklist-empty">'+ui("loading")+'</div>';
+ const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,category,estimated_cost,actual_cost,deposit_amount,paid_amount,payment_due_date").eq("workspace_id",currentWorkspace.id).order("sort_order",{ascending:true});
+ if(error){box.innerHTML='<div class="checklist-empty">'+ui("loadFail")+escapeChecklistText(error.message)+'</div>';return;}
+ const rows=(data||[]).filter(x=>Number(x.estimated_cost||0)>0||Number(x.actual_cost||0)>0||Number(x.deposit_amount||0)>0||Number(x.paid_amount||0)>0),sum=key=>rows.reduce((total,x)=>total+Number(x[key]||0),0);
+ const estimated=sum("estimated_cost"),actual=sum("actual_cost"),paid=sum("paid_amount"),outstanding=Math.max(0,actual-paid);
+ document.getElementById("budgetEstimated").textContent=moneyTHB(estimated);document.getElementById("budgetActual").textContent=moneyTHB(actual);document.getElementById("budgetPaid").textContent=moneyTHB(paid);document.getElementById("budgetOutstanding").textContent=moneyTHB(outstanding);document.getElementById("budgetDonutTotal").textContent=moneyTHB(actual);
+ const grouped={};rows.forEach(x=>{const key=x.category||"ไม่ระบุหมวดหมู่";grouped[key]=(grouped[key]||0)+Number(x.actual_cost||0);});
+ const colors=["#ad9068","#8d7662","#b7a58d","#756b5c","#c8b69b","#9b8876","#d0c4b2","#655346"],parts=Object.entries(grouped).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);let cursor=0;
+ const gradient=parts.length&&actual>0?parts.map(([name,value],i)=>{const start=cursor;cursor+=value/actual*360;return colors[i%colors.length]+" "+start+"deg "+cursor+"deg";}).join(", "):"#e8dfd2 0deg 360deg";
+ document.querySelector("#budgetDonut .budget-donut").style.background="conic-gradient("+gradient+")";
+ document.getElementById("budgetLegend").innerHTML=parts.length?parts.map(([name,value],i)=>'<div class="budget-legend-row"><span class="budget-legend-name"><i class="budget-legend-dot" style="background:'+colors[i%colors.length]+'"></i>'+escapeChecklistText(clCategory(name))+'</span><strong>'+moneyTHB(value)+'</strong></div>').join(""):'<div class="checklist-empty">'+ui("noActual")+'</div>';
+ box.innerHTML=rows.length?rows.map(x=>{const balance=Math.max(0,Number(x.actual_cost||0)-Number(x.paid_amount||0)),status=balance<=0&&Number(x.actual_cost||0)>0?ui("paidFull"):Number(x.paid_amount||0)>0?ui("paidPart"):ui("unpaid");return '<div class="budget-expense-row"><div>'+escapeChecklistText(clTaskText(x,"title"))+'<small>'+escapeChecklistText(clCategory(x.category||"ไม่ระบุหมวดหมู่"))+' · '+status+(x.payment_due_date?" · "+ui("payDue")+formatChecklistDate(x.payment_due_date):"")+'</small><small>'+ui("estimate")+' '+moneyTHB(x.estimated_cost)+' · '+ui("deposit")+' '+moneyTHB(x.deposit_amount)+' · '+ui("paid")+' '+moneyTHB(x.paid_amount)+' · '+ui("remaining")+' '+moneyTHB(balance)+'</small></div><strong>'+moneyTHB(x.actual_cost)+'</strong></div>';}).join(""):'<div class="checklist-empty">'+ui("noExpense")+'<br>'+ui("addExpense")+'</div>';
     }
     function renderChecklistCategoryFilters(){
       const container=document.getElementById("checklistCategoryFilters");if(!container)return;
