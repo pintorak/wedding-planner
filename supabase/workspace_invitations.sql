@@ -53,6 +53,8 @@ begin
     raise exception 'คุณไม่มีสิทธิ์เชิญสมาชิกใน Workspace นี้';
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(p_workspace_id::text, 0));
+
   select count(*) into v_member_count
   from public.workspace_members wm
   where wm.workspace_id = p_workspace_id;
@@ -136,6 +138,9 @@ begin
   if v_email = '' or v_email <> lower(v_invitation.invited_email) then
     raise exception 'อีเมลที่เข้าสู่ระบบไม่ตรงกับอีเมลที่เจ้าสาวเชิญ';
   end if;
+
+  perform pg_advisory_xact_lock(hashtextextended(v_invitation.workspace_id::text, 0));
+
   if exists (
     select 1 from public.workspace_members wm
     where wm.workspace_id = v_invitation.workspace_id and wm.user_id = v_user_id
