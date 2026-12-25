@@ -964,7 +964,7 @@
         <p data-i18n="timelineDesc">กำหนดเวลาและกิจกรรมในวันแต่งงาน</p>
       </article>
 
-      <article class="workspace-card">
+      <article class="workspace-card" onclick="openVendors()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openVendors()">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <path d="M5 27V9l11-5 11 5v18"/>
@@ -2520,6 +2520,7 @@ function applyLanguage() {
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       document.getElementById("timelineView").style.display = "none";
+      document.getElementById("vendorView").style.display = "none";
       if (currentUser && currentWorkspace) {
         document.getElementById("homeView").style.display = "none";
         document.getElementById("workspaceView").style.display = "block";
@@ -2939,7 +2940,7 @@ async function saveWeddingDate(){
       const status=document.getElementById("vendorStatus");
       if(status){const values=["ยังไม่ติดต่อ","กำลังพูดคุย","รอคำตอบ","จองแล้ว","ยกเลิก"];const labels=[vlt("notContacted"),vlt("discussing"),vlt("waiting"),vlt("bookedStatus"),vlt("cancelled")];status.innerHTML=values.map((v,i)=>'<option value="'+v+'">'+labels[i]+'</option>').join("");}
       const category=document.getElementById("vendorCategory");
-      if(category&&document.getElementById("languageSelect").value==="en"){const values=["สถานที่จัดงาน","ช่างภาพ","วิดีโอ","ชุดแต่งงาน","แต่งหน้าและทำผม","ดอกไม้และตกแต่ง","อาหารและเครื่องดื่ม","พิธีกร / วงดนตรี","การ์ดและของชำร่วย","อื่น ๆ"];const labels=["Venue","Photographer","Videography","Wedding attire","Hair & makeup","Flowers & decor","Catering","MC / Music","Invitations & favors","Other"];category.innerHTML=values.map((v,i)=>'<option value="'+v+'">'+labels[i]+'</option>').join("");}
+      if(category){const values=["สถานที่จัดงาน","ช่างภาพ","วิดีโอ","ชุดแต่งงาน","แต่งหน้าและทำผม","ดอกไม้และตกแต่ง","อาหารและเครื่องดื่ม","พิธีกร / วงดนตรี","การ์ดและของชำร่วย","อื่น ๆ"];const labels=document.getElementById("languageSelect").value==="en"?["Venue","Photographer","Videography","Wedding attire","Hair & makeup","Flowers & decor","Catering","MC / Music","Invitations & favors","Other"]:values;category.innerHTML=values.map((v,i)=>'<option value="'+v+'">'+labels[i]+'</option>').join("");}
       if(document.getElementById("vendorView")?.style.display==="block")renderVendors();
     }
     async function openVendors(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#vendors")history.pushState({appView:"vendors"},"","#vendors");showAppView("vendors");applyVendorLanguage();await refreshVendors();}
@@ -3174,6 +3175,7 @@ async function saveWeddingDate(){
       document.getElementById("workspaceView").style.display = "none";
       document.getElementById("checklistView").style.display = "none";
       document.getElementById("timelineView").style.display = "none";
+      document.getElementById("vendorView").style.display = "none";
       document.getElementById("loadingView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
 
@@ -3250,6 +3252,7 @@ async function saveWeddingDate(){
 
         document.getElementById("workspaceView").style.display = "none";
         document.getElementById("timelineView").style.display = "none";
+        document.getElementById("vendorView").style.display = "none";
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
 
