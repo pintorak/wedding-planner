@@ -637,6 +637,9 @@
     .checklist-notes{margin-top:7px;color:var(--brown);font-size:11px;line-height:1.7;white-space:pre-wrap}
     .checklist-actions{display:flex;gap:8px}.checklist-actions button{background:transparent;border:0;color:var(--brown);padding:5px;font-size:11px;text-decoration:underline;text-underline-offset:3px}
     .checklist-assignee-select{max-width:155px;min-height:32px;padding:5px 25px 5px 9px;border:1px solid #d8cbb8;background:#f8f4ec;color:#655346;font:10px var(--sans);border-radius:2px;cursor:pointer}.checklist-assignee-select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+    .checklist-cost-summary{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;padding:9px 11px;background:#f8f5ef;border-left:2px solid var(--gold);color:var(--brown);font-size:10px;line-height:1.6}.checklist-cost-summary strong{font-weight:600}.checklist-cost-summary .cost-balance{color:#8a6b3e}
+    .checklist-cost-modal{display:none;position:fixed;inset:0;z-index:35;background:rgba(38,31,25,.5);padding:18px;overflow:auto;align-items:center;justify-content:center}.checklist-cost-modal.show{display:flex}.checklist-cost-panel{width:100%;max-width:390px;background:var(--ivory);border:1px solid var(--line);padding:25px;margin:auto;box-shadow:0 18px 55px rgba(38,31,25,.18)}.checklist-cost-panel h3{font-family:var(--serif);font-size:27px;font-weight:500;margin:0 0 6px;color:var(--brown)}.checklist-cost-panel .cost-item-name{font-size:11px;color:var(--muted);margin:0 0 20px}.checklist-cost-panel .form-field{margin-bottom:15px}.checklist-cost-panel .cost-hint{font-size:10px;color:var(--muted);line-height:1.7;margin:-5px 0 16px}.checklist-cost-panel .checklist-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+    @media(max-width:600px){.checklist-cost-summary{gap:5px 9px}.checklist-cost-panel{padding:21px}}
     @media(max-width:600px){.checklist-actions{flex-direction:row;flex-wrap:wrap;align-items:center}.checklist-assignee-select{max-width:145px}}
     .checklist-empty{padding:45px 20px;border:1px dashed var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:2}
     .checklist-modal{display:none;position:fixed;inset:0;z-index:30;background:rgba(38,31,25,.48);padding:18px;overflow:auto;align-items:center;justify-content:center}
@@ -995,12 +998,24 @@
         <div class="form-field"><label for="clAssignee">ผู้รับผิดชอบ</label><select id="clAssignee"><option value="">ยังไม่ได้มอบหมาย</option><option value="groom">เจ้าบ่าว</option><option value="bride">เจ้าสาว</option><option value="together">ทำร่วมกัน</option></select></div>
         <div class="form-field"><label for="clDescription">รายละเอียด</label><input id="clDescription" maxlength="500" placeholder="รายละเอียดเพิ่มเติม"></div>
       </div>
-      <details class="checklist-cost-details"><summary>เพิ่มข้อมูลค่าใช้จ่าย (ถ้ามี)</summary><p>กรอกข้อมูลที่นี่ แล้วระบบจะนำไปสรุปใน Wedding Budget ให้อัตโนมัติ</p><div class="checklist-form-grid"><div class="form-field"><label for="clEstimatedCost">ราคาประเมิน (บาท)</label><input id="clEstimatedCost" type="number" min="0" step="0.01" placeholder="0"></div><div class="form-field"><label for="clActualCost">ราคาจริง (บาท)</label><input id="clActualCost" type="number" min="0" step="0.01" placeholder="0"></div><div class="form-field"><label for="clDepositAmount">เงินมัดจำ (บาท)</label><input id="clDepositAmount" type="number" min="0" step="0.01" placeholder="0"></div><div class="form-field"><label for="clPaidAmount">จ่ายแล้ว (บาท)</label><input id="clPaidAmount" type="number" min="0" step="0.01" placeholder="0"></div><div class="form-field"><label for="clPaymentDueDate">วันครบกำหนดชำระ</label><input id="clPaymentDueDate" type="date"></div></div></details>
+
       <div class="form-field"><label for="clNotes">หมายเหตุ</label><textarea id="clNotes" placeholder="บันทึกข้อมูลเพิ่มเติม..."></textarea></div>
       <div class="checklist-form-actions"><button class="secondary-button" type="button" onclick="closeChecklistForm()">ยกเลิก</button><button class="checklist-add" id="checklistSaveBtn" type="submit">บันทึกรายการ</button></div>
       <div class="auth-message" id="checklistMessage"></div>
     </form>
   </div></div>
+
+  <div class="checklist-cost-modal" id="checklistCostModal" role="dialog" aria-modal="true" aria-labelledby="checklistCostTitle">
+    <div class="checklist-cost-panel">
+      <h3 id="checklistCostTitle">เพิ่มข้อมูลค่าใช้จ่าย</h3>
+      <p class="cost-item-name" id="checklistCostItemName"></p>
+      <div class="form-field"><label for="checklistCostType">ประเภทเงิน</label><select id="checklistCostType" onchange="loadChecklistCostValue()"><option value="estimated_cost">ราคาประเมินเบื้องต้น</option><option value="actual_cost">ราคาทั้งหมด / ราคาที่ตกลง</option><option value="deposit_amount">เงินมัดจำ</option><option value="paid_amount">ยอดที่จ่ายแล้ว (รวมเงินมัดจำ)</option></select></div>
+      <div class="form-field"><label for="checklistCostAmount">จำนวนเงิน (บาท)</label><input id="checklistCostAmount" type="number" min="0" step="0.01" placeholder="เว้นว่างหากยังไม่มีข้อมูล"></div>
+      <p class="cost-hint" id="checklistCostHint">เลือกประเภทเงิน แล้วกรอกจำนวนที่ต้องการบันทึก</p>
+      <div class="checklist-form-actions"><button class="secondary-button" type="button" onclick="closeChecklistCostModal()">ยกเลิก</button><button class="checklist-add" id="checklistCostSaveBtn" type="button" onclick="saveChecklistCost()">บันทึก</button></div>
+      <div class="auth-message" id="checklistCostMessage"></div>
+    </div>
+  </div>
 
   <div class="loading-view" id="loadingView">กำลังโหลดข้อมูล...</div>
 
@@ -1664,7 +1679,7 @@
       if(!visibleItems.length){list.innerHTML='<div class="checklist-empty">หมวดหมู่นี้ยังไม่มีรายการ</div>';return;}
       list.innerHTML=visibleItems.map(item=>{
         const due=item.due_date?"ครบกำหนด "+formatChecklistDate(item.due_date):"",assigneeLabel={groom:"ผู้รับผิดชอบ: เจ้าบ่าว",bride:"ผู้รับผิดชอบ: เจ้าสาว",together:"ผู้รับผิดชอบ: ทำร่วมกัน"}[item.assigned_to]||"",meta=[item.category,item.planning_phase,due,assigneeLabel].filter(Boolean).map(escapeChecklistText).join(" · ");
-        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
+        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+renderChecklistCostSummary(item)+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="openChecklistCostModal(\''+item.id+'\')">ค่าใช้จ่าย</button><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
       }).join("");
     }
     function backFromBudget(){document.getElementById("budgetView").style.display="none";document.getElementById("workspaceView").style.display="block";}
@@ -1705,19 +1720,61 @@
       if(!visibleItems.length){list.innerHTML='<div class="checklist-empty">หมวดหมู่นี้ยังไม่มีรายการ</div>';return;}
       list.innerHTML=visibleItems.map(item=>{
         const due=item.due_date?"ครบกำหนด "+formatChecklistDate(item.due_date):"",assigneeLabel={groom:"ผู้รับผิดชอบ: เจ้าบ่าว",bride:"ผู้รับผิดชอบ: เจ้าสาว",together:"ผู้รับผิดชอบ: ทำร่วมกัน"}[item.assigned_to]||"",meta=[item.category,item.planning_phase,due,assigneeLabel].filter(Boolean).map(escapeChecklistText).join(" · ");
-        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
+        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+renderChecklistCostSummary(item)+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="openChecklistCostModal(\''+item.id+'\')">ค่าใช้จ่าย</button><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
       }).join("");
     }
     function escapeChecklistText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
     function formatChecklistDate(value){return new Date(value+"T00:00:00").toLocaleDateString(document.documentElement.lang||"th",{year:"numeric",month:"short",day:"numeric"});}
+
+    function renderChecklistCostSummary(item){
+      const estimated=Number(item.estimated_cost||0),actual=Number(item.actual_cost||0),deposit=Number(item.deposit_amount||0),paid=Number(item.paid_amount||0);
+      if(!(estimated||actual||deposit||paid))return "";
+      const parts=[];
+      if(estimated)parts.push('<span>ประเมิน <strong>'+moneyTHB(estimated)+'</strong></span>');
+      if(actual)parts.push('<span>ทั้งหมด <strong>'+moneyTHB(actual)+'</strong></span>');
+      if(deposit)parts.push('<span>มัดจำ <strong>'+moneyTHB(deposit)+'</strong></span>');
+      if(paid)parts.push('<span>จ่ายแล้ว <strong>'+moneyTHB(paid)+'</strong></span>');
+      if(actual>paid)parts.push('<span class="cost-balance">คงเหลือ <strong>'+moneyTHB(actual-paid)+'</strong></span>');
+      return '<div class="checklist-cost-summary" aria-label="สรุปค่าใช้จ่าย">'+parts.join("")+'</div>';
+    }
+    let activeChecklistCostItem=null;
+    function openChecklistCostModal(id){
+      const item=checklistItems.find(row=>row.id===id);if(!item)return;
+      activeChecklistCostItem=item;
+      document.getElementById("checklistCostItemName").textContent=item.title;
+      document.getElementById("checklistCostType").value="actual_cost";
+      document.getElementById("checklistCostAmount").value="";
+      document.getElementById("checklistCostMessage").textContent="";
+      loadChecklistCostValue();
+      document.getElementById("checklistCostModal").classList.add("show");
+    }
+    function closeChecklistCostModal(){document.getElementById("checklistCostModal").classList.remove("show");activeChecklistCostItem=null;}
+    function loadChecklistCostValue(){
+      if(!activeChecklistCostItem)return;
+      const type=document.getElementById("checklistCostType").value,value=activeChecklistCostItem[type];
+      document.getElementById("checklistCostAmount").value=value&&Number(value)>0?value:"";
+      const hints={estimated_cost:"ราคาที่คาดการณ์ไว้ก่อนตกลงราคา",actual_cost:"ราคารวมทั้งหมดที่ตกลงกับผู้ให้บริการ",deposit_amount:"เงินมัดจำที่ชำระไว้แล้ว (เป็นส่วนหนึ่งของยอดจ่ายแล้ว)",paid_amount:"ยอดเงินที่จ่ายไปแล้วสะสม โดยรวมเงินมัดจำด้วย"};
+      document.getElementById("checklistCostHint").textContent=hints[type]||"เลือกประเภทเงิน แล้วกรอกจำนวนที่ต้องการบันทึก";
+    }
+    async function saveChecklistCost(){
+      if(!activeChecklistCostItem)return;
+      const button=document.getElementById("checklistCostSaveBtn"),type=document.getElementById("checklistCostType").value,raw=document.getElementById("checklistCostAmount").value.trim();
+      if(raw!==""&&(!Number.isFinite(Number(raw))||Number(raw)<0)){document.getElementById("checklistCostMessage").textContent="กรุณากรอกจำนวนเงินตั้งแต่ 0 บาทขึ้นไป";return;}
+      button.disabled=true;document.getElementById("checklistCostMessage").textContent="กำลังบันทึก...";
+      const value=raw===""?0:Number(raw);
+      const {error}=await supabaseClient.from("wedding_checklist").update({[type]:value}).eq("id",activeChecklistCostItem.id).eq("workspace_id",currentWorkspace.id);
+      button.disabled=false;
+      if(error){document.getElementById("checklistCostMessage").textContent="บันทึกไม่สำเร็จ: "+error.message;return;}
+      closeChecklistCostModal();await refreshChecklist();
+    }
     function openChecklistForm(item=null){
-      document.getElementById("checklistForm").reset();document.getElementById("checklistItemId").value=item?item.id:"";document.getElementById("clTitle").value=item?item.title:"";document.getElementById("clCategory").value=item?(item.category||""):"";document.getElementById("clPhase").value=item?(item.planning_phase||"12+ months"):"12+ months";document.getElementById("clDueDate").value=item?(item.due_date||""):"";document.getElementById("clDescription").value=item?(item.description||""):"";document.getElementById("clNotes").value=item?(item.notes||""):"";document.getElementById("clAssignee").value=item?(item.assigned_to||""):"";document.getElementById("clEstimatedCost").value=item?(item.estimated_cost||""):"";document.getElementById("clActualCost").value=item?(item.actual_cost||""):"";document.getElementById("clDepositAmount").value=item?(item.deposit_amount||""):"";document.getElementById("clPaidAmount").value=item?(item.paid_amount||""):"";document.getElementById("clPaymentDueDate").value=item?(item.payment_due_date||""):"";document.getElementById("checklistFormTitle").textContent=item?"แก้ไขรายการ":"เพิ่มรายการ";document.getElementById("checklistMessage").textContent="";document.getElementById("checklistModal").classList.add("show");
+      document.getElementById("checklistForm").reset();document.getElementById("checklistItemId").value=item?item.id:"";document.getElementById("clTitle").value=item?item.title:"";document.getElementById("clCategory").value=item?(item.category||""):"";document.getElementById("clPhase").value=item?(item.planning_phase||"12+ months"):"12+ months";document.getElementById("clDueDate").value=item?(item.due_date||""):"";document.getElementById("clDescription").value=item?(item.description||""):"";document.getElementById("clNotes").value=item?(item.notes||""):"";document.getElementById("clAssignee").value=item?(item.assigned_to||""):"";document.getElementById("checklistFormTitle").textContent=item?"แก้ไขรายการ":"เพิ่มรายการ";document.getElementById("checklistMessage").textContent="";document.getElementById("checklistModal").classList.add("show");
     }
     function closeChecklistForm(){document.getElementById("checklistModal").classList.remove("show");}
     function editChecklistItem(id){const item=checklistItems.find(row=>row.id===id);if(item)openChecklistForm(item);}
     document.getElementById("checklistForm").addEventListener("submit",async function(event){
       event.preventDefault();const button=document.getElementById("checklistSaveBtn");button.disabled=true;const itemId=document.getElementById("checklistItemId").value;
-      const payload={workspace_id:currentWorkspace.id,title:document.getElementById("clTitle").value.trim(),category:document.getElementById("clCategory").value.trim()||null,planning_phase:document.getElementById("clPhase").value||null,due_date:document.getElementById("clDueDate").value||null,description:document.getElementById("clDescription").value.trim()||null,notes:document.getElementById("clNotes").value.trim()||null,assigned_to:document.getElementById("clAssignee").value||null,estimated_cost:Math.max(0,Number(document.getElementById("clEstimatedCost").value)||0),actual_cost:Math.max(0,Number(document.getElementById("clActualCost").value)||0),deposit_amount:Math.max(0,Number(document.getElementById("clDepositAmount").value)||0),paid_amount:Math.max(0,Number(document.getElementById("clPaidAmount").value)||0),payment_due_date:document.getElementById("clPaymentDueDate").value||null};
+      const payload={workspace_id:currentWorkspace.id,title:document.getElementById("clTitle").value.trim(),category:document.getElementById("clCategory").value.trim()||null,planning_phase:document.getElementById("clPhase").value||null,due_date:document.getElementById("clDueDate").value||null,description:document.getElementById("clDescription").value.trim()||null,notes:document.getElementById("clNotes").value.trim()||null,assigned_to:document.getElementById("clAssignee").value||null};
       if(!itemId)payload.created_by=currentUser.id;
       const result=itemId?await supabaseClient.from("wedding_checklist").update(payload).eq("id",itemId).eq("workspace_id",currentWorkspace.id):await supabaseClient.from("wedding_checklist").insert(payload);
       button.disabled=false;if(result.error){document.getElementById("checklistMessage").textContent="บันทึกไม่สำเร็จ: "+result.error.message;return;}closeChecklistForm();await refreshChecklist();
