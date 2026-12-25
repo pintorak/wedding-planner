@@ -910,6 +910,9 @@
       <button class="text-button" id="loginOpenBtn" onclick="openAuth('login')" data-i18n="login">
         เข้าสู่ระบบ
       </button>
+      <button class="logout-button" id="settingsBtn" onclick="showSettingsNotice()" style="display:none;" data-i18n="settings">
+        ตั้งค่า
+      </button>
       <button class="logout-button" id="logoutBtn" onclick="logout()" style="display:none;" data-i18n="logout">
         ออกจากระบบ
       </button>
@@ -2713,10 +2716,16 @@ function applyLanguage() {
  document.getElementById("loadingView").textContent=t("loading");
  document.getElementById("loginOpenBtn").textContent=t("login");
  const logoutButton=document.getElementById("logoutBtn");if(logoutButton)logoutButton.textContent=t("logout");
+ const settingsButton=document.getElementById("settingsBtn");if(settingsButton)settingsButton.textContent=document.getElementById("languageSelect").value==="th"?"ตั้งค่า":document.getElementById("languageSelect").value==="ko"?"설정":"Settings";
  document.getElementById("submitBtn").textContent=currentTab==="signup"?t("signup"):t("login");
 }
 
     document.getElementById("languageSelect").addEventListener("change", applyLanguage);
+
+    function showSettingsNotice() {
+      const lang=document.getElementById("languageSelect").value;
+      alert(lang==="th"?"หน้า Settings กำลังอยู่ระหว่างพัฒนา":lang==="ko"?"설정 페이지를 준비 중입니다.":"The Settings page is coming soon.");
+    }
 
     function openAuth(tab) {
       document.getElementById("authModal").classList.add("show");
@@ -2937,6 +2946,7 @@ function applyLanguage() {
         }
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("settingsBtn").style.display = "inline-block";
 
       } catch (error) {
         console.error("Workspace error:", error);
@@ -2946,6 +2956,7 @@ function applyLanguage() {
 
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("settingsBtn").style.display = "inline-block";
 
         alert(t("error") + error.message);
       }
@@ -3477,6 +3488,7 @@ async function deleteVendor(id){if(!confirm(vt("deleteConfirm")))return;const {e
 
       document.getElementById("loginOpenBtn").style.display = "inline-block";
       document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("settingsBtn").style.display = "none";
     }
 
     document.getElementById("authForm").addEventListener("submit", async function(event) {
@@ -3589,6 +3601,7 @@ async function deleteVendor(id){if(!confirm(vt("deleteConfirm")))return;const {e
 
         document.getElementById("loginOpenBtn").style.display = "inline-block";
         document.getElementById("logoutBtn").style.display = "none";
+        document.getElementById("settingsBtn").style.display = "none";
       }
     });
 
