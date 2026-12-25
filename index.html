@@ -781,6 +781,15 @@
       }
     }
 
+    .wedding-progress-panel{background:var(--ivory);border:1px solid var(--line);padding:26px 30px;margin:22px 0 25px}
+    .wedding-progress-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .wedding-progress-heading h2{font:500 29px var(--serif);color:var(--ink);margin:7px 0}
+    .wedding-progress-heading p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+    .wedding-progress-percent{font:500 42px var(--serif);color:var(--brown);white-space:nowrap}
+    .wedding-progress-track{height:9px;background:#e9e1d5;margin:22px 0 12px;overflow:hidden}
+    .wedding-progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b49a75,#8d7352);transition:width .35s ease}
+    .wedding-progress-foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;line-height:1.7}
+    @media(max-width:600px){.wedding-progress-panel{padding:21px 18px}.wedding-progress-heading h2{font-size:25px}.wedding-progress-percent{font-size:35px}.wedding-progress-foot{flex-direction:column;gap:3px}}
     .timeline-date-strip{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:17px 22px;background:#f1ebe1;border:1px solid var(--line);margin:8px 0 25px;color:var(--muted);font-size:11px}.timeline-date-strip strong{color:var(--brown);font-weight:500}
     .timeline-sample-panel,.timeline-own-section{background:var(--ivory);border:1px solid var(--line);padding:27px;margin-bottom:25px}.timeline-panel-heading,.timeline-own-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.timeline-panel-heading h2,.timeline-own-heading h2{font:500 30px var(--serif);margin:5px 0;color:var(--ink)}.timeline-panel-heading p,.timeline-own-heading p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.timeline-sample-tag{font-size:9px;letter-spacing:1px;color:#8a704c;border:1px solid #d9c8ad;padding:7px 10px;white-space:nowrap}
     .timeline-sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.timeline-sample-group{border:1px solid var(--line);padding:18px}.timeline-sample-group h3{font:500 21px var(--serif);margin:0 0 13px;color:var(--brown)}.timeline-sample-row{display:grid;grid-template-columns:65px 1fr;gap:10px;padding:10px 0;border-top:1px solid #eee8df;font-size:11px;line-height:1.6}.timeline-sample-row time{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}.timeline-sample-row span{color:var(--brown)}.timeline-use-sample{margin-top:18px}
@@ -933,6 +942,24 @@
       <div class="wedding-date-count">
         <strong id="weddingCountdown">—</strong>
         <span id="weddingCountdownLabel">DAYS TO GO</span>
+      </div>
+    </section>
+
+    <section class="wedding-progress-panel" id="weddingProgressPanel">
+      <div class="wedding-progress-heading">
+        <div>
+          <div class="eyebrow" data-i18n="progressEyebrow">YOUR WEDDING PROGRESS</div>
+          <h2 data-i18n="progressTitle">ความคืบหน้าการเตรียมงาน</h2>
+          <p data-i18n="progressDescription">ติดตามสัดส่วนรายการที่เตรียมเสร็จแล้วจาก Wedding Checklist</p>
+        </div>
+        <strong class="wedding-progress-percent" id="weddingProgressPercent">—%</strong>
+      </div>
+      <div class="wedding-progress-track" role="progressbar" aria-label="Wedding planning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="weddingProgressBar">
+        <span id="weddingProgressFill"></span>
+      </div>
+      <div class="wedding-progress-foot">
+        <span id="weddingProgressCount">กำลังโหลดความคืบหน้า...</span>
+        <span data-i18n="progressSource">คำนวณจาก Wedding Checklist</span>
       </div>
     </section>
 
@@ -1156,6 +1183,14 @@
         timelineDesc: "กำหนดการเตรียมงานและตารางวันแต่งงาน",
         vendorDesc: "รวบรวมข้อมูลผู้ให้บริการและการจอง",
         workspaceWelcome: "พื้นที่วางแผนงานแต่งงานของคุณ",
+        progressEyebrow: "YOUR WEDDING PROGRESS",
+        progressTitle: "ความคืบหน้าการเตรียมงาน",
+        progressDescription: "ติดตามสัดส่วนรายการที่เตรียมเสร็จแล้วจาก Wedding Checklist",
+        progressSource: "คำนวณจาก Wedding Checklist",
+        progressLoading: "กำลังโหลดความคืบหน้า...",
+        progressCount: "เสร็จแล้ว {done} จาก {total} รายการ",
+        progressEmpty: "ยังไม่มีรายการใน Wedding Checklist",
+        progressError: "ไม่สามารถโหลดความคืบหน้าได้",
         modalSubtitle: "เริ่มต้นวางแผนวันสำคัญของคุณ",
         workspaceNameLabel: "ชื่อ Workspace",
         emailLabel: "อีเมล",
@@ -1181,6 +1216,14 @@
         timelineDesc: "Organize your planning dates and wedding-day schedule.",
         vendorDesc: "Keep your wedding vendor information in one place.",
         workspaceWelcome: "Your private wedding planning space",
+        progressEyebrow: "YOUR WEDDING PROGRESS",
+        progressTitle: "Wedding Planning Progress",
+        progressDescription: "Track completed tasks from your Wedding Checklist.",
+        progressSource: "Calculated from Wedding Checklist",
+        progressLoading: "Loading progress...",
+        progressCount: "{done} of {total} tasks completed",
+        progressEmpty: "There are no tasks in your Wedding Checklist yet.",
+        progressError: "Could not load progress.",
         modalSubtitle: "YOUR WEDDING JOURNEY BEGINS HERE",
         workspaceNameLabel: "Workspace Name",
         emailLabel: "Email",
@@ -1206,6 +1249,14 @@
         timelineDesc: "준비 일정과 결혼식 당일 일정을 계획하세요.",
         vendorDesc: "웨딩 업체 정보를 한곳에 모아 관리하세요.",
         workspaceWelcome: "나만의 웨딩 플래닝 공간",
+        progressEyebrow: "YOUR WEDDING PROGRESS",
+        progressTitle: "결혼 준비 진행률",
+        progressDescription: "웨딩 체크리스트에서 완료한 항목의 비율을 확인하세요.",
+        progressSource: "웨딩 체크리스트 기준",
+        progressLoading: "진행률을 불러오는 중...",
+        progressCount: "{total}개 항목 중 {done}개 완료",
+        progressEmpty: "웨딩 체크리스트에 항목이 없습니다.",
+        progressError: "진행률을 불러오지 못했습니다.",
         modalSubtitle: "YOUR WEDDING JOURNEY BEGINS HERE",
         workspaceNameLabel: "워크스페이스 이름",
         emailLabel: "이메일",
@@ -2530,6 +2581,7 @@ function applyLanguage() {
  applyChecklistLanguage();
  applyTimelineLanguage();
  applyVendorLanguage();
+ if(currentWorkspace)refreshWeddingProgress();
  document.querySelectorAll("[data-i18n]").forEach(element=>{const key=element.getAttribute("data-i18n");if(translations[lang][key])element.textContent=translations[lang][key];});
  document.getElementById("loadingView").textContent=t("loading");
  document.getElementById("loginOpenBtn").textContent=t("login");
@@ -2550,7 +2602,7 @@ function applyLanguage() {
     }
 
     function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView","vendorView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
-    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();});
+    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();if(view==="workspace"&&currentUser&&currentWorkspace)refreshWeddingProgress();});
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       if (currentUser && currentWorkspace) {
@@ -2603,6 +2655,33 @@ function applyLanguage() {
       const button = document.getElementById("submitBtn");
       button.disabled = isLoading;
       button.style.opacity = isLoading ? ".6" : "1";
+    }
+
+    function renderWeddingProgress(done,total){
+      const percent=total?Math.round((done/total)*100):0;
+      const percentEl=document.getElementById("weddingProgressPercent");
+      const countEl=document.getElementById("weddingProgressCount");
+      const fill=document.getElementById("weddingProgressFill");
+      const bar=document.getElementById("weddingProgressBar");
+      if(!percentEl||!countEl||!fill||!bar)return;
+      percentEl.textContent=percent+"%";
+      countEl.textContent=total?t("progressCount").replace("{done}",done).replace("{total}",total):t("progressEmpty");
+      fill.style.width=percent+"%";
+      bar.setAttribute("aria-valuenow",String(percent));
+    }
+    async function refreshWeddingProgress(){
+      if(!currentWorkspace)return;
+      const countEl=document.getElementById("weddingProgressCount");
+      if(countEl)countEl.textContent=t("progressLoading");
+      const {data,error}=await supabaseClient.from("wedding_checklist").select("is_completed").eq("workspace_id",currentWorkspace.id);
+      if(error){
+        const percentEl=document.getElementById("weddingProgressPercent");
+        if(percentEl)percentEl.textContent="—%";
+        if(countEl)countEl.textContent=t("progressError");
+        return;
+      }
+      const items=data||[];
+      renderWeddingProgress(items.filter(item=>item.is_completed).length,items.length);
     }
 
     async function loadWorkspace(user, requestedName = "My Wedding") {
@@ -2662,6 +2741,7 @@ function applyLanguage() {
         currentWorkspace = workspace;
         await ensureWeddingChecklist();
         await refreshWeddingReminders();
+        await refreshWeddingProgress();
 
         document.getElementById("workspaceTitle").textContent =
           workspace.name;
