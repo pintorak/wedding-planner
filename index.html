@@ -1205,7 +1205,14 @@ function clTaskText(item,field){
 }
 function clt(k){const l=document.getElementById("languageSelect").value;return checklistI18n[l]?.[k]||checklistI18n.th[k]||k;}
 function clPhase(v){const m={"12+ months":"phase12","9-12 months":"phase9","6-9 months":"phase6","3-6 months":"phase3","1-3 months":"phase1to3","1 month":"phase1","1 week":"phaseWeek","wedding day":"phaseDay","custom":"phaseCustom"};return m[v]?clt(m[v]):(v||"");}
-function clCategory(v){if(v==="ไม่ระบุหมวดหมู่")return document.getElementById("languageSelect").value==="en"?"Uncategorized":document.getElementById("languageSelect").value==="ko"?"미분류":v;const m={en:{"งบประมาณ":"Budget","วางแผน":"Planning","สถานที่":"Venue","พิธีการ":"Ceremony","ทีมงาน":"Vendors","ชุดแต่งงาน":"Wedding attire","เครื่องประดับ":"Accessories","ตกแต่ง":"Decoration","อาหาร":"Food","การ์ดและสื่อ":"Invitations & stationery","เอกสาร":"Documents","กำหนดการ":"Timeline","เตรียมตัว":"Preparation","วันแต่งงาน":"Wedding day"},ko:{"งบประมาณ":"예산","วางแผน":"계획","สถานที่":"장소","พิธีการ":"의식","ทีมงาน":"업체","ชุดแต่งงาน":"예복","เครื่องประดับ":"액세서리","ตกแต่ง":"장식","อาหาร":"음식","การ์ดและสื่อ":"초대장 및 인쇄물","เอกสาร":"서류","กำหนดการ":"일정","เตรียมตัว":"준비","วันแต่งงาน":"결혼식 당일"}};const l=document.getElementById("languageSelect").value;return m[l]?.[v]||v;}
+function clCategory(v){
+ const l=document.getElementById("languageSelect").value;
+ const map={
+ "ไม่ระบุหมวดหมู่":{en:"Uncategorized",ko:"미분류"},
+ "งบประมาณ":{en:"Budget",ko:"예산"},"วางแผน":{en:"Planning",ko:"계획"},"สถานที่":{en:"Venue",ko:"장소"},"พิธีการ":{en:"Ceremony",ko:"의식"},"ทีมงาน":{en:"Vendors",ko:"업체"},"ชุดแต่งงาน":{en:"Wedding attire",ko:"웨딩 의상"},"เครื่องประดับ":{en:"Accessories",ko:"액세서리"},"ตกแต่ง":{en:"Decorations",ko:"장식"},"อาหาร":{en:"Food & beverage",ko:"음식 및 음료"},"การ์ดและสื่อ":{en:"Invitations & stationery",ko:"초대장 및 인쇄물"},"เอกสาร":{en:"Documents",ko:"서류"},"กำหนดการ":{en:"Timeline",ko:"일정"},"เตรียมตัว":{en:"Preparation",ko:"준비"},"วันแต่งงาน":{en:"Wedding day",ko:"결혼식 당일"},"ของชำร่วย":{en:"Wedding favors",ko:"답례품"}
+ };
+ return l==="th"?v:(map[v]?.[l]||v);
+}
 function applyChecklistLanguage(){
 const set=(id,k)=>{const e=document.getElementById(id);if(e)e.textContent=clt(k);};
 const formTitle=document.getElementById("checklistFormTitle");if(formTitle)formTitle.textContent=document.getElementById("checklistItemId").value?clt("editTitle"):clt("addTitle");
@@ -1229,6 +1236,15 @@ ko:{privateSpace:"나만의 웨딩 플래닝 공간",saveDate:"결혼 날짜 저
 };
 function ui(k){const l=document.getElementById("languageSelect").value;return globalUiI18n[l]?.[k]??globalUiI18n.th[k]??k;}
 function applyGlobalUiLanguage(){
+ const lang=document.getElementById("languageSelect").value;
+ const password=document.getElementById("password");
+ if(password)password.placeholder=lang==="th"?"อย่างน้อย 6 ตัวอักษร":lang==="ko"?"6자 이상 입력하세요":"At least 6 characters";
+ const workspaceName=document.getElementById("workspaceName");
+ if(workspaceName)workspaceName.placeholder=lang==="th"?"เช่น My Wedding":lang==="ko"?"예: My Wedding":"e.g. My Wedding";
+ const closeAuth=document.querySelector("#authModal .modal-close");
+ if(closeAuth)closeAuth.setAttribute("aria-label",lang==="th"?"ปิด":lang==="ko"?"닫기":"Close");
+ const eye=document.getElementById("eyeBtn");
+ if(eye)eye.setAttribute("aria-label",lang==="th"?"แสดงรหัสผ่าน":lang==="ko"?"비밀번호 표시":"Show password");
  const put=(id,key)=>{const e=document.getElementById(id);if(e)e.textContent=ui(key);};
  put("workspaceWelcomeText","privateSpace");put("weddingDateHeading",currentWorkspace?.wedding_date?"ourWedding":"ourDate");put("weddingDateDescription","dateHelp");put("weddingDateSaveBtn","saveDate");put("weddingReminderHeading","reminderTitle");put("weddingReminderIntro","reminderIntro");put("weddingReminderList","checking");
  put("budgetSubtitle","budgetSubtitle");put("budgetBackBtn","back");put("budgetLabelEstimated","estimated");put("budgetLabelActual","actual");put("budgetLabelPaid","paid");put("budgetLabelOutstanding","outstanding");put("budgetExpenseBreakdownTitle","expenseBreakdown");put("budgetExpenseListTitle","expenseList");put("budgetDonutLabel","actualShort");put("budgetFootnote","budgetFoot");
