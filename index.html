@@ -4,260 +4,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wedding Planner | Your Perfect Day</title>
-  <meta name="theme-color" content="#f8f5ef">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Pinto Studio — Your Perfect Day</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      --cream: #f8f5ef;
+      --paper: #f7f4ee;
+      --ivory: #fcfaf6;
       --white: #fffefa;
-      --brown: #594638;
-      --brown-light: #8b7562;
-      --gold: #b99a68;
-      --line: #e9e1d6;
-      --muted: #93877b;
-      --danger: #a94442;
+      --ink: #352c25;
+      --brown: #655346;
+      --muted: #928579;
+      --gold: #ad9068;
+      --line: #e7dfd3;
+      --soft: #f0ebe2;
+      --danger: #a34f49;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", "Noto Sans Thai", sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--cream);
-      color: var(--brown);
-      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select {
       font: inherit;
     }
 
-    button { cursor: pointer; }
+    button {
+      cursor: pointer;
+    }
 
-    .topbar {
+    .site-header {
+      height: 82px;
+      padding: 0 7%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 20px 6%;
+      justify-content: space-between;
       border-bottom: 1px solid var(--line);
-      background: rgba(255,254,250,.9);
-      gap: 15px;
+      background: rgba(252,250,246,.94);
     }
 
     .brand {
-      font-size: 23px;
-      letter-spacing: 2px;
-      font-weight: normal;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .brand small {
-      display: block;
-      font-size: 10px;
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 27px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .brand-caption {
+      font-size: 8px;
       letter-spacing: 4px;
       color: var(--gold);
-      margin-top: 5px;
     }
 
-    .top-actions {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 17px;
     }
 
-    select, .outline-btn {
-      border: 1px solid var(--line);
+    .language-select {
+      border: none;
       background: transparent;
       color: var(--brown);
-      padding: 9px 12px;
-      border-radius: 4px;
+      padding: 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .text-button {
+      border: none;
+      background: transparent;
+      color: var(--brown);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gold);
     }
 
     .hero {
-      text-align: center;
-      padding: 75px 20px 55px;
+      max-width: 1180px;
+      margin: auto;
+      padding: 105px 35px 92px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-copy {
+      padding: 15px 0;
     }
 
     .eyebrow {
-      color: var(--gold);
+      font-size: 10px;
       letter-spacing: 4px;
-      font-size: 11px;
+      color: var(--gold);
       text-transform: uppercase;
     }
 
-    h1 {
-      font-weight: normal;
-      font-size: clamp(34px, 6vw, 58px);
-      line-height: 1.15;
-      margin: 18px 0;
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(58px, 7vw, 92px);
+      line-height: .94;
+      letter-spacing: -1.5px;
+      margin: 25px 0 24px;
     }
 
-    .hero p {
+    .hero h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--brown);
+      margin-left: 45px;
+    }
+
+    .hero-description {
+      max-width: 390px;
       color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 14px;
+      font-size: 12px;
+      line-height: 2.1;
+      margin-bottom: 32px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 27px;
+      background: var(--ink);
+      color: var(--white);
+      border: 1px solid var(--ink);
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      transition: background .25s, color .25s;
+    }
+
+    .primary-button:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-art {
+      min-height: 390px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .art-frame {
+      width: min(100%, 390px);
+      height: 390px;
+      border: 1px solid #d9cbbb;
+      padding: 13px;
+      position: relative;
+    }
+
+    .art-inner {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.24), transparent 55%),
+        #e9e0d3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .art-inner::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 290px;
+      border: 1px solid rgba(120,94,69,.25);
+      border-radius: 50% 50% 0 0;
+      bottom: -65px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .art-inner::after {
+      content: "P";
+      font-family: var(--serif);
+      font-size: 150px;
+      font-weight: 400;
+      color: rgba(115,91,68,.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .art-note {
+      position: absolute;
+      bottom: 4px;
+      right: -18px;
+      background: var(--paper);
+      padding: 13px 18px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      letter-spacing: .5px;
+    }
+
+    .section-divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .features-section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 36px 35px 100px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 0 0 38px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 43px;
+      margin: 12px 0 7px;
+    }
+
+    .section-heading p {
+      font-size: 11px;
+      color: var(--muted);
       line-height: 1.8;
     }
 
-    .primary-btn {
-      background: var(--brown);
-      color: white;
-      border: 1px solid var(--brown);
-      padding: 13px 27px;
-      border-radius: 3px;
-      transition: .2s;
-    }
-
-    .primary-btn:hover {
-      background: #75604d;
-    }
-
-    .features {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 10px 25px 75px;
+    .feature-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 17px;
     }
 
-    .feature {
-      background: var(--white);
+    .feature-card {
+      min-width: 0;
+      min-height: 238px;
+      height: 100%;
+      padding: 28px 23px 25px;
+      background: var(--ivory);
       border: 1px solid var(--line);
-      padding: 30px 20px;
-      min-height: 190px;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      transition: border-color .25s, transform .25s;
     }
 
-    .feature .symbol {
-      font-size: 27px;
+    .feature-card:hover {
+      border-color: #bba482;
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      font-family: var(--serif);
+      font-size: 13px;
       color: var(--gold);
-      margin-bottom: 18px;
+      letter-spacing: 1px;
     }
 
-    .feature h3 {
-      font-size: 19px;
-      font-weight: normal;
-      margin: 0 0 12px;
+    .card-icon {
+      width: 35px;
+      height: 35px;
+      margin: 24px 0 20px;
+      color: var(--brown);
     }
 
-    .feature p {
+    .card-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-card h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      margin: 0 0 9px;
+      line-height: 1.1;
+      min-height: 26px;
+    }
+
+    .feature-card p {
+      font-size: 10px;
+      line-height: 1.9;
       color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      line-height: 1.7;
       margin: 0;
     }
 
-    .footer {
-      text-align: center;
-      border-top: 1px solid var(--line);
-      padding: 25px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 2px;
+    .card-arrow {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--gold);
+      font-size: 17px;
     }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 27px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    /* Authentication */
 
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(40,30,20,.5);
-      display: none;
+      z-index: 20;
+      background: rgba(38,31,25,.48);
+      padding: 20px;
+      overflow-y: auto;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 10;
-      overflow-y: auto;
     }
 
-    .modal-backdrop.show { display: flex; }
+    .modal-backdrop.show {
+      display: flex;
+    }
 
-    .modal {
+    .auth-modal {
       width: 100%;
       max-width: 430px;
-      background: var(--white);
-      padding: 35px;
+      background: var(--ivory);
+      padding: 43px 42px 38px;
       position: relative;
-      border: 1px solid var(--line);
       margin: auto;
+      border: 1px solid var(--line);
     }
 
-    .close-btn {
+    .modal-close {
       position: absolute;
-      right: 16px;
-      top: 12px;
-      border: none;
+      top: 15px;
+      right: 18px;
       background: transparent;
+      border: none;
       color: var(--muted);
-      font-size: 24px;
+      font-size: 22px;
+      font-weight: 300;
     }
 
-    .modal h2 {
-      font-weight: normal;
+    .modal-brand {
       text-align: center;
-      margin: 5px 0 8px;
+      font-family: var(--serif);
       font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
     }
 
     .modal-subtitle {
       text-align: center;
-      font-family: Arial, sans-serif;
       color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 25px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 27px;
     }
 
-    .tabs {
+    .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 23px;
+      margin-bottom: 24px;
     }
 
-    .tab {
-      background: transparent;
+    .auth-tab {
       border: none;
+      background: transparent;
       padding: 12px;
       color: var(--muted);
-      border-bottom: 2px solid transparent;
+      font-size: 11px;
+      letter-spacing: 1px;
+      border-bottom: 1px solid transparent;
     }
 
-    .tab.active {
-      color: var(--brown);
+    .auth-tab.active {
+      color: var(--ink);
       border-bottom-color: var(--gold);
     }
 
-    .field {
-      margin-bottom: 16px;
+    .form-field {
+      margin-bottom: 17px;
     }
 
-    .field label {
+    .form-field label {
       display: block;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      margin-bottom: 7px;
-    }
-
-    .field input {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: white;
-      padding: 12px;
-      outline: none;
-      border-radius: 2px;
+      font-size: 10px;
       color: var(--brown);
-      font-family: Arial, sans-serif;
-      font-size: 14px;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
     }
 
-    .field input:focus {
+    .form-field input {
+      width: 100%;
+      height: 45px;
+      border: 1px solid var(--line);
+      background: #fffefa;
+      padding: 0 13px;
+      color: var(--ink);
+      outline: none;
+      font-family: var(--sans);
+      font-size: 12px;
+      border-radius: 0;
+    }
+
+    .form-field input:focus {
       border-color: var(--gold);
     }
 
     .password-wrap {
-      display: flex;
       position: relative;
     }
 
@@ -265,276 +478,473 @@
       padding-right: 48px;
     }
 
-    .eye-btn {
+    .eye-button {
       position: absolute;
-      right: 0;
       top: 0;
-      height: 100%;
+      right: 0;
+      height: 45px;
       width: 45px;
-      border: none;
       background: transparent;
-      color: var(--brown-light);
-      font-size: 17px;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
     }
 
-    .submit-btn {
+    .submit-button {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
-    .message {
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 14px;
-      color: var(--danger);
+    .auth-message {
       text-align: center;
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--danger);
+      margin-top: 15px;
       overflow-wrap: anywhere;
     }
 
-    .message.success { color: #547653; }
+    .auth-message.success {
+      color: #617c60;
+    }
+
+    /* Workspace */
 
     .workspace-view {
       display: none;
-      max-width: 1050px;
-      margin: 55px auto;
-      padding: 0 22px 70px;
+      min-height: 70vh;
+      max-width: 1180px;
+      margin: auto;
+      padding: 70px 35px 100px;
     }
 
-    .workspace-heading {
+    .workspace-top {
       text-align: center;
-      margin-bottom: 35px;
+      margin-bottom: 50px;
     }
 
-    .workspace-heading h2 {
-      font-weight: normal;
-      font-size: 36px;
-      margin: 10px 0;
+    .workspace-top h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 54px;
+      margin: 13px 0 8px;
     }
 
-    .workspace-heading p {
-      font-family: Arial, sans-serif;
+    .workspace-top p {
+      font-size: 11px;
       color: var(--muted);
-      font-size: 13px;
     }
 
     .workspace-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
     .workspace-card {
-      background: var(--white);
+      min-height: 190px;
+      padding: 27px 30px;
+      background: var(--ivory);
       border: 1px solid var(--line);
-      padding: 28px;
-      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .workspace-card .symbol {
-      color: var(--gold);
-      font-size: 24px;
+    .workspace-card .card-icon {
+      margin: 0 0 18px;
     }
 
-    .workspace-card h3 {
-      font-weight: normal;
-      font-size: 21px;
-      margin: 12px 0 7px;
+    .workspace-card h2 {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+      margin: 0 0 8px;
     }
 
     .workspace-card p {
-      font-family: Arial, sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      line-height: 1.6;
       margin: 0;
+      line-height: 1.8;
     }
 
     .workspace-toolbar {
-      display: flex;
-      justify-content: flex-end;
+      display: none;
       align-items: center;
-      gap: 12px;
-      padding: 20px 6%;
+      justify-content: flex-end;
+      padding: 14px 7%;
+      background: var(--ivory);
       border-bottom: 1px solid var(--line);
-      background: var(--white);
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      color: var(--muted);
     }
 
-    .loading {
+    .logout-button {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--gold);
+      padding: 8px 0;
+      color: var(--brown);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .loading-view {
+      display: none;
       text-align: center;
-      padding: 50px 20px;
+      padding: 70px 20px;
       color: var(--muted);
-      font-family: Arial, sans-serif;
+      font-size: 12px;
     }
 
-    @media (max-width: 760px) {
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding-top: 55px; }
+    @media (max-width: 850px) {
+      .hero {
+        gap: 30px;
+        padding-top: 75px;
+      }
+
+      .hero-art {
+        min-height: 330px;
+      }
+
+      .art-frame {
+        height: 330px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 480px) {
-      .topbar { padding: 15px; }
-      .brand { font-size: 18px; }
-      .top-actions { gap: 6px; }
-      select, .outline-btn { padding: 8px; font-size: 11px; }
-      .features { gap: 10px; padding: 10px 14px 45px; }
-      .feature { padding: 22px 12px; min-height: 175px; }
-      .feature h3 { font-size: 16px; }
-      .feature p { font-size: 11px; }
-      .modal { padding: 30px 22px; }
-      .workspace-grid { grid-template-columns: 1fr; }
-      .workspace-heading h2 { font-size: 29px; }
+    @media (max-width: 600px) {
+      .site-header {
+        height: 70px;
+        padding: 0 20px;
+      }
+
+      .brand-name {
+        font-size: 23px;
+      }
+
+      .header-actions {
+        gap: 10px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 25px 55px;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+      }
+
+      .hero-art {
+        min-height: 290px;
+      }
+
+      .art-frame {
+        max-width: 300px;
+        height: 290px;
+      }
+
+      .art-note {
+        right: 0;
+      }
+
+      .features-section {
+        padding: 30px 18px 65px;
+      }
+
+      .section-heading h2 {
+        font-size: 37px;
+      }
+
+      .feature-grid {
+        gap: 10px;
+      }
+
+      .feature-card {
+        min-height: 220px;
+        padding: 20px 15px;
+      }
+
+      .feature-card h3 {
+        font-size: 20px;
+      }
+
+      .card-icon {
+        margin: 19px 0 17px;
+      }
+
+      .auth-modal {
+        padding: 38px 24px 28px;
+      }
+
+      .workspace-view {
+        padding: 50px 18px 70px;
+      }
+
+      .workspace-top h1 {
+        font-size: 43px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-caption {
+        letter-spacing: 2px;
+      }
+
+      .language-select {
+        padding: 5px;
+      }
+
+      .feature-card {
+        padding: 17px 12px;
+      }
+
+      .feature-card h3 {
+        font-size: 18px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      PINTO STUDIO
-      <small>WEDDING PLANNER</small>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="#" onclick="showHome(); return false;">
+      <span class="brand-name">PINTO STUDIO</span>
+      <span class="brand-caption">WEDDING PLANNER</span>
+    </a>
 
-    <div class="top-actions">
-      <select id="languageSelect" aria-label="Language">
-        <option value="th">ไทย</option>
-        <option value="en">English</option>
-        <option value="ko">한국어</option>
+    <div class="header-actions">
+      <select class="language-select" id="languageSelect" aria-label="Language">
+        <option value="th">TH</option>
+        <option value="en">EN</option>
+        <option value="ko">KO</option>
       </select>
-      <button class="outline-btn" id="loginOpenBtn" onclick="openAuth('login')">
+      <button class="text-button" id="loginOpenBtn" onclick="openAuth('login')" data-i18n="login">
         เข้าสู่ระบบ
+      </button>
+      <button class="logout-button" id="logoutBtn" onclick="logout()" style="display:none;" data-i18n="logout">
+        ออกจากระบบ
       </button>
     </div>
   </header>
 
   <main id="homeView">
+
     <section class="hero">
-      <div class="eyebrow" data-i18n="eyebrow">YOUR WEDDING JOURNEY</div>
-      <h1 data-i18n="heroTitle">Plan Your Perfect Day</h1>
-      <p data-i18n="heroText">
-        วางแผนวันสำคัญของคุณอย่างเป็นระบบ<br>
-        ตั้งแต่วันแรกจนถึงวันแต่งงาน
-      </p>
-      <button class="primary-btn" onclick="openAuth('signup')" data-i18n="startBtn">
-        เริ่มต้นใช้งาน
-      </button>
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="eyebrow">A THOUGHTFUL WAY TO PLAN</div>
+
+        <h1>
+          Your
+          <span>Perfect Day.</span>
+        </h1>
+
+        <p class="hero-description" data-i18n="heroText">
+          ทุกช่วงเวลาของการเตรียมงานแต่งงานมีความหมาย
+          จัดการทุกรายละเอียดของวันสำคัญได้อย่างเรียบง่าย
+          และเป็นระบบในพื้นที่ของคุณเอง
+        </p>
+
+        <button class="primary-button" onclick="openAuth('signup')" data-i18n="startBtn">
+          เริ่มต้นใช้งาน
+        </button>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-frame">
+          <div class="art-inner"></div>
+        </div>
+        <div class="art-note">A day to remember</div>
+      </div>
     </section>
 
-    <section class="features">
-      <article class="feature">
-        <div class="symbol">♡</div>
-        <h3>Wedding Checklist</h3>
-        <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
-      </article>
+    <div class="section-divider">THE PLANNING COLLECTION</div>
 
-      <article class="feature">
-        <div class="symbol">◇</div>
-        <h3>Wedding Budget</h3>
-        <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
-      </article>
+    <section class="features-section">
+      <div class="section-heading">
+        <div class="eyebrow" data-i18n="sectionEyebrow">EVERY DETAIL, IN ONE PLACE</div>
+        <h2 data-i18n="sectionTitle">Plan with intention</h2>
+        <p data-i18n="sectionText">พื้นที่สำหรับจัดการทุกรายละเอียดของวันสำคัญ</p>
+      </div>
 
-      <article class="feature">
-        <div class="symbol">✧</div>
-        <h3>Wedding Timeline</h3>
-        <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
-      </article>
+      <div class="feature-grid">
 
-      <article class="feature">
-        <div class="symbol">❀</div>
-        <h3>Vendor List</h3>
-        <p data-i18n="vendorDesc">รวบรวมข้อมูลผู้ให้บริการและการจอง</p>
-      </article>
+        <article class="feature-card">
+          <span class="card-number">01</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 32 32">
+              <rect x="5.5" y="6.5" width="21" height="21" rx="1"/>
+              <path d="M10 4.5v4M22 4.5v4M5.5 12h21"/>
+              <path d="m11 19 3 3 7-7"/>
+            </svg>
+          </div>
+          <h3>Wedding Checklist</h3>
+          <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-number">02</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="11"/>
+              <path d="M19.5 11.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 4 7.5 1.9 7.5 5.9 0 1.7-1.6 3-4 3-1.7 0-3.2-.6-4-1.7M16 7v18"/>
+            </svg>
+          </div>
+          <h3>Wedding Budget</h3>
+          <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-number">03</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="11"/>
+              <path d="M16 9v7l5 3"/>
+              <path d="M16 3v2M29 16h-2M16 29v-2M3 16h2"/>
+            </svg>
+          </div>
+          <h3>Wedding Timeline</h3>
+          <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-number">04</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 32 32">
+              <path d="M5 27V9l11-5 11 5v18"/>
+              <path d="M3 27h26M10 13h3M19 13h3M10 18h3M19 18h3M14 27v-5h4v5"/>
+            </svg>
+          </div>
+          <h3>Vendor List</h3>
+          <p data-i18n="vendorDesc">รวบรวมข้อมูลผู้ให้บริการและการจอง</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+      </div>
     </section>
   </main>
 
   <section id="workspaceView" class="workspace-view">
-    <div class="workspace-heading">
-      <div class="eyebrow">YOUR PRIVATE WORKSPACE</div>
-      <h2 id="workspaceTitle">My Wedding</h2>
+    <div class="workspace-top">
+      <div class="eyebrow">YOUR PRIVATE SPACE</div>
+      <h1 id="workspaceTitle">My Wedding</h1>
       <p data-i18n="workspaceWelcome">พื้นที่วางแผนงานแต่งงานของคุณ</p>
     </div>
 
     <div class="workspace-grid">
+
       <article class="workspace-card">
-        <div class="symbol">♡</div>
-        <h3>Wedding Checklist</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32">
+            <rect x="5.5" y="6.5" width="21" height="21" rx="1"/>
+            <path d="M10 4.5v4M22 4.5v4M5.5 12h21"/>
+            <path d="m11 19 3 3 7-7"/>
+          </svg>
+        </div>
+        <h2>Wedding Checklist</h2>
         <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
       </article>
 
       <article class="workspace-card">
-        <div class="symbol">◇</div>
-        <h3>Wedding Budget</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="11"/>
+            <path d="M19.5 11.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 4 7.5 1.9 7.5 5.9 0 1.7-1.6 3-4 3-1.7 0-3.2-.6-4-1.7M16 7v18"/>
+          </svg>
+        </div>
+        <h2>Wedding Budget</h2>
         <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
       </article>
 
       <article class="workspace-card">
-        <div class="symbol">✧</div>
-        <h3>Wedding Timeline</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="11"/>
+            <path d="M16 9v7l5 3"/>
+            <path d="M16 3v2M29 16h-2M16 29v-2M3 16h2"/>
+          </svg>
+        </div>
+        <h2>Wedding Timeline</h2>
         <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
       </article>
 
       <article class="workspace-card">
-        <div class="symbol">❀</div>
-        <h3>Vendor List</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 32 32">
+            <path d="M5 27V9l11-5 11 5v18"/>
+            <path d="M3 27h26M10 13h3M19 13h3M10 18h3M19 18h3M14 27v-5h4v5"/>
+          </svg>
+        </div>
+        <h2>Vendor List</h2>
         <p data-i18n="vendorDesc">รวบรวมข้อมูลผู้ให้บริการและการจอง</p>
       </article>
+
     </div>
   </section>
 
-  <div class="footer">PINTO STUDIO · YOUR SPECIAL DAY</div>
+  <div class="loading-view" id="loadingView">กำลังโหลดข้อมูล...</div>
 
+  <footer class="site-footer">
+    PINTO STUDIO &nbsp; · &nbsp; YOUR PERFECT DAY
+  </footer>
+
+  <!-- Authentication Modal -->
   <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <button class="close-btn" onclick="closeAuth()" aria-label="Close">×</button>
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeAuth()" aria-label="Close">×</button>
 
-      <h2 data-i18n="modalTitle">Welcome</h2>
+      <div class="modal-brand">PINTO STUDIO</div>
       <div class="modal-subtitle" data-i18n="modalSubtitle">
-        เริ่มต้นวางแผนวันสำคัญของคุณ
+        YOUR WEDDING JOURNEY BEGINS HERE
       </div>
 
-      <div class="tabs">
-        <button class="tab active" id="signupTab" onclick="switchTab('signup')" data-i18n="signup">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="signupTab" onclick="switchTab('signup')" data-i18n="signup">
           สมัครสมาชิก
         </button>
-        <button class="tab" id="loginTab" onclick="switchTab('login')" data-i18n="login">
+        <button class="auth-tab" id="loginTab" onclick="switchTab('login')" data-i18n="login">
           เข้าสู่ระบบ
         </button>
       </div>
 
       <form id="authForm">
-        <div class="field" id="nameField">
+        <div class="form-field" id="nameField">
           <label for="workspaceName" data-i18n="workspaceNameLabel">ชื่อ Workspace</label>
           <input id="workspaceName" type="text" placeholder="เช่น My Wedding">
         </div>
 
-        <div class="field">
+        <div class="form-field">
           <label for="email" data-i18n="emailLabel">อีเมล</label>
           <input id="email" type="email" autocomplete="email" required placeholder="your@email.com">
         </div>
 
-        <div class="field">
+        <div class="form-field">
           <label for="password" data-i18n="passwordLabel">รหัสผ่าน</label>
           <div class="password-wrap">
             <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร">
-            <button class="eye-btn" type="button" onclick="togglePassword()" id="eyeBtn" aria-label="Show password">◉</button>
+            <button class="eye-button" type="button" onclick="togglePassword()" id="eyeBtn" aria-label="Show password">◉</button>
           </div>
         </div>
 
-        <button class="primary-btn submit-btn" id="submitBtn" type="submit" data-i18n="signup">
+        <button class="primary-button submit-button" id="submitBtn" type="submit" data-i18n="signup">
           สมัครสมาชิก
         </button>
       </form>
 
-      <div class="message" id="authMessage"></div>
+      <div class="auth-message" id="authMessage"></div>
     </div>
-  </div>
-
-  <div id="loadingView" class="loading" style="display:none;">
-    กำลังโหลดข้อมูล...
   </div>
 
   <script>
@@ -552,24 +962,24 @@
 
     const translations = {
       th: {
-        eyebrow: "YOUR WEDDING JOURNEY",
-        heroTitle: "Plan Your Perfect Day",
-        heroText: "วางแผนวันสำคัญของคุณอย่างเป็นระบบ ตั้งแต่วันแรกจนถึงวันแต่งงาน",
+        login: "เข้าสู่ระบบ",
+        logout: "ออกจากระบบ",
+        signup: "สมัครสมาชิก",
+        eyebrow: "A THOUGHTFUL WAY TO PLAN",
+        heroText: "ทุกช่วงเวลาของการเตรียมงานแต่งงานมีความหมาย จัดการทุกรายละเอียดของวันสำคัญได้อย่างเรียบง่าย และเป็นระบบในพื้นที่ของคุณเอง",
         startBtn: "เริ่มต้นใช้งาน",
+        sectionEyebrow: "EVERY DETAIL, IN ONE PLACE",
+        sectionTitle: "Plan with intention",
+        sectionText: "พื้นที่สำหรับจัดการทุกรายละเอียดของวันสำคัญ",
         checklistDesc: "รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน",
         budgetDesc: "วางแผนงบประมาณและติดตามค่าใช้จ่าย",
         timelineDesc: "กำหนดการเตรียมงานและตารางวันแต่งงาน",
         vendorDesc: "รวบรวมข้อมูลผู้ให้บริการและการจอง",
         workspaceWelcome: "พื้นที่วางแผนงานแต่งงานของคุณ",
-        modalTitle: "Welcome",
         modalSubtitle: "เริ่มต้นวางแผนวันสำคัญของคุณ",
-        signup: "สมัครสมาชิก",
-        login: "เข้าสู่ระบบ",
         workspaceNameLabel: "ชื่อ Workspace",
         emailLabel: "อีเมล",
         passwordLabel: "รหัสผ่าน",
-        loginOpen: "เข้าสู่ระบบ",
-        logout: "ออกจากระบบ",
         loading: "กำลังโหลดข้อมูล...",
         signupSuccess: "สมัครสมาชิกสำเร็จ กำลังเข้าสู่ Workspace...",
         loginSuccess: "เข้าสู่ระบบสำเร็จ กำลังโหลด Workspace...",
@@ -577,24 +987,24 @@
         error: "เกิดข้อผิดพลาด: "
       },
       en: {
-        eyebrow: "YOUR WEDDING JOURNEY",
-        heroTitle: "Plan Your Perfect Day",
-        heroText: "Organize every detail of your special day, from the first step to the wedding day.",
-        startBtn: "Get Started",
+        login: "Log In",
+        logout: "Log Out",
+        signup: "Sign Up",
+        eyebrow: "A THOUGHTFUL WAY TO PLAN",
+        heroText: "Every moment of your wedding journey matters. Organize the details of your special day in one thoughtful, private space.",
+        startBtn: "GET STARTED",
+        sectionEyebrow: "EVERY DETAIL, IN ONE PLACE",
+        sectionTitle: "Plan with intention",
+        sectionText: "A considered space for every detail of your special day.",
         checklistDesc: "Keep track of everything you need to prepare.",
         budgetDesc: "Plan your budget and track expenses.",
         timelineDesc: "Organize your planning dates and wedding-day schedule.",
         vendorDesc: "Keep your wedding vendor information in one place.",
         workspaceWelcome: "Your private wedding planning space",
-        modalTitle: "Welcome",
-        modalSubtitle: "Start planning your special day",
-        signup: "Sign Up",
-        login: "Log In",
+        modalSubtitle: "YOUR WEDDING JOURNEY BEGINS HERE",
         workspaceNameLabel: "Workspace Name",
         emailLabel: "Email",
         passwordLabel: "Password",
-        loginOpen: "Log In",
-        logout: "Log Out",
         loading: "Loading...",
         signupSuccess: "Account created. Opening your workspace...",
         loginSuccess: "Login successful. Loading your workspace...",
@@ -602,24 +1012,24 @@
         error: "Something went wrong: "
       },
       ko: {
-        eyebrow: "YOUR WEDDING JOURNEY",
-        heroTitle: "Plan Your Perfect Day",
-        heroText: "처음부터 결혼식 당일까지 특별한 날을 체계적으로 준비하세요.",
+        login: "로그인",
+        logout: "로그아웃",
+        signup: "회원가입",
+        eyebrow: "A THOUGHTFUL WAY TO PLAN",
+        heroText: "결혼을 준비하는 모든 순간은 소중합니다. 특별한 날의 모든 세부 사항을 나만의 공간에서 체계적으로 관리하세요.",
         startBtn: "시작하기",
+        sectionEyebrow: "EVERY DETAIL, IN ONE PLACE",
+        sectionTitle: "Plan with intention",
+        sectionText: "특별한 날을 위한 모든 준비를 한곳에서 관리하세요.",
         checklistDesc: "결혼식 준비 항목을 관리하세요.",
         budgetDesc: "예산과 지출을 관리하세요.",
         timelineDesc: "준비 일정과 결혼식 당일 일정을 계획하세요.",
         vendorDesc: "웨딩 업체 정보를 한곳에 모아 관리하세요.",
         workspaceWelcome: "나만의 웨딩 플래닝 공간",
-        modalTitle: "Welcome",
-        modalSubtitle: "특별한 날을 계획해 보세요",
-        signup: "회원가입",
-        login: "로그인",
+        modalSubtitle: "YOUR WEDDING JOURNEY BEGINS HERE",
         workspaceNameLabel: "워크스페이스 이름",
         emailLabel: "이메일",
         passwordLabel: "비밀번호",
-        loginOpen: "로그인",
-        logout: "로그아웃",
         loading: "불러오는 중...",
         signupSuccess: "가입 성공. 워크스페이스로 이동합니다...",
         loginSuccess: "로그인 성공. 워크스페이스를 불러옵니다...",
@@ -644,8 +1054,14 @@
         }
       });
 
-      document.getElementById("loginOpenBtn").textContent = t("loginOpen");
       document.getElementById("loadingView").textContent = t("loading");
+      document.getElementById("loginOpenBtn").textContent = t("login");
+
+      const logoutButton = document.getElementById("logoutBtn");
+      if (logoutButton) logoutButton.textContent = t("logout");
+
+      document.getElementById("submitBtn").textContent =
+        currentTab === "signup" ? t("signup") : t("login");
     }
 
     document.getElementById("languageSelect").addEventListener("change", applyLanguage);
@@ -658,6 +1074,16 @@
     function closeAuth() {
       document.getElementById("authModal").classList.remove("show");
       setMessage("");
+    }
+
+    function showHome() {
+      if (currentUser && currentWorkspace) {
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("workspaceView").style.display = "block";
+      } else {
+        document.getElementById("workspaceView").style.display = "none";
+        document.getElementById("homeView").style.display = "block";
+      }
     }
 
     function switchTab(tab) {
@@ -694,7 +1120,7 @@
     function setMessage(message, success = false) {
       const box = document.getElementById("authMessage");
       box.textContent = message;
-      box.className = success ? "message success" : "message";
+      box.className = success ? "auth-message success" : "auth-message";
     }
 
     function setLoading(isLoading) {
@@ -712,7 +1138,6 @@
       document.getElementById("loadingView").style.display = "block";
 
       try {
-        // ตรวจสอบก่อนว่าผู้ใช้นี้มี Workspace อยู่แล้วหรือไม่
         const { data: memberships, error: memberError } = await supabaseClient
           .from("workspace_members")
           .select("workspace_id, role")
@@ -735,7 +1160,6 @@
           if (workspaceError) throw workspaceError;
           workspace = existingWorkspace;
         } else {
-          // ถ้ายังไม่มี Workspace ให้เรียก RPC ที่สร้างไว้ใน Supabase
           const { data: createdRows, error: createError } =
             await supabaseClient.rpc("create_my_workspace", {
               p_name: requestedName
@@ -764,38 +1188,20 @@
 
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("workspaceView").style.display = "block";
-
-        showLogoutButton();
+        document.getElementById("loginOpenBtn").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "inline-block";
 
       } catch (error) {
         console.error("Workspace error:", error);
+
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
-        showLogoutButton();
+
+        document.getElementById("loginOpenBtn").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "inline-block";
 
         alert(t("error") + error.message);
       }
-    }
-
-    function showLogoutButton() {
-      const oldButton = document.getElementById("logoutBtn");
-      if (oldButton) oldButton.remove();
-
-      const button = document.createElement("button");
-      button.id = "logoutBtn";
-      button.className = "outline-btn";
-      button.textContent = t("logout");
-      button.onclick = logout;
-
-      document.querySelector(".top-actions").appendChild(button);
-      document.getElementById("loginOpenBtn").style.display = "none";
-    }
-
-    function hideLogoutButton() {
-      const button = document.getElementById("logoutBtn");
-      if (button) button.remove();
-
-      document.getElementById("loginOpenBtn").style.display = "inline-block";
     }
 
     async function logout() {
@@ -813,7 +1219,8 @@
       document.getElementById("loadingView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
 
-      hideLogoutButton();
+      document.getElementById("loginOpenBtn").style.display = "inline-block";
+      document.getElementById("logoutBtn").style.display = "none";
     }
 
     document.getElementById("authForm").addEventListener("submit", async function(event) {
@@ -865,7 +1272,6 @@
       }
     });
 
-    // เมื่อเปิดเว็บไซต์ ให้ตรวจสอบว่ามีผู้ใช้ล็อกอินค้างไว้หรือไม่
     async function restoreSession() {
       const { data, error } = await supabaseClient.auth.getSession();
 
@@ -883,9 +1289,13 @@
       if (event === "SIGNED_OUT") {
         currentUser = null;
         currentWorkspace = null;
+
         document.getElementById("workspaceView").style.display = "none";
+        document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
-        hideLogoutButton();
+
+        document.getElementById("loginOpenBtn").style.display = "inline-block";
+        document.getElementById("logoutBtn").style.display = "none";
       }
     });
 
@@ -895,4 +1305,3 @@
 
 </body>
 </html>
-
