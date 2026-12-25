@@ -929,7 +929,7 @@
 
     <div class="workspace-grid">
 
-      <article class="workspace-card" onclick="openChecklist()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openChecklist()">
+      <article class="workspace-card" onclick="window.openChecklist()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')window.openChecklist()">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <rect x="5.5" y="6.5" width="21" height="21" rx="1"/>
@@ -941,7 +941,7 @@
         <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
       </article>
 
-      <article class="workspace-card" onclick="openBudget()" role="button" tabindex="0">
+      <article class="workspace-card" onclick="window.openBudget()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')window.openBudget()">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <circle cx="16" cy="16" r="11"/>
@@ -952,7 +952,7 @@
         <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
       </article>
 
-      <article class="workspace-card" onclick="openTimeline()" role="button" tabindex="0">
+      <article class="workspace-card" onclick="window.openTimeline()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')window.openTimeline()">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <circle cx="16" cy="16" r="11"/>
@@ -3261,6 +3261,10 @@ async function saveWeddingDate(){
         document.getElementById("logoutBtn").style.display = "none";
       }
     });
+
+    window.openChecklist = openChecklist;
+    window.openBudget = openBudget;
+    window.openTimeline = openTimeline;
 
     applyLanguage();
     restoreSession();
