@@ -625,7 +625,7 @@
     .module-title{font-family:var(--serif);font-size:48px;font-weight:400;margin:8px 0}
     .module-subtitle{color:var(--muted);font-size:11px;line-height:1.8}
     .secondary-button{background:transparent;border:1px solid var(--line);color:var(--brown);padding:12px 18px;font-size:10px;letter-spacing:1px}
-    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}
+    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}.checklist-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.checklist-category-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.checklist-filter-btn{background:transparent;border:1px solid var(--line);color:var(--brown);padding:9px 12px;font-size:10px}.checklist-filter-btn.active,.checklist-filter-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
     .checklist-stats{color:var(--muted);font-size:11px}
     .checklist-add{background:var(--ink);color:white;border:1px solid var(--ink);padding:13px 20px;font-size:10px;letter-spacing:1px}
     .checklist-list{display:grid;gap:10px}
@@ -971,7 +971,7 @@
   <section id="checklistView" class="module-view">
     <div class="module-header"><div><div class="eyebrow">YOUR WEDDING, STEP BY STEP</div><h1 class="module-title">Wedding Checklist</h1><div class="module-subtitle">จัดการรายการเตรียมงานและติดตามความคืบหน้าในที่เดียว</div></div>
       <button class="secondary-button" type="button" onclick="backToWorkspace()">← กลับไปหน้าหลัก</button></div>
-    <div class="checklist-toolbar"><div class="checklist-stats" id="checklistStats">กำลังโหลดรายการ...</div><button class="checklist-add" type="button" onclick="openChecklistForm()">+ เพิ่มรายการ</button></div>
+    <div class="checklist-toolbar"><div class="checklist-stats" id="checklistStats">กำลังโหลดรายการ...</div><div class="checklist-toolbar-right"><div class="checklist-category-filters" id="checklistCategoryFilters" aria-label="เลือกหมวดหมู่"></div><button class="checklist-add" type="button" onclick="openChecklistForm()">+ เพิ่มรายการ</button></div></div>
     <div class="checklist-list" id="checklistList"></div>
   </section>
   <div class="checklist-modal" id="checklistModal"><div class="checklist-form-panel">
@@ -1643,17 +1643,37 @@
     }
 
     let checklistItems = [];
+    let selectedChecklistCategory = "__all__";
     function backToWorkspace(){document.getElementById("checklistView").style.display="none";document.getElementById("workspaceView").style.display="block";}
     async function openChecklist(){if(!currentUser||!currentWorkspace){openAuth("login");return;}document.getElementById("homeView").style.display="none";document.getElementById("workspaceView").style.display="none";document.getElementById("checklistView").style.display="block";await refreshChecklist();}
     async function refreshChecklist(){
       const list=document.getElementById("checklistList"),stats=document.getElementById("checklistStats");list.innerHTML='<div class="checklist-empty">กำลังโหลดรายการ...</div>';
       const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,category,planning_phase,description,due_date,is_completed,completed_at,notes,sort_order,assigned_to").eq("workspace_id",currentWorkspace.id).order("sort_order",{ascending:true}).order("due_date",{ascending:true,nullsFirst:false});
       if(error){list.innerHTML='<div class="checklist-empty">โหลดรายการไม่สำเร็จ: '+escapeChecklistText(error.message)+'</div>';stats.textContent="";return;}
-      checklistItems=data||[];const done=checklistItems.filter(item=>item.is_completed).length;stats.textContent="เสร็จแล้ว "+done+" จาก "+checklistItems.length+" รายการ";
+      checklistItems=data||[];const done=checklistItems.filter(item=>item.is_completed).length;stats.textContent="เสร็จแล้ว "+done+" จาก "+checklistItems.length+" รายการ";renderChecklistCategoryFilters();
       if(!checklistItems.length){list.innerHTML='<div class="checklist-empty">ยังไม่มีรายการเตรียมงาน<br>กด “+ เพิ่มรายการ” เพื่อเริ่มต้นวางแผนงานแต่งงานของคุณ</div>';return;}
-      list.innerHTML=checklistItems.map(item=>{
+      const visibleItems=selectedChecklistCategory==="__all__"?checklistItems:checklistItems.filter(item=>(item.category||"ไม่ระบุหมวดหมู่")===selectedChecklistCategory);
+      if(!visibleItems.length){list.innerHTML='<div class="checklist-empty">หมวดหมู่นี้ยังไม่มีรายการ</div>';return;}
+      list.innerHTML=visibleItems.map(item=>{
         const due=item.due_date?"ครบกำหนด "+formatChecklistDate(item.due_date):"",assigneeLabel={groom:"ผู้รับผิดชอบ: เจ้าบ่าว",bride:"ผู้รับผิดชอบ: เจ้าสาว",together:"ผู้รับผิดชอบ: ทำร่วมกัน"}[item.assigned_to]||"",meta=[item.category,item.planning_phase,due,assigneeLabel].filter(Boolean).map(escapeChecklistText).join(" · ");
-        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ: เลือก</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
+        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
+      }).join("");
+    }
+    function renderChecklistCategoryFilters(){
+      const container=document.getElementById("checklistCategoryFilters");if(!container)return;
+      const categories=[...new Set(checklistItems.map(item=>(item.category||"ไม่ระบุหมวดหมู่").trim()).filter(Boolean))];
+      if(selectedChecklistCategory!=="__all__"&&!categories.includes(selectedChecklistCategory))selectedChecklistCategory="__all__";
+      const options=[{value:"__all__",label:"ทั้งหมด"},...categories.map(category=>({value:category,label:category}))];
+      container.innerHTML=options.map(option=>'<button type="button" class="checklist-filter-btn '+(selectedChecklistCategory===option.value?"active":"")+'" aria-pressed="'+(selectedChecklistCategory===option.value)+'" onclick="filterChecklistCategory(\''+escapeChecklistText(option.value)+'\')">'+escapeChecklistText(option.label)+'</button>').join("");
+    }
+    function filterChecklistCategory(category){
+      selectedChecklistCategory=category;renderChecklistCategoryFilters();
+      const list=document.getElementById("checklistList");
+      const visibleItems=selectedChecklistCategory==="__all__"?checklistItems:checklistItems.filter(item=>(item.category||"ไม่ระบุหมวดหมู่")===selectedChecklistCategory);
+      if(!visibleItems.length){list.innerHTML='<div class="checklist-empty">หมวดหมู่นี้ยังไม่มีรายการ</div>';return;}
+      list.innerHTML=visibleItems.map(item=>{
+        const due=item.due_date?"ครบกำหนด "+formatChecklistDate(item.due_date):"",assigneeLabel={groom:"ผู้รับผิดชอบ: เจ้าบ่าว",bride:"ผู้รับผิดชอบ: เจ้าสาว",together:"ผู้รับผิดชอบ: ทำร่วมกัน"}[item.assigned_to]||"",meta=[item.category,item.planning_phase,due,assigneeLabel].filter(Boolean).map(escapeChecklistText).join(" · ");
+        return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="ทำรายการนี้เสร็จแล้ว" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(item.title)+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(item.description)+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="เลือกผู้รับผิดชอบ" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">ผู้รับผิดชอบ</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>เจ้าบ่าว</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>เจ้าสาว</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>ทำร่วมกัน</option></select><button type="button" onclick="editChecklistItem(\''+item.id+'\')">แก้ไข</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">ลบ</button></div></article>';
       }).join("");
     }
     function escapeChecklistText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
