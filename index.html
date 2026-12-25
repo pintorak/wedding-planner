@@ -764,6 +764,14 @@
         font-size: 18px;
       }
     }
+
+    .timeline-date-strip{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:17px 22px;background:#f1ebe1;border:1px solid var(--line);margin:8px 0 25px;color:var(--muted);font-size:11px}.timeline-date-strip strong{color:var(--brown);font-weight:500}
+    .timeline-sample-panel,.timeline-own-section{background:var(--ivory);border:1px solid var(--line);padding:27px;margin-bottom:25px}.timeline-panel-heading,.timeline-own-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.timeline-panel-heading h2,.timeline-own-heading h2{font:500 30px var(--serif);margin:5px 0;color:var(--ink)}.timeline-panel-heading p,.timeline-own-heading p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.timeline-sample-tag{font-size:9px;letter-spacing:1px;color:#8a704c;border:1px solid #d9c8ad;padding:7px 10px;white-space:nowrap}
+    .timeline-sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.timeline-sample-group{border:1px solid var(--line);padding:18px}.timeline-sample-group h3{font:500 21px var(--serif);margin:0 0 13px;color:var(--brown)}.timeline-sample-row{display:grid;grid-template-columns:65px 1fr;gap:10px;padding:10px 0;border-top:1px solid #eee8df;font-size:11px;line-height:1.6}.timeline-sample-row time{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}.timeline-sample-row span{color:var(--brown)}.timeline-use-sample{margin-top:18px}
+    .timeline-own-heading{align-items:center}.timeline-own-list{display:grid;gap:12px}.timeline-section-title{font:500 23px var(--serif);color:var(--brown);margin:18px 0 7px;padding-bottom:8px;border-bottom:1px solid var(--line)}.timeline-item{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:start;padding:17px 18px;background:#fffefa;border:1px solid var(--line)}.timeline-item-time{font:500 21px var(--serif);color:var(--gold);white-space:nowrap}.timeline-item-title{font:500 22px var(--serif);color:var(--ink)}.timeline-item-detail{font-size:11px;color:var(--muted);line-height:1.8;margin-top:5px;white-space:pre-wrap}.timeline-item-actions{display:flex;gap:10px}.timeline-item-actions button{border:0;background:transparent;color:var(--brown);font-size:10px;text-decoration:underline;text-underline-offset:3px;padding:5px}.timeline-empty{padding:36px 20px;text-align:center;border:1px dashed var(--line);color:var(--muted);font-size:12px;line-height:2}.timeline-empty strong{display:block;font:500 25px var(--serif);color:var(--brown);margin-bottom:5px}
+    .timeline-modal{display:none;position:fixed;inset:0;z-index:40;background:rgba(38,31,25,.5);padding:18px;overflow:auto;align-items:center;justify-content:center}.timeline-modal.show{display:flex}.timeline-form-panel{width:100%;max-width:570px;background:var(--ivory);border:1px solid var(--line);padding:30px;margin:auto;position:relative}.timeline-form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.timeline-form-panel input,.timeline-form-panel select,.timeline-form-panel textarea{width:100%;min-height:43px;border:1px solid var(--line);background:var(--white);padding:10px;color:var(--ink);font:12px var(--sans);border-radius:0}.timeline-form-panel textarea{resize:vertical}.timeline-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+    @media(max-width:650px){.timeline-sample-panel,.timeline-own-section{padding:20px 15px}.timeline-sample-grid{grid-template-columns:1fr}.timeline-panel-heading,.timeline-own-heading{flex-direction:column}.timeline-own-heading .checklist-add{width:100%}.timeline-form-grid{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:65px minmax(0,1fr);gap:10px;padding:14px}.timeline-item-actions{grid-column:2;justify-content:flex-start}.timeline-item-title{font-size:20px}.timeline-date-strip{align-items:flex-start;flex-direction:column}}
+
   </style>
 </head>
 
@@ -944,7 +952,7 @@
         <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
       </article>
 
-      <article class="workspace-card">
+      <article class="workspace-card" onclick="openTimeline()" role="button" tabindex="0">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <circle cx="16" cy="16" r="11"/>
@@ -953,7 +961,7 @@
           </svg>
         </div>
         <h2>Wedding Timeline</h2>
-        <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
+        <p data-i18n="timelineDesc">กำหนดเวลาและกิจกรรมในวันแต่งงาน</p>
       </article>
 
       <article class="workspace-card">
@@ -983,6 +991,24 @@
     <div class="budget-content-grid"><section class="budget-panel"><div class="eyebrow">EXPENSE BREAKDOWN</div><h2 id="budgetExpenseBreakdownTitle">สัดส่วนค่าใช้จ่าย</h2><div id="budgetDonut" class="budget-donut-wrap"><div class="budget-donut"><div><strong id="budgetDonutTotal">฿0</strong><span>ค่าใช้จ่ายจริง</span></div></div></div><div id="budgetLegend" class="budget-legend"></div></section><section class="budget-panel"><div class="eyebrow">PAYMENT OVERVIEW</div><h2 id="budgetExpenseListTitle">รายการค่าใช้จ่าย</h2><div id="budgetExpenseList" class="budget-expense-list"><div class="checklist-empty">กำลังโหลดข้อมูล...</div></div></section></div>
     <p class="budget-footnote" id="budgetFootnote">ต้องการเพิ่มหรือแก้ไขค่าใช้จ่าย ให้เข้าไปที่ Wedding Checklist แล้วแก้ไขรายการนั้น ข้อมูลจะอัปเดตที่หน้านี้อัตโนมัติ</p>
   </section>
+  <section id="timelineView" class="module-view">
+    <div class="module-header"><div><div class="eyebrow">THE WEDDING DAY</div><h1 class="module-title">Wedding Timeline</h1><div class="module-subtitle" id="timelineSubtitle">กำหนดเวลาและกิจกรรมในวันแต่งงาน ตั้งแต่ช่วงเช้าจนถึงงานเลี้ยง</div></div><button class="secondary-button" type="button" onclick="backFromTimeline()" id="timelineBackBtn">← กลับไปหน้าหลัก</button></div>
+    <div class="timeline-date-strip"><span id="timelineDateLabel">วันแต่งงาน</span><strong id="timelineWeddingDate">ยังไม่ได้กำหนดวัน</strong></div>
+    <section class="timeline-sample-panel"><div class="timeline-panel-heading"><div><div class="eyebrow">SAMPLE SCHEDULE</div><h2 id="timelineSampleTitle">ตัวอย่างกำหนดการ</h2><p id="timelineSampleIntro">ตัวอย่างเพื่อดูรูปแบบเท่านั้น คุณสามารถปรับเวลาและกิจกรรมให้เหมาะกับงานของคุณ</p></div><span class="timeline-sample-tag" id="timelineSampleTag">ตัวอย่างเท่านั้น</span></div><div id="timelineSampleList" class="timeline-sample-grid"></div><button type="button" class="secondary-button timeline-use-sample" id="timelineUseSampleBtn" onclick="useTimelineSample()">ใช้ตัวอย่างนี้เป็นต้นแบบ</button></section>
+    <section class="timeline-own-section"><div class="timeline-own-heading"><div><div class="eyebrow">OUR WEDDING DAY</div><h2 id="timelineOwnTitle">กำหนดการของเรา</h2><p id="timelineOwnIntro">เพิ่มกิจกรรมและเลือกเวลาให้ตรงกับลำดับงานจริงของคุณ</p></div><button type="button" class="checklist-add" id="timelineAddBtn" onclick="openTimelineForm()">＋ เพิ่มกำหนดการ</button></div><div id="timelineOwnList" class="timeline-own-list"></div></section>
+  </section>
+  <div class="timeline-modal" id="timelineModal"><div class="timeline-form-panel"><button class="modal-close" type="button" onclick="closeTimelineForm()">×</button><div class="eyebrow">OUR WEDDING DAY</div><h2 class="module-title" id="timelineFormTitle" style="font-size:36px">เพิ่มกำหนดการ</h2>
+    <form id="timelineForm"><input type="hidden" id="timelineItemId">
+      <div class="form-field"><label id="timelineActivityLabel" for="timelineActivity">กิจกรรม *</label><input id="timelineActivity" required maxlength="180" placeholder="เช่น พิธีหมั้น"></div>
+      <div class="timeline-form-grid">
+        <div class="form-field"><label id="timelineSectionLabel" for="timelineSection">ช่วงงาน</label><select id="timelineSection"><option value="ช่วงเช้า">ช่วงเช้า</option><option value="ช่วงบ่าย">ช่วงบ่าย</option><option value="ช่วงเย็น">ช่วงเย็น / งานเลี้ยง</option></select></div>
+        <div class="form-field"><label id="timelineStartLabel" for="timelineStart">เวลาเริ่ม *</label><select id="timelineStart" required></select></div>
+        <div class="form-field"><label id="timelineEndLabel" for="timelineEnd">เวลาสิ้นสุด</label><select id="timelineEnd"></select></div>
+      </div>
+      <div class="form-field"><label id="timelineLocationLabel" for="timelineLocation">สถานที่ (ไม่บังคับ)</label><input id="timelineLocation" maxlength="180" placeholder="เช่น ห้องบอลรูม"></div>
+      <div class="form-field"><label id="timelineDescriptionLabel" for="timelineDescription">รายละเอียดเพิ่มเติม (ไม่บังคับ)</label><textarea id="timelineDescription" rows="3" placeholder="รายละเอียดของกิจกรรมนี้"></textarea></div>
+      <div class="timeline-form-actions"><button type="button" class="secondary-button" onclick="closeTimelineForm()" id="timelineCancelBtn">ยกเลิก</button><button type="submit" class="checklist-add" id="timelineSaveBtn">บันทึกกำหนดการ</button></div><div class="auth-message" id="timelineMessage"></div>
+    </form></div></div>
   <div class="checklist-modal" id="checklistModal"><div class="checklist-form-panel">
     <button class="modal-close" type="button" onclick="closeChecklistForm()">×</button><div class="eyebrow" id="checklistFormEyebrow">YOUR PLANNING NOTES</div>
     <h2 class="module-title" id="checklistFormTitle" style="font-size:36px;">เพิ่มรายการ</h2>
@@ -2489,8 +2515,8 @@ function applyLanguage() {
       setMessage("");
     }
 
-    function showAppView(view){["homeView","workspaceView","checklistView","budgetView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
-    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();});
+    function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
+    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();});
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       if (currentUser && currentWorkspace) {
@@ -2899,6 +2925,72 @@ async function saveWeddingDate(){
     }
     function backFromBudget(){if(location.hash==="#budget"){history.back();return;}showAppView("workspace");}
     async function openBudget(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#budget")history.pushState({appView:"budget"},"","#budget");showAppView("budget");await refreshBudget();}
+    const timelineText={
+      th:{subtitle:"กำหนดเวลาและกิจกรรมในวันแต่งงาน ตั้งแต่ช่วงเช้าจนถึงงานเลี้ยง",back:"← กลับไปหน้าหลัก",date:"วันแต่งงาน",noDate:"ยังไม่ได้กำหนดวัน",sample:"ตัวอย่างกำหนดการ",sampleIntro:"ตัวอย่างเพื่อดูรูปแบบเท่านั้น คุณสามารถปรับเวลาและกิจกรรมให้เหมาะกับงานของคุณ",sampleTag:"ตัวอย่างเท่านั้น",useSample:"ใช้ตัวอย่างนี้เป็นต้นแบบ",own:"กำหนดการของเรา",ownIntro:"เพิ่มกิจกรรมและเลือกเวลาให้ตรงกับลำดับงานจริงของคุณ",add:"＋ เพิ่มกำหนดการ",emptyTitle:"ยังไม่มีกำหนดการของคุณ",empty:"เริ่มเพิ่มกิจกรรมตามช่วงเวลาของวันแต่งงาน หรือใช้ตัวอย่างด้านบนเป็นต้นแบบ",emptyButton:"＋ เพิ่มกำหนดการแรก",morning:"ช่วงเช้า",afternoon:"ช่วงบ่าย",evening:"ช่วงเย็น / งานเลี้ยง",activity:"กิจกรรม *",section:"ช่วงงาน",start:"เวลาเริ่ม *",end:"เวลาสิ้นสุด",location:"สถานที่ (ไม่บังคับ)",description:"รายละเอียดเพิ่มเติม (ไม่บังคับ)",edit:"แก้ไข",delete:"ลบ",addTitle:"เพิ่มกำหนดการ",editTitle:"แก้ไขกำหนดการ",cancel:"ยกเลิก",save:"บันทึกกำหนดการ",activityPlaceholder:"เช่น พิธีหมั้น",locationPlaceholder:"เช่น ห้องบอลรูม",descriptionPlaceholder:"รายละเอียดของกิจกรรมนี้",confirmSample:"นำตัวอย่างกำหนดการไปเพิ่มในกำหนดการของคุณใช่ไหม? คุณสามารถแก้ไขหรือลบแต่ละรายการภายหลังได้",confirmDelete:"ต้องการลบกำหนดการนี้ใช่ไหม?",loadFail:"โหลดกำหนดการไม่สำเร็จ: ",saveFail:"บันทึกไม่สำเร็จ: ",deleteFail:"ลบไม่สำเร็จ: ",sampleSuccess:"เพิ่มตัวอย่างลงในกำหนดการของคุณแล้ว คุณสามารถแก้ไขได้ตามต้องการ"},
+      en:{subtitle:"Plan the timing and activities of your wedding day, from morning ceremonies to the reception.",back:"← Back to Workspace",date:"Wedding date",noDate:"Wedding date not set",sample:"Sample schedule",sampleIntro:"A sample for reference. Adjust the times and activities to suit your celebration.",sampleTag:"SAMPLE ONLY",useSample:"Use this sample as a template",own:"Our schedule",ownIntro:"Add activities and choose times to match the flow of your wedding day.",add:"+ Add schedule item",emptyTitle:"Your schedule is empty",empty:"Add activities for each part of your wedding day, or use the sample above as a starting point.",emptyButton:"+ Add your first item",morning:"Morning ceremony",afternoon:"Afternoon",evening:"Evening / Reception",activity:"Activity *",section:"Event period",start:"Start time *",end:"End time",location:"Location (optional)",description:"Additional details (optional)",edit:"Edit",delete:"Delete",addTitle:"Add schedule item",editTitle:"Edit schedule item",cancel:"Cancel",save:"Save schedule",activityPlaceholder:"e.g. Engagement ceremony",locationPlaceholder:"e.g. Ballroom",descriptionPlaceholder:"Add details about this activity",confirmSample:"Add the sample schedule to your own schedule? You can edit or delete each item later.",confirmDelete:"Delete this schedule item?",loadFail:"Could not load timeline: ",saveFail:"Could not save: ",deleteFail:"Could not delete: ",sampleSuccess:"Sample items added. You can edit them anytime."}
+    };
+    const timelineSample=[
+      {section_name:"ช่วงเช้า",start_time:"06:00",end_time:"06:45",title:"แต่งหน้าและทำผม",description:"เจ้าบ่าวและเจ้าสาวเตรียมตัว"},
+      {section_name:"ช่วงเช้า",start_time:"07:00",end_time:"07:45",title:"ขบวนขันหมาก",description:"ต้อนรับขบวนและเริ่มพิธี"},
+      {section_name:"ช่วงเช้า",start_time:"08:00",end_time:"08:45",title:"พิธีหมั้น",description:"แลกแหวนและทำพิธีหมั้น"},
+      {section_name:"ช่วงเช้า",start_time:"09:00",end_time:"09:45",title:"พิธีรดน้ำสังข์",description:"พิธีรับพรจากผู้ใหญ่"},
+      {section_name:"ช่วงเช้า",start_time:"10:00",end_time:"10:45",title:"ถ่ายภาพครอบครัว",description:"ถ่ายภาพร่วมกับครอบครัวและแขก"},
+      {section_name:"ช่วงเย็น",start_time:"17:30",end_time:"18:30",title:"ต้อนรับแขกและลงทะเบียน",description:"เปิดรับแขกและถ่ายภาพหน้างาน"},
+      {section_name:"ช่วงเย็น",start_time:"18:30",end_time:"19:00",title:"เปิดตัวบ่าวสาว",description:"เข้าสู่ช่วงพิธีบนเวที"},
+      {section_name:"ช่วงเย็น",start_time:"19:00",end_time:"19:45",title:"กล่าวขอบคุณและตัดเค้ก",description:"กล่าวต้อนรับ ถ่ายภาพ และตัดเค้ก"},
+      {section_name:"ช่วงเย็น",start_time:"19:45",end_time:"21:00",title:"รับประทานอาหารและสังสรรค์",description:"ร่วมฉลองกับครอบครัวและเพื่อน ๆ"}
+    ];
+    let timelineItems=[];
+    function tl(k){return timelineText[document.getElementById("languageSelect").value==="en"?"en":"th"][k]||timelineText.th[k]||k;}
+    function fillTimelineTimeOptions(selected){let out="";for(let m=0;m<1440;m+=15){const v=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");out+='<option value="'+v+'" '+(selected===v?"selected":"")+'>'+v+'</option>';}return out;}
+    function applyTimelineLanguage(){
+      const ids={timelineSubtitle:"subtitle",timelineBackBtn:"back",timelineDateLabel:"date",timelineSampleTitle:"sample",timelineSampleIntro:"sampleIntro",timelineSampleTag:"sampleTag",timelineUseSampleBtn:"useSample",timelineOwnTitle:"own",timelineOwnIntro:"ownIntro",timelineAddBtn:"add",timelineActivityLabel:"activity",timelineSectionLabel:"section",timelineStartLabel:"start",timelineEndLabel:"end",timelineLocationLabel:"location",timelineDescriptionLabel:"description",timelineCancelBtn:"cancel",timelineSaveBtn:"save"};
+      Object.entries(ids).forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.textContent=tl(k);});
+      const sel=document.getElementById("timelineSection");if(sel){const opts=[["ช่วงเช้า",tl("morning")],["ช่วงบ่าย",tl("afternoon")],["ช่วงเย็น",tl("evening")]];sel.innerHTML=opts.map(([v,label])=>'<option value="'+v+'">'+label+'</option>').join("");}
+      const a=document.getElementById("timelineActivity"),l=document.getElementById("timelineLocation"),d=document.getElementById("timelineDescription");if(a)a.placeholder=tl("activityPlaceholder");if(l)l.placeholder=tl("locationPlaceholder");if(d)d.placeholder=tl("descriptionPlaceholder");
+      if(document.getElementById("timelineView")?.style.display==="block")renderTimeline();
+    }
+    function renderTimelineSample(){
+      const target=document.getElementById("timelineSampleList");if(!target)return;
+      const names={"แต่งหน้าและทำผม":"Hair and makeup","ขบวนขันหมาก":"Khan Maak procession","พิธีหมั้น":"Engagement ceremony","พิธีรดน้ำสังข์":"Thai water-pouring blessing ceremony","ถ่ายภาพครอบครัว":"Family photos","ต้อนรับแขกและลงทะเบียน":"Guest arrival and registration","เปิดตัวบ่าวสาว":"Couple entrance","กล่าวขอบคุณและตัดเค้ก":"Thank-you speech and cake cutting","รับประทานอาหารและสังสรรค์":"Dinner and celebration"};
+      const details={"เจ้าบ่าวและเจ้าสาวเตรียมตัว":"The couple get ready.","ต้อนรับขบวนและเริ่มพิธี":"Welcome the procession and begin the ceremony.","แลกแหวนและทำพิธีหมั้น":"Exchange rings and complete the engagement ceremony.","พิธีรับพรจากผู้ใหญ่":"Receive blessings from elders.","ถ่ายภาพร่วมกับครอบครัวและแขก":"Take photos with family and guests.","เปิดรับแขกและถ่ายภาพหน้างาน":"Welcome guests and take arrival photos.","เข้าสู่ช่วงพิธีบนเวที":"The couple enters for the stage program.","กล่าวต้อนรับ ถ่ายภาพ และตัดเค้ก":"Welcome remarks, photos, and cake cutting.","ร่วมฉลองกับครอบครัวและเพื่อน ๆ":"Celebrate with family and friends."};
+      target.innerHTML=[["ช่วงเช้า",tl("morning")],["ช่วงบ่าย",tl("afternoon")],["ช่วงเย็น",tl("evening")]].map(([key,label])=>{const rows=timelineSample.filter(x=>x.section_name===key);if(!rows.length)return "";return '<div class="timeline-sample-group"><h3>'+label+'</h3>'+rows.map(x=>'<div class="timeline-sample-row"><time>'+x.start_time+'</time><span><strong>'+escapeChecklistText(document.getElementById("languageSelect").value==="en"?(names[x.title]||x.title):x.title)+'</strong><br>'+escapeChecklistText(document.getElementById("languageSelect").value==="en"?(details[x.description]||x.description):x.description)+'</span></div>').join("")+'</div>';}).join("");
+    }
+    async function openTimeline(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#timeline")history.pushState({appView:"timeline"},"","#timeline");showAppView("timeline");applyTimelineLanguage();await refreshTimeline();}
+    function backFromTimeline(){if(location.hash==="#timeline"){history.back();return;}showAppView("workspace");}
+    async function refreshTimeline(){
+      const list=document.getElementById("timelineOwnList");if(!list||!currentWorkspace)return;
+      document.getElementById("timelineWeddingDate").textContent=currentWorkspace.wedding_date?formatChecklistDate(currentWorkspace.wedding_date):tl("noDate");
+      list.innerHTML='<div class="timeline-empty">'+ui("loading")+'</div>';
+      const {data,error}=await supabaseClient.from("wedding_timeline").select("id,title,description,event_date,start_time,end_time,location,timeline_type,notes,sort_order,section_name,section_order").eq("workspace_id",currentWorkspace.id).eq("timeline_type","wedding_day").order("section_order",{ascending:true}).order("start_time",{ascending:true});
+      if(error){list.innerHTML='<div class="timeline-empty">'+tl("loadFail")+escapeChecklistText(error.message)+'</div>';return;}
+      timelineItems=data||[];renderTimeline();
+    }
+    function renderTimeline(){
+      renderTimelineSample();const list=document.getElementById("timelineOwnList");if(!list)return;
+      if(!timelineItems.length){list.innerHTML='<div class="timeline-empty"><strong>'+tl("emptyTitle")+'</strong>'+tl("empty")+'<br><button type="button" class="secondary-button" style="margin-top:15px" onclick="openTimelineForm()">'+tl("emptyButton")+'</button></div>';return;}
+      list.innerHTML=[["ช่วงเช้า",tl("morning")],["ช่วงบ่าย",tl("afternoon")],["ช่วงเย็น",tl("evening")]].map(([key,label])=>{const rows=timelineItems.filter(x=>(x.section_name||"ช่วงเช้า")===key).sort((a,b)=>(a.start_time||"").localeCompare(b.start_time||""));if(!rows.length)return "";return '<section><h3 class="timeline-section-title">'+label+'</h3>'+rows.map(x=>'<article class="timeline-item"><div class="timeline-item-time">'+escapeChecklistText((x.start_time||"").slice(0,5))+(x.end_time?" – "+escapeChecklistText(x.end_time.slice(0,5)):"")+'</div><div><div class="timeline-item-title">'+escapeChecklistText(x.title)+'</div>'+(x.location?'<div class="timeline-item-detail">⌖ '+escapeChecklistText(x.location)+'</div>':"")+(x.description?'<div class="timeline-item-detail">'+escapeChecklistText(x.description)+'</div>':"")+'</div><div class="timeline-item-actions"><button type="button" onclick="editTimelineItem(\''+x.id+'\')">'+tl("edit")+'</button><button type="button" onclick="deleteTimelineItem(\''+x.id+'\')">'+tl("delete")+'</button></div></article>').join("")+'</section>';}).join("");
+    }
+    function openTimelineForm(item=null){
+      document.getElementById("timelineForm").reset();document.getElementById("timelineItemId").value=item?item.id:"";document.getElementById("timelineActivity").value=item?item.title:"";document.getElementById("timelineSection").value=item?(item.section_name||"ช่วงเช้า"):"ช่วงเช้า";
+      const st=item?.start_time?.slice(0,5)||"09:00",en=item?.end_time?.slice(0,5)||"09:30";document.getElementById("timelineStart").innerHTML=fillTimelineTimeOptions(st);document.getElementById("timelineEnd").innerHTML='<option value="">—</option>'+fillTimelineTimeOptions(en);
+      document.getElementById("timelineLocation").value=item?.location||"";document.getElementById("timelineDescription").value=item?.description||"";document.getElementById("timelineFormTitle").textContent=item?tl("editTitle"):tl("addTitle");document.getElementById("timelineMessage").textContent="";document.getElementById("timelineModal").classList.add("show");
+    }
+    function closeTimelineForm(){document.getElementById("timelineModal").classList.remove("show");}
+    function editTimelineItem(id){const item=timelineItems.find(x=>x.id===id);if(item)openTimelineForm(item);}
+    document.getElementById("timelineForm").addEventListener("submit",async function(event){
+      event.preventDefault();const button=document.getElementById("timelineSaveBtn");button.disabled=true;const id=document.getElementById("timelineItemId").value,section=document.getElementById("timelineSection").value;
+      const payload={workspace_id:currentWorkspace.id,title:document.getElementById("timelineActivity").value.trim(),description:document.getElementById("timelineDescription").value.trim()||null,event_date:currentWorkspace.wedding_date||null,start_time:document.getElementById("timelineStart").value,end_time:document.getElementById("timelineEnd").value||null,location:document.getElementById("timelineLocation").value.trim()||null,timeline_type:"wedding_day",section_name:section,section_order:["ช่วงเช้า","ช่วงบ่าย","ช่วงเย็น"].indexOf(section),sort_order:timelineItems.length+1};
+      const result=id?await supabaseClient.from("wedding_timeline").update(payload).eq("id",id).eq("workspace_id",currentWorkspace.id):await supabaseClient.from("wedding_timeline").insert(payload);button.disabled=false;
+      if(result.error){document.getElementById("timelineMessage").textContent=tl("saveFail")+result.error.message;return;}closeTimelineForm();await refreshTimeline();
+    });
+    async function deleteTimelineItem(id){if(!confirm(tl("confirmDelete")))return;const {error}=await supabaseClient.from("wedding_timeline").delete().eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert(tl("deleteFail")+error.message);return;}await refreshTimeline();}
+    async function useTimelineSample(){
+      if(!confirm(tl("confirmSample")))return;
+      const rows=timelineSample.map((x,i)=>({workspace_id:currentWorkspace.id,title:x.title,description:x.description,event_date:currentWorkspace.wedding_date||null,start_time:x.start_time,end_time:x.end_time,location:null,timeline_type:"wedding_day",section_name:x.section_name,section_order:["ช่วงเช้า","ช่วงบ่าย","ช่วงเย็น"].indexOf(x.section_name),sort_order:i+1}));
+      const {error}=await supabaseClient.from("wedding_timeline").insert(rows);if(error){alert(tl("saveFail")+error.message);return;}await refreshTimeline();alert(tl("sampleSuccess"));
+    }
+
     function moneyTHB(value){return new Intl.NumberFormat("th-TH",{style:"currency",currency:"THB",maximumFractionDigits:0}).format(Number(value)||0);}
     async function refreshBudget(){
  const box=document.getElementById("budgetExpenseList");box.innerHTML='<div class="checklist-empty">'+ui("loading")+'</div>';
