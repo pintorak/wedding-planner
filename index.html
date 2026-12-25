@@ -597,6 +597,19 @@
     }
 
 
+    /* Wedding date dashboard */
+    .wedding-date-panel{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--ivory);border:1px solid var(--line);padding:26px 30px;margin:-18px 0 28px}
+    .wedding-date-panel h2{font-family:var(--serif);font-size:27px;font-weight:500;margin:7px 0}
+    .wedding-date-panel p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
+    .wedding-date-count{text-align:right;min-width:125px}
+    .wedding-date-count strong{display:block;font-family:var(--serif);font-size:43px;font-weight:400;color:var(--brown);line-height:1.1}
+    .wedding-date-count span{font-size:9px;letter-spacing:1.5px;color:var(--gold)}
+    .wedding-date-actions{display:flex;gap:10px;align-items:center;margin-top:15px}
+    .wedding-date-actions input{height:40px;border:1px solid var(--line);background:var(--white);padding:0 11px;color:var(--ink);font:12px var(--sans)}
+    .wedding-date-actions button{height:40px;padding:0 16px;background:var(--ink);color:white;border:1px solid var(--ink);font-size:10px;letter-spacing:1px}
+    .wedding-date-message{font-size:10px;color:var(--muted);margin-top:8px;min-height:15px}
+    @media(max-width:600px){.wedding-date-panel{grid-template-columns:1fr;padding:22px 18px;gap:15px}.wedding-date-count{text-align:left}.wedding-date-count strong{font-size:38px}.wedding-date-actions{flex-wrap:wrap}.wedding-date-actions input{flex:1;min-width:150px}}
+    
     /* Wedding Checklist */
     .workspace-card{cursor:pointer;transition:border-color .2s,transform .2s}.workspace-card:hover{border-color:#bba482;transform:translateY(-2px)}
     .module-view{display:none;max-width:1180px;margin:auto;padding:55px 35px 90px;min-height:70vh}
@@ -868,6 +881,23 @@
       <h1 id="workspaceTitle">My Wedding</h1>
       <p data-i18n="workspaceWelcome">พื้นที่วางแผนงานแต่งงานของคุณ</p>
     </div>
+
+    <section class="wedding-date-panel" aria-label="Wedding date">
+      <div>
+        <div class="eyebrow">SAVE THE DATE</div>
+        <h2 id="weddingDateHeading">วันสำคัญของเรา</h2>
+        <p id="weddingDateDescription">ตั้งวันแต่งงานเพื่อให้ระบบช่วยจัดลำดับสิ่งที่ควรเตรียม</p>
+        <div class="wedding-date-actions">
+          <input type="date" id="weddingDateInput" aria-label="Wedding date">
+          <button type="button" onclick="saveWeddingDate()">บันทึกวันแต่งงาน</button>
+        </div>
+        <div class="wedding-date-message" id="weddingDateMessage"></div>
+      </div>
+      <div class="wedding-date-count">
+        <strong id="weddingCountdown">—</strong>
+        <span id="weddingCountdownLabel">DAYS TO GO</span>
+      </div>
+    </section>
 
     <div class="workspace-grid">
 
@@ -1206,7 +1236,7 @@
           const { data: existingWorkspace, error: workspaceError } =
             await supabaseClient
               .from("workspaces")
-              .select("id, name")
+              .select("id, name, wedding_date")
               .eq("id", workspaceId)
               .single();
 
@@ -1238,6 +1268,8 @@
 
         document.getElementById("workspaceTitle").textContent =
           workspace.name;
+        document.getElementById("weddingDateInput").value = workspace.wedding_date || "";
+        renderWeddingDate();
 
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("workspaceView").style.display = "block";
@@ -1257,6 +1289,58 @@
       }
     }
 
+
+    function renderWeddingDate() {
+      const dateValue = currentWorkspace && currentWorkspace.wedding_date;
+      const heading = document.getElementById("weddingDateHeading");
+      const description = document.getElementById("weddingDateDescription");
+      const countdown = document.getElementById("weddingCountdown");
+      const label = document.getElementById("weddingCountdownLabel");
+      if (!dateValue) {
+        heading.textContent = "วันสำคัญของเรา";
+        description.textContent = "ตั้งวันแต่งงานเพื่อให้ระบบช่วยจัดลำดับสิ่งที่ควรเตรียม";
+        countdown.textContent = "—";
+        label.textContent = "DAYS TO GO";
+        return;
+      }
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const weddingDay = new Date(dateValue + "T00:00:00");
+      const days = Math.ceil((weddingDay - today) / 86400000);
+      heading.textContent = "วันแต่งงานของเรา";
+      description.textContent = weddingDay.toLocaleDateString(document.documentElement.lang || "th", {year:"numeric",month:"long",day:"numeric"});
+      if (days > 0) {
+        countdown.textContent = String(days);
+        label.textContent = "DAYS TO GO";
+      } else if (days === 0) {
+        countdown.textContent = "TODAY";
+        label.textContent = "HAPPY WEDDING DAY";
+      } else {
+        countdown.textContent = String(Math.abs(days));
+        label.textContent = "DAYS SINCE";
+      }
+    }
+
+    async function saveWeddingDate() {
+      if (!currentWorkspace) return;
+      const input = document.getElementById("weddingDateInput");
+      const message = document.getElementById("weddingDateMessage");
+      const dateValue = input.value || null;
+      message.textContent = "กำลังบันทึก...";
+      const { data, error } = await supabaseClient
+        .from("workspaces")
+        .update({ wedding_date: dateValue })
+        .eq("id", currentWorkspace.id)
+        .select("id, name, wedding_date")
+        .single();
+      if (error) {
+        message.textContent = "บันทึกไม่สำเร็จ: " + error.message;
+        return;
+      }
+      currentWorkspace = data;
+      renderWeddingDate();
+      message.textContent = dateValue ? "บันทึกวันแต่งงานแล้ว" : "ล้างวันแต่งงานแล้ว";
+    }
 
     let checklistItems = [];
     function backToWorkspace(){document.getElementById("checklistView").style.display="none";document.getElementById("workspaceView").style.display="block";}
