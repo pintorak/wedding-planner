@@ -625,7 +625,7 @@
     .module-title{font-family:var(--serif);font-size:48px;font-weight:400;margin:8px 0}
     .module-subtitle{color:var(--muted);font-size:11px;line-height:1.8}
     .secondary-button{background:transparent;border:1px solid var(--line);color:var(--brown);padding:12px 18px;font-size:10px;letter-spacing:1px}
-    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}.checklist-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.checklist-category-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.checklist-filter-btn{background:transparent;border:1px solid var(--line);color:var(--brown);padding:9px 12px;font-size:10px}.checklist-filter-btn.active,.checklist-filter-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}.checklist-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.checklist-category-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.checklist-filter-label{font-size:10px;color:var(--muted);margin-right:3px}.checklist-filter-btn{background:transparent;border:1px solid var(--line);color:var(--brown);padding:9px 12px;font-size:10px}.checklist-filter-btn.active,.checklist-filter-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
     .checklist-stats{color:var(--muted);font-size:11px}
     .checklist-add{background:var(--ink);color:white;border:1px solid var(--ink);padding:13px 20px;font-size:10px;letter-spacing:1px}
     .checklist-list{display:grid;gap:10px}
@@ -643,7 +643,7 @@
     .checklist-modal.show{display:flex}.checklist-form-panel{width:100%;max-width:520px;background:var(--ivory);border:1px solid var(--line);padding:30px;margin:auto}
     .checklist-form-panel textarea,.checklist-form-panel select,.checklist-form-panel input{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);font:12px var(--sans);border-radius:0}
     .checklist-form-panel textarea{min-height:75px;resize:vertical}.checklist-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.checklist-form-actions button{min-height:42px;padding:0 18px}
-    @media(max-width:600px){.module-view{padding:38px 18px 65px}.module-header{align-items:flex-start;flex-direction:column}.module-title{font-size:40px}.checklist-item{padding:15px 13px;gap:10px}.checklist-actions{flex-direction:column}.checklist-form-panel{padding:25px 20px}}
+    @media(max-width:600px){.module-view{padding:38px 18px 65px}.module-header{align-items:flex-start;flex-direction:column}.module-title{font-size:40px}.checklist-item{padding:15px 13px;gap:10px}.checklist-actions{flex-direction:row;flex-wrap:wrap;align-items:center}.checklist-toolbar-right{width:100%}.checklist-category-filters{flex:1}.checklist-form-panel{padding:25px 20px}}
 
     @media (max-width: 850px) {
       .hero {
@@ -1664,7 +1664,7 @@
       const categories=[...new Set(checklistItems.map(item=>(item.category||"ไม่ระบุหมวดหมู่").trim()).filter(Boolean))];
       if(selectedChecklistCategory!=="__all__"&&!categories.includes(selectedChecklistCategory))selectedChecklistCategory="__all__";
       const options=[{value:"__all__",label:"ทั้งหมด"},...categories.map(category=>({value:category,label:category}))];
-      container.innerHTML=options.map(option=>'<button type="button" class="checklist-filter-btn '+(selectedChecklistCategory===option.value?"active":"")+'" aria-pressed="'+(selectedChecklistCategory===option.value)+'" onclick="filterChecklistCategory(\''+escapeChecklistText(option.value)+'\')">'+escapeChecklistText(option.label)+'</button>').join("");
+      container.innerHTML='<span class="checklist-filter-label">หมวดหมู่</span>'+options.map(option=>'<button type="button" class="checklist-filter-btn '+(selectedChecklistCategory===option.value?"active":"")+'" aria-pressed="'+(selectedChecklistCategory===option.value)+'" onclick="filterChecklistCategory(\''+escapeChecklistText(option.value)+'\')">'+escapeChecklistText(option.label)+'</button>').join("");
     }
     function filterChecklistCategory(category){
       selectedChecklistCategory=category;renderChecklistCategoryFilters();
