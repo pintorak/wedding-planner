@@ -2636,7 +2636,12 @@ function applyLanguage() {
         renderWeddingDate();
 
         document.getElementById("loadingView").style.display = "none";
-        document.getElementById("workspaceView").style.display = "block";
+        if (location.hash === "#checklist") {
+          showAppView("checklist");
+          await refreshChecklist();
+        } else {
+          document.getElementById("workspaceView").style.display = "block";
+        }
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
 
