@@ -17,6 +17,7 @@ create table if not exists public.wedding_vendors (
 
 alter table public.wedding_vendors enable row level security;
 
+-- All Workspace members can view vendor records.
 drop policy if exists "Workspace members can view wedding vendors" on public.wedding_vendors;
 create policy "Workspace members can view wedding vendors"
 on public.wedding_vendors for select to authenticated
@@ -26,36 +27,45 @@ using (exists (
     and wm.user_id = auth.uid()
 ));
 
+-- Only owners/admins/editors can create, edit, or delete vendor records.
 drop policy if exists "Workspace members can insert wedding vendors" on public.wedding_vendors;
-create policy "Workspace members can insert wedding vendors"
+drop policy if exists "Workspace members can update wedding vendors" on public.wedding_vendors;
+drop policy if exists "Workspace members can delete wedding vendors" on public.wedding_vendors;
+drop policy if exists "Workspace editors can insert wedding vendors" on public.wedding_vendors;
+drop policy if exists "Workspace editors can update wedding vendors" on public.wedding_vendors;
+drop policy if exists "Workspace editors can delete wedding vendors" on public.wedding_vendors;
+
+create policy "Workspace editors can insert wedding vendors"
 on public.wedding_vendors for insert to authenticated
 with check (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = wedding_vendors.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
-drop policy if exists "Workspace members can update wedding vendors" on public.wedding_vendors;
-create policy "Workspace members can update wedding vendors"
+create policy "Workspace editors can update wedding vendors"
 on public.wedding_vendors for update to authenticated
 using (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = wedding_vendors.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ))
 with check (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = wedding_vendors.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
-drop policy if exists "Workspace members can delete wedding vendors" on public.wedding_vendors;
-create policy "Workspace members can delete wedding vendors"
+create policy "Workspace editors can delete wedding vendors"
 on public.wedding_vendors for delete to authenticated
 using (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = wedding_vendors.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
 create index if not exists wedding_vendors_workspace_id_idx
