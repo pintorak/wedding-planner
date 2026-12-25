@@ -625,7 +625,7 @@
     .module-title{font-family:var(--serif);font-size:48px;font-weight:400;margin:8px 0}
     .module-subtitle{color:var(--muted);font-size:11px;line-height:1.8}
     .secondary-button{background:transparent;border:1px solid var(--line);color:var(--brown);padding:12px 18px;font-size:10px;letter-spacing:1px}
-    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}.checklist-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.checklist-category-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.checklist-filter-label{font-size:10px;color:var(--muted);margin-right:3px}.checklist-filter-btn{background:transparent;border:1px solid var(--line);color:var(--brown);padding:9px 12px;font-size:10px}.checklist-filter-btn.active,.checklist-filter-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+    .checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 18px;flex-wrap:wrap}.checklist-toolbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.checklist-category-picker{position:relative}.checklist-category-trigger{background:transparent;border:1px solid var(--line);color:var(--brown);padding:13px 17px;font-size:10px;letter-spacing:1px;cursor:pointer}.checklist-category-trigger:hover,.checklist-category-trigger[aria-expanded="true"]{border-color:var(--gold);background:#f5efe5}.checklist-category-menu{display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:20;min-width:190px;max-height:280px;overflow:auto;background:var(--ivory);border:1px solid var(--line);box-shadow:0 12px 30px rgba(40,30,20,.12);padding:6px}.checklist-category-menu.open{display:block}.checklist-category-option{display:block;width:100%;text-align:left;background:transparent;border:0;padding:11px 12px;color:var(--brown);font:11px var(--sans);cursor:pointer}.checklist-category-option:hover,.checklist-category-option.active{background:#eee5d8;color:var(--ink)}
     .checklist-stats{color:var(--muted);font-size:11px}
     .checklist-add{background:var(--ink);color:white;border:1px solid var(--ink);padding:13px 20px;font-size:10px;letter-spacing:1px}
     .checklist-list{display:grid;gap:10px}
@@ -971,7 +971,7 @@
   <section id="checklistView" class="module-view">
     <div class="module-header"><div><div class="eyebrow">YOUR WEDDING, STEP BY STEP</div><h1 class="module-title">Wedding Checklist</h1><div class="module-subtitle">จัดการรายการเตรียมงานและติดตามความคืบหน้าในที่เดียว</div></div>
       <button class="secondary-button" type="button" onclick="backToWorkspace()">← กลับไปหน้าหลัก</button></div>
-    <div class="checklist-toolbar"><div class="checklist-stats" id="checklistStats">กำลังโหลดรายการ...</div><div class="checklist-toolbar-right"><div class="checklist-category-filters" id="checklistCategoryFilters" aria-label="เลือกหมวดหมู่"></div><button class="checklist-add" type="button" onclick="openChecklistForm()">+ เพิ่มรายการ</button></div></div>
+    <div class="checklist-toolbar"><div class="checklist-stats" id="checklistStats">กำลังโหลดรายการ...</div><div class="checklist-toolbar-right"><div class="checklist-category-picker" id="checklistCategoryFilters" aria-label="เลือกหมวดหมู่"></div><button class="checklist-add" type="button" onclick="openChecklistForm()">+ เพิ่มรายการ</button></div></div>
     <div class="checklist-list" id="checklistList"></div>
   </section>
   <div class="checklist-modal" id="checklistModal"><div class="checklist-form-panel">
@@ -1663,8 +1663,13 @@
       const container=document.getElementById("checklistCategoryFilters");if(!container)return;
       const categories=[...new Set(checklistItems.map(item=>(item.category||"ไม่ระบุหมวดหมู่").trim()).filter(Boolean))];
       if(selectedChecklistCategory!=="__all__"&&!categories.includes(selectedChecklistCategory))selectedChecklistCategory="__all__";
+      const selectedLabel=selectedChecklistCategory==="__all__"?"ทั้งหมด":selectedChecklistCategory;
       const options=[{value:"__all__",label:"ทั้งหมด"},...categories.map(category=>({value:category,label:category}))];
-      container.innerHTML='<span class="checklist-filter-label">หมวดหมู่</span>'+options.map(option=>'<button type="button" class="checklist-filter-btn '+(selectedChecklistCategory===option.value?"active":"")+'" aria-pressed="'+(selectedChecklistCategory===option.value)+'" onclick="filterChecklistCategory(\''+escapeChecklistText(option.value)+'\')">'+escapeChecklistText(option.label)+'</button>').join("");
+      container.innerHTML='<button type="button" class="checklist-category-trigger" aria-haspopup="true" aria-expanded="false" onclick="toggleChecklistCategoryMenu()">หมวดหมู่: '+escapeChecklistText(selectedLabel)+' ▾</button><div class="checklist-category-menu" id="checklistCategoryMenu">'+options.map(option=>'<button type="button" class="checklist-category-option '+(selectedChecklistCategory===option.value?"active":"")+'" onclick="filterChecklistCategory(\''+escapeChecklistText(option.value)+'\')">'+escapeChecklistText(option.label)+'</button>').join("")+'</div>';
+    }
+    function toggleChecklistCategoryMenu(){
+      const menu=document.getElementById("checklistCategoryMenu"),trigger=document.querySelector(".checklist-category-trigger");if(!menu||!trigger)return;
+      const open=!menu.classList.contains("open");menu.classList.toggle("open",open);trigger.setAttribute("aria-expanded",String(open));
     }
     function filterChecklistCategory(category){
       selectedChecklistCategory=category;renderChecklistCategoryFilters();
