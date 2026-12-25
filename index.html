@@ -2489,6 +2489,8 @@ function applyLanguage() {
       setMessage("");
     }
 
+    function showAppView(view){["homeView","workspaceView","checklistView","budgetView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
+    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();});
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       if (currentUser && currentWorkspace) {
@@ -2880,8 +2882,8 @@ async function saveWeddingDate(){
  }
     let checklistItems = [];
     let selectedChecklistCategory = "__all__";
-    function backToWorkspace(){document.getElementById("checklistView").style.display="none";document.getElementById("workspaceView").style.display="block";}
-    async function openChecklist(){if(!currentUser||!currentWorkspace){openAuth("login");return;}document.getElementById("homeView").style.display="none";document.getElementById("workspaceView").style.display="none";document.getElementById("checklistView").style.display="block";await refreshChecklist();}
+    function backToWorkspace(){if(location.hash==="#checklist"){history.back();return;}showAppView("workspace");}
+    async function openChecklist(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#checklist")history.pushState({appView:"checklist"},"","#checklist");showAppView("checklist");await refreshChecklist();}
     async function refreshChecklist(){
       const list=document.getElementById("checklistList"),stats=document.getElementById("checklistStats");list.innerHTML='<div class="checklist-empty">'+clt("loading")+"</div>";
       const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,category,planning_phase,description,due_date,is_completed,completed_at,notes,sort_order,assigned_to,estimated_cost,actual_cost,deposit_amount,paid_amount,payment_due_date").eq("workspace_id",currentWorkspace.id).order("sort_order",{ascending:true}).order("due_date",{ascending:true,nullsFirst:false});
@@ -2895,8 +2897,8 @@ async function saveWeddingDate(){
         return '<article class="checklist-item '+(item.is_completed?"done":"")+'"><input type="checkbox" aria-label="'+clt("doneLabel")+'" '+(item.is_completed?"checked":"")+' onchange="toggleChecklistItem(\''+item.id+'\',this.checked)"><div class="checklist-item-main"><div class="checklist-item-title">'+escapeChecklistText(clTaskText(item,'title'))+'</div>'+(meta?'<div class="checklist-meta">'+meta+'</div>':"")+(item.description?'<div class="checklist-notes">'+escapeChecklistText(clTaskText(item,'description'))+'</div>':"")+(item.notes?'<div class="checklist-notes">'+escapeChecklistText(item.notes)+'</div>':"")+renderChecklistCostSummary(item)+'</div><div class="checklist-actions"><select class="checklist-assignee-select" data-id="'+item.id+'" aria-label="'+clt("assignee")+'" onchange="setChecklistAssignee(this.dataset.id,this.value)"><option value="">'+clt("assignee")+'</option><option value="groom" '+(item.assigned_to==="groom"?"selected":"")+'>'+clt("groom")+'</option><option value="bride" '+(item.assigned_to==="bride"?"selected":"")+'>'+clt("bride")+'</option><option value="together" '+(item.assigned_to==="together"?"selected":"")+'>'+clt("together")+'</option></select><button type="button" onclick="openChecklistCostModal(\''+item.id+'\')">'+clt("cost")+'</button><button type="button" onclick="editChecklistItem(\''+item.id+'\')">'+clt("edit")+'</button><button type="button" onclick="deleteChecklistItem(\''+item.id+'\')">'+clt("delete")+'</button></div></article>';
       }).join("");
     }
-    function backFromBudget(){document.getElementById("budgetView").style.display="none";document.getElementById("workspaceView").style.display="block";}
-    async function openBudget(){if(!currentUser||!currentWorkspace){openAuth("login");return;}document.getElementById("homeView").style.display="none";document.getElementById("workspaceView").style.display="none";document.getElementById("budgetView").style.display="block";await refreshBudget();}
+    function backFromBudget(){if(location.hash==="#budget"){history.back();return;}showAppView("workspace");}
+    async function openBudget(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#budget")history.pushState({appView:"budget"},"","#budget");showAppView("budget");await refreshBudget();}
     function moneyTHB(value){return new Intl.NumberFormat("th-TH",{style:"currency",currency:"THB",maximumFractionDigits:0}).format(Number(value)||0);}
     async function refreshBudget(){
  const box=document.getElementById("budgetExpenseList");box.innerHTML='<div class="checklist-empty">'+ui("loading")+'</div>';
