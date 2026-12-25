@@ -2496,6 +2496,7 @@ function applyLanguage() {
  document.documentElement.lang=lang;
  applyGlobalUiLanguage();
  applyChecklistLanguage();
+ applyTimelineLanguage();
  document.querySelectorAll("[data-i18n]").forEach(element=>{const key=element.getAttribute("data-i18n");if(translations[lang][key])element.textContent=translations[lang][key];});
  document.getElementById("loadingView").textContent=t("loading");
  document.getElementById("loginOpenBtn").textContent=t("login");
