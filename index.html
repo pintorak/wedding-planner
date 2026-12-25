@@ -1389,7 +1389,7 @@
     }
 
     const weddingChecklistTemplate = [
-      {title:"กำหนดงบประมาณเบื้องต้น",category:"งบประมาณ",phase:"12+ months",daysBefore:365,description:"กำหนดงบรวมและแบ่งงบสำหรับแต่ละส่วน"},
+{title:"กำหนดงบประมาณเบื้องต้น",category:"งบประมาณ",phase:"12+ months",daysBefore:365,description:"กำหนดงบรวมและแบ่งงบสำหรับแต่ละส่วน"},
       {title:"พูดคุยรูปแบบและธีมงานแต่งงาน",category:"วางแผน",phase:"12+ months",daysBefore:350,description:"รวบรวมไอเดีย สี และบรรยากาศที่ต้องการ"},
       {title:"เลือกวันและช่วงเวลาจัดงาน",category:"สถานที่",phase:"12+ months",daysBefore:340,description:"ตรวจสอบวันที่สะดวกของครอบครัวและสถานที่"},
       {title:"ค้นหาและจองสถานที่จัดงาน",category:"สถานที่",phase:"9-12 months",daysBefore:300,description:"เปรียบเทียบราคา แพ็กเกจ และเงื่อนไขการจอง"},
@@ -1415,7 +1415,168 @@
       {title:"เตรียมชุดและอุปกรณ์ทั้งหมดให้พร้อม",category:"เตรียมตัว",phase:"1 week",daysBefore:5,description:"ตรวจเช็กรองเท้า เครื่องประดับ และของสำรอง"},
       {title:"พักผ่อนและเตรียมตัวให้พร้อม",category:"เตรียมตัว",phase:"1 week",daysBefore:2,description:"พักผ่อนให้เพียงพอและเตรียมของส่วนตัว"},
       {title:"ตรวจสอบความเรียบร้อยขั้นสุดท้าย",category:"เตรียมตัว",phase:"1 week",daysBefore:1,description:"เช็กกำหนดการและสิ่งของที่ต้องนำไป"},
-      {title:"วันแต่งงานของเรา",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ขอให้เป็นวันที่เต็มไปด้วยความสุข"}
+      {title:"วันแต่งงานของเรา",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ขอให้เป็นวันที่เต็มไปด้วยความสุข"},
+      {title:"กำหนดรูปแบบการจัดงานที่ทั้งสองฝ่ายต้องการ",category:"วางแผน",phase:"12+ months",daysBefore:365,description:"พูดคุยความชอบ บรรยากาศ และภาพรวมของงาน"},
+      {title:"กำหนดงบประมาณของแต่ละครอบครัว",category:"งบประมาณ",phase:"12+ months",daysBefore:360,description:"แยกงบที่แต่ละครอบครัวสนับสนุน"},
+      {title:"แบ่งสัดส่วนงบประมาณตามหมวดค่าใช้จ่าย",category:"งบประมาณ",phase:"12+ months",daysBefore:355,description:"กำหนดวงเงินสำหรับสถานที่ อาหาร ชุด และทีมงาน"},
+      {title:"กำหนดวงเงินสำรองฉุกเฉิน",category:"งบประมาณ",phase:"12+ months",daysBefore:350,description:"กันงบสำหรับค่าใช้จ่ายที่อาจเกิดขึ้นเพิ่มเติม"},
+      {title:"ตกลงผู้รับผิดชอบค่าใช้จ่ายแต่ละส่วน",category:"งบประมาณ",phase:"12+ months",daysBefore:345,description:"ระบุว่าใครเป็นผู้ดูแลและชำระค่าใช้จ่ายแต่ละรายการ"},
+      {title:"รวบรวมภาพตัวอย่างงานแต่งงานที่ชอบ",category:"วางแผน",phase:"12+ months",daysBefore:340,description:"บันทึกภาพอ้างอิงสำหรับธีมและการตกแต่ง"},
+      {title:"เลือกโทนสีหลักและสีรองของงาน",category:"ตกแต่ง",phase:"12+ months",daysBefore:335,description:"กำหนดชุดสีให้ใช้ไปในทิศทางเดียวกัน"},
+      {title:"กำหนดระดับความเป็นทางการของงาน",category:"วางแผน",phase:"12+ months",daysBefore:330,description:"เช่น ทางการ กึ่งทางการ หรืออบอุ่นเป็นกันเอง"},
+      {title:"หารือรูปแบบงานกับครอบครัวทั้งสองฝ่าย",category:"วางแผน",phase:"12+ months",daysBefore:325,description:"รวบรวมความต้องการและข้อจำกัดของครอบครัว"},
+      {title:"ตรวจสอบฤกษ์หรือวันมงคล (ถ้าต้องการ)",category:"พิธีการ",phase:"12+ months",daysBefore:320,description:"ปรึกษาผู้เกี่ยวข้องและตรวจสอบวันเวลา"},
+      {title:"ตรวจสอบวันหยุดและช่วงเทศกาล",category:"วางแผน",phase:"12+ months",daysBefore:315,description:"พิจารณาการเดินทางและความสะดวกของผู้เกี่ยวข้อง"},
+      {title:"กำหนดช่วงเวลาพิธีเช้าและงานเลี้ยง",category:"กำหนดการ",phase:"12+ months",daysBefore:310,description:"ประเมินระยะเวลาของแต่ละช่วง"},
+      {title:"สำรวจสถานที่จัดงานที่เป็นไปได้",category:"สถานที่",phase:"9-12 months",daysBefore:305,description:"รวบรวมสถานที่ตามขนาดและรูปแบบงาน"},
+      {title:"นัดเข้าชมสถานที่จริง",category:"สถานที่",phase:"9-12 months",daysBefore:295,description:"ตรวจพื้นที่และสอบถามรายละเอียด"},
+      {title:"ตรวจสอบความจุและผังพื้นที่ของสถานที่",category:"สถานที่",phase:"9-12 months",daysBefore:290,description:"ดูพื้นที่พิธี เวที ทางเข้า และพื้นที่บริการ"},
+      {title:"สอบถามค่าใช้จ่ายแฝงของสถานที่",category:"สถานที่",phase:"9-12 months",daysBefore:285,description:"เช่น ค่าล่วงเวลา ค่าทำความสะอาด และค่าไฟ"},
+      {title:"ตรวจสอบเงื่อนไขการวางเงินมัดจำ",category:"สถานที่",phase:"9-12 months",daysBefore:280,description:"อ่านเงื่อนไขการจองและการคืนเงิน"},
+      {title:"ตรวจสอบนโยบายเลื่อนหรือยกเลิกงาน",category:"สถานที่",phase:"9-12 months",daysBefore:275,description:"ทำความเข้าใจเงื่อนไขกรณีจำเป็น"},
+      {title:"จองสถานที่และเก็บหลักฐานการชำระเงิน",category:"สถานที่",phase:"9-12 months",daysBefore:265,description:"บันทึกสัญญา ใบเสร็จ และกำหนดชำระ"},
+      {title:"ตรวจสอบที่จอดรถและการเดินทาง",category:"สถานที่",phase:"9-12 months",daysBefore:260,description:"สอบถามจำนวนที่จอดและจุดรับส่ง"},
+      {title:"ตรวจสอบห้องแต่งตัวและพื้นที่พักคอย",category:"สถานที่",phase:"9-12 months",daysBefore:255,description:"ดูความพร้อมและสิ่งอำนวยความสะดวก"},
+      {title:"ตรวจสอบระบบไฟฟ้า แสง และเสียง",category:"สถานที่",phase:"9-12 months",daysBefore:250,description:"สอบถามข้อจำกัดการติดตั้งอุปกรณ์"},
+      {title:"กำหนดรูปแบบพิธีหมั้น (ถ้ามี)",category:"พิธีการ",phase:"9-12 months",daysBefore:245,description:"เลือกขั้นตอนและองค์ประกอบของพิธี"},
+      {title:"กำหนดรูปแบบพิธีสงฆ์ (ถ้ามี)",category:"พิธีการ",phase:"9-12 months",daysBefore:240,description:"พิจารณาจำนวนพระและลำดับพิธี"},
+      {title:"กำหนดรูปแบบพิธีรดน้ำสังข์ (ถ้ามี)",category:"พิธีการ",phase:"9-12 months",daysBefore:235,description:"วางแผนสถานที่ อุปกรณ์ และลำดับพิธี"},
+      {title:"กำหนดรูปแบบขบวนขันหมาก (ถ้ามี)",category:"พิธีการ",phase:"9-12 months",daysBefore:230,description:"สรุปผู้ร่วมขบวนและองค์ประกอบ"},
+      {title:"กำหนดรูปแบบพิธีแลกแหวนหรือกล่าวคำมั่น",category:"พิธีการ",phase:"9-12 months",daysBefore:225,description:"ตกลงลำดับและผู้ดำเนินพิธี"},
+      {title:"เลือกพิธีกรและตรวจสอบผลงาน",category:"ทีมงาน",phase:"9-12 months",daysBefore:220,description:"เลือกผู้ดำเนินรายการให้เหมาะกับบรรยากาศ"},
+      {title:"จองพิธีกรและสรุปขอบเขตงาน",category:"ทีมงาน",phase:"9-12 months",daysBefore:215,description:"ยืนยันเวลา ภาษา และหน้าที่"},
+      {title:"ค้นหาวงดนตรีหรือดีเจ",category:"ทีมงาน",phase:"9-12 months",daysBefore:210,description:"ฟังตัวอย่างผลงานและเปรียบเทียบแพ็กเกจ"},
+      {title:"จองวงดนตรีหรือดีเจ",category:"ทีมงาน",phase:"9-12 months",daysBefore:205,description:"ยืนยันช่วงเวลาและอุปกรณ์ที่รวมในแพ็กเกจ"},
+      {title:"ค้นหาร้านอาหารหรือผู้จัดเลี้ยง",category:"อาหาร",phase:"9-12 months",daysBefore:200,description:"เปรียบเทียบรูปแบบอาหารและราคา"},
+      {title:"สอบถามตัวเลือกอาหารพิเศษ",category:"อาหาร",phase:"9-12 months",daysBefore:195,description:"เช่น มังสวิรัติ อาหารฮาลาล หรืออาหารแพ้"},
+      {title:"ทดลองชิมอาหารและเครื่องดื่ม",category:"อาหาร",phase:"9-12 months",daysBefore:190,description:"บันทึกเมนูที่ชอบและข้อเสนอแนะ"},
+      {title:"ตรวจสอบรูปแบบการเสิร์ฟอาหาร",category:"อาหาร",phase:"9-12 months",daysBefore:185,description:"เช่น บุฟเฟต์ โต๊ะจีน ค็อกเทล หรือเซตเมนู"},
+      {title:"จองผู้ให้บริการอาหารและเครื่องดื่ม",category:"อาหาร",phase:"9-12 months",daysBefore:180,description:"ยืนยันแพ็กเกจและเงื่อนไขบริการ"},
+      {title:"ค้นหาร้านเค้กแต่งงาน",category:"อาหาร",phase:"6-9 months",daysBefore:175,description:"เลือกขนาด รสชาติ และรูปแบบเค้ก"},
+      {title:"สั่งจองเค้กแต่งงาน",category:"อาหาร",phase:"6-9 months",daysBefore:165,description:"ยืนยันวันส่ง สถานที่ และการจัดเก็บ"},
+      {title:"เลือกแบบฉากพิธีและฉากถ่ายภาพ",category:"ตกแต่ง",phase:"6-9 months",daysBefore:160,description:"รวบรวมภาพอ้างอิงและขนาดพื้นที่"},
+      {title:"เลือกแบบซุ้มทางเข้าและป้ายต้อนรับ",category:"ตกแต่ง",phase:"6-9 months",daysBefore:155,description:"กำหนดข้อความและรูปแบบป้าย"},
+      {title:"เลือกแบบโต๊ะลงทะเบียนและตกแต่งโต๊ะ",category:"ตกแต่ง",phase:"6-9 months",daysBefore:150,description:"กำหนดผ้าคลุม ดอกไม้ และป้าย"},
+      {title:"เลือกดอกไม้สำหรับช่อเจ้าสาว",category:"ตกแต่ง",phase:"6-9 months",daysBefore:145,description:"เลือกชนิดดอกไม้ สี และขนาดช่อ"},
+      {title:"เลือกดอกไม้ติดหน้าอก",category:"ตกแต่ง",phase:"6-9 months",daysBefore:140,description:"กำหนดจำนวนและรูปแบบสำหรับผู้เกี่ยวข้อง"},
+      {title:"เลือกดอกไม้สำหรับตกแต่งเวที",category:"ตกแต่ง",phase:"6-9 months",daysBefore:135,description:"สรุปชนิดดอกไม้และตำแหน่งจัดวาง"},
+      {title:"เลือกแบบตกแต่งโต๊ะอาหาร",category:"ตกแต่ง",phase:"6-9 months",daysBefore:130,description:"พิจารณาดอกไม้ เทียน และอุปกรณ์บนโต๊ะ"},
+      {title:"ตรวจสอบความพร้อมของดอกไม้ตามฤดูกาล",category:"ตกแต่ง",phase:"6-9 months",daysBefore:125,description:"ปรึกษาร้านดอกไม้เรื่องชนิดและราคา"},
+      {title:"สรุปรายการของตกแต่งที่ต้องเช่าหรือซื้อ",category:"ตกแต่ง",phase:"6-9 months",daysBefore:120,description:"แยกรายการที่ผู้ให้บริการจัดเตรียมกับที่ต้องหาเอง"},
+      {title:"เลือกแบบป้ายชื่อคู่บ่าวสาว",category:"การ์ดและสื่อ",phase:"6-9 months",daysBefore:115,description:"ตรวจการสะกดชื่อภาษาไทยและอังกฤษ"},
+      {title:"ออกแบบการ์ดเชิญหรือเว็บไซต์แต่งงาน",category:"การ์ดและสื่อ",phase:"6-9 months",daysBefore:110,description:"ตรวจธีม สี และข้อมูลหลัก"},
+      {title:"ตรวจสอบข้อความบนการ์ดเชิญ",category:"การ์ดและสื่อ",phase:"6-9 months",daysBefore:105,description:"ตรวจชื่อ วัน เวลา และสถานที่"},
+      {title:"ตรวจสอบลิงก์แผนที่และการเดินทาง",category:"การ์ดและสื่อ",phase:"6-9 months",daysBefore:100,description:"ทดสอบตำแหน่งและเส้นทางก่อนเผยแพร่"},
+      {title:"เลือกแบบของชำร่วย",category:"ของชำร่วย",phase:"6-9 months",daysBefore:95,description:"พิจารณาประโยชน์ ราคา และบรรจุภัณฑ์"},
+      {title:"สั่งผลิตหรือสั่งซื้อของชำร่วย",category:"ของชำร่วย",phase:"6-9 months",daysBefore:90,description:"ตรวจจำนวน ระยะเวลาผลิต และวันส่ง"},
+      {title:"เลือกบรรจุภัณฑ์ของชำร่วย",category:"ของชำร่วย",phase:"6-9 months",daysBefore:85,description:"เลือกถุง กล่อง ป้าย และริบบิ้น"},
+      {title:"เลือกชุดเจ้าบ่าว",category:"ชุดแต่งงาน",phase:"6-9 months",daysBefore:80,description:"เลือกแบบ สี และร้านหรือช่างตัด"},
+      {title:"เลือกชุดสำหรับพิธีแต่ละช่วง",category:"ชุดแต่งงาน",phase:"6-9 months",daysBefore:75,description:"แยกชุดพิธีเช้าและงานเลี้ยงตามความจำเป็น"},
+      {title:"เลือกรองเท้าเจ้าสาว",category:"ชุดแต่งงาน",phase:"6-9 months",daysBefore:70,description:"ลองเดินและตรวจสอบความสบาย"},
+      {title:"เลือกรองเท้าเจ้าบ่าว",category:"ชุดแต่งงาน",phase:"6-9 months",daysBefore:65,description:"ตรวจขนาดและทดลองสวม"},
+      {title:"เลือกเครื่องประดับเจ้าสาว",category:"เครื่องประดับ",phase:"6-9 months",daysBefore:60,description:"เลือกต่างหู สร้อย และเครื่องประดับผม"},
+      {title:"เลือกเนกไทหรือโบว์ไทเจ้าบ่าว",category:"เครื่องประดับ",phase:"6-9 months",daysBefore:55,description:"เลือกให้เข้ากับชุดและธีม"},
+      {title:"เลือกแหวนและตรวจขนาดนิ้ว",category:"เครื่องประดับ",phase:"6-9 months",daysBefore:50,description:"ตรวจวัสดุ ขนาด และการสลัก"},
+      {title:"สั่งทำหรือสั่งซื้อแหวนแต่งงาน",category:"เครื่องประดับ",phase:"6-9 months",daysBefore:45,description:"ยืนยันแบบ วัสดุ และกำหนดรับสินค้า"},
+      {title:"เลือกช่างภาพพรีเวดดิ้ง (ถ้ามี)",category:"ทีมงาน",phase:"6-9 months",daysBefore:40,description:"ดูผลงานและแพ็กเกจถ่ายภาพ"},
+      {title:"กำหนดคอนเซปต์ถ่ายพรีเวดดิ้ง (ถ้ามี)",category:"ถ่ายภาพ",phase:"6-9 months",daysBefore:35,description:"เลือกธีม เสื้อผ้า และสถานที่"},
+      {title:"เตรียมชุดสำหรับถ่ายพรีเวดดิ้ง (ถ้ามี)",category:"ถ่ายภาพ",phase:"6-9 months",daysBefore:30,description:"ตรวจชุด รองเท้า และเครื่องประดับ"},
+      {title:"เลือกสถานที่ถ่ายพรีเวดดิ้ง (ถ้ามี)",category:"ถ่ายภาพ",phase:"6-9 months",daysBefore:25,description:"ตรวจการขออนุญาตและค่าใช้สถานที่"},
+      {title:"ถ่ายภาพพรีเวดดิ้ง (ถ้ามี)",category:"ถ่ายภาพ",phase:"3-6 months",daysBefore:150,description:"ดำเนินการถ่ายตามกำหนด"},
+      {title:"คัดเลือกรูปสำหรับใช้ในงาน",category:"ถ่ายภาพ",phase:"3-6 months",daysBefore:145,description:"เลือกภาพสำหรับจอภาพ การ์ด หรือของตกแต่ง"},
+      {title:"เลือกแบบสมุดลงนามหรือสมุดอวยพร",category:"การ์ดและสื่อ",phase:"3-6 months",daysBefore:140,description:"เลือกขนาดและรูปแบบข้อความ"},
+      {title:"เลือกป้ายบอกทางภายในสถานที่",category:"การ์ดและสื่อ",phase:"3-6 months",daysBefore:135,description:"กำหนดจุดติดตั้งและข้อความ"},
+      {title:"เลือกเพลงเปิดตัวคู่บ่าวสาว",category:"เพลงและบันเทิง",phase:"3-6 months",daysBefore:130,description:"เลือกเพลงและแจ้งผู้ควบคุมเสียง"},
+      {title:"เลือกเพลงช่วงพิธีสำคัญ",category:"เพลงและบันเทิง",phase:"3-6 months",daysBefore:125,description:"กำหนดเพลงตามลำดับพิธี"},
+      {title:"เตรียมวิดีโอหรือสไลด์ภาพประกอบ",category:"เพลงและบันเทิง",phase:"3-6 months",daysBefore:120,description:"รวบรวมภาพและตรวจไฟล์ก่อนส่ง"},
+      {title:"ตรวจสอบรูปแบบไฟล์และอุปกรณ์เล่นวิดีโอ",category:"เพลงและบันเทิง",phase:"3-6 months",daysBefore:115,description:"ทดสอบไฟล์ เสียง และจอภาพ"},
+      {title:"เตรียมคำกล่าวหรือข้อความของคู่บ่าวสาว",category:"พิธีการ",phase:"3-6 months",daysBefore:110,description:"ร่างและซ้อมข้อความที่ต้องกล่าว"},
+      {title:"กำหนดผู้กล่าวคำอวยพร",category:"พิธีการ",phase:"3-6 months",daysBefore:105,description:"ติดต่อผู้กล่าวและแจ้งเวลาคร่าว ๆ"},
+      {title:"จัดทำกำหนดการฉบับร่าง",category:"กำหนดการ",phase:"3-6 months",daysBefore:100,description:"เรียงลำดับกิจกรรมตั้งแต่เริ่มจนจบ"},
+      {title:"กำหนดผู้ประสานงานหลักในวันงาน",category:"ทีมงาน",phase:"3-6 months",daysBefore:95,description:"เลือกผู้ติดต่อหลักแทนคู่บ่าวสาว"},
+      {title:"จัดทำรายชื่อผู้ติดต่อผู้ให้บริการ",category:"ทีมงาน",phase:"3-6 months",daysBefore:90,description:"รวบรวมเบอร์โทรและช่องทางติดต่อ"},
+      {title:"ตรวจสอบสัญญาผู้ให้บริการทุกฉบับ",category:"เอกสาร",phase:"3-6 months",daysBefore:85,description:"ตรวจราคา ขอบเขตงาน และกำหนดชำระ"},
+      {title:"รวบรวมใบเสร็จและหลักฐานการชำระเงิน",category:"งบประมาณ",phase:"3-6 months",daysBefore:80,description:"จัดเก็บเอกสารให้ค้นหาได้ง่าย"},
+      {title:"บันทึกยอดมัดจำและยอดคงเหลือ",category:"งบประมาณ",phase:"3-6 months",daysBefore:75,description:"อัปเดตยอดชำระของผู้ให้บริการแต่ละราย"},
+      {title:"ตรวจสอบเอกสารที่ต้องใช้ในพิธี",category:"เอกสาร",phase:"3-6 months",daysBefore:70,description:"ติดต่อหน่วยงานหรือผู้ประกอบพิธีเพื่อยืนยัน"},
+      {title:"เตรียมของสำหรับพิธีสงฆ์ (ถ้ามี)",category:"พิธีการ",phase:"3-6 months",daysBefore:65,description:"สอบถามรายการสิ่งของและการจัดเตรียม"},
+      {title:"เตรียมอุปกรณ์พิธีหมั้น (ถ้ามี)",category:"พิธีการ",phase:"3-6 months",daysBefore:60,description:"ตรวจพาน แหวน และอุปกรณ์ตามธรรมเนียม"},
+      {title:"เตรียมอุปกรณ์พิธีรดน้ำสังข์ (ถ้ามี)",category:"พิธีการ",phase:"3-6 months",daysBefore:55,description:"ตรวจพาน พวงมาลัย และอุปกรณ์ที่เกี่ยวข้อง"},
+      {title:"เตรียมของสำหรับขบวนขันหมาก (ถ้ามี)",category:"พิธีการ",phase:"3-6 months",daysBefore:50,description:"ตรวจรายการและผู้รับผิดชอบ"},
+      {title:"ตรวจสอบการสะกดชื่อบนป้ายและสื่อทั้งหมด",category:"การ์ดและสื่อ",phase:"1-3 months",daysBefore:45,description:"ตรวจชื่อคู่บ่าวสาวและข้อความทุกจุด"},
+      {title:"ตรวจสอบตัวอย่างงานพิมพ์ก่อนผลิตจริง",category:"การ์ดและสื่อ",phase:"1-3 months",daysBefore:42,description:"ตรวจสี ขนาด และความคมชัด"},
+      {title:"ยืนยันวันส่งมอบของชำร่วย",category:"ของชำร่วย",phase:"1-3 months",daysBefore:40,description:"ยืนยันจำนวนและสถานที่รับสินค้า"},
+      {title:"ตรวจนับของชำร่วยเมื่อได้รับ",category:"ของชำร่วย",phase:"1-3 months",daysBefore:38,description:"ตรวจจำนวนและสภาพสินค้า"},
+      {title:"นัดทดลองแต่งหน้าและทำผม",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:75,description:"ทดลองลุคและบันทึกแบบที่ต้องการ"},
+      {title:"ถ่ายภาพลุคทดลองแต่งหน้าเก็บไว้",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:70,description:"เก็บภาพด้านหน้าและด้านข้างเพื่อใช้อ้างอิง"},
+      {title:"เลือกทรงผมและเครื่องประดับผม",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:65,description:"ยืนยันแบบที่เข้ากับชุด"},
+      {title:"ทดลองสวมรองเท้ากับชุดจริง",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:60,description:"ตรวจความยาวชุดและความคล่องตัว"},
+      {title:"ตรวจแก้ชุดเจ้าสาวรอบแรก",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:55,description:"ลองชุดและแจ้งจุดที่ต้องปรับ"},
+      {title:"ตรวจแก้ชุดเจ้าบ่าว",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:50,description:"ตรวจขนาดแขน ขา และความพอดี"},
+      {title:"เตรียมชุดสำรองหรือเสื้อผ้าหลังงาน",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:45,description:"เตรียมชุดเปลี่ยนตามความจำเป็น"},
+      {title:"ยืนยันแบบตกแต่งกับร้านดอกไม้",category:"ตกแต่ง",phase:"1-3 months",daysBefore:42,description:"ตรวจภาพตัวอย่าง สี และรายการดอกไม้"},
+      {title:"ยืนยันผังการจัดวางเวทีและซุ้ม",category:"ตกแต่ง",phase:"1-3 months",daysBefore:40,description:"กำหนดตำแหน่งและขนาดติดตั้ง"},
+      {title:"ยืนยันรายละเอียดการจัดเลี้ยง",category:"อาหาร",phase:"1-3 months",daysBefore:38,description:"ยืนยันเมนู รูปแบบเสิร์ฟ และเวลา"},
+      {title:"ยืนยันอุปกรณ์โต๊ะ เก้าอี้ และผ้าคลุม",category:"สถานที่",phase:"1-3 months",daysBefore:36,description:"ตรวจจำนวนและรูปแบบกับสถานที่"},
+      {title:"ตรวจสอบไมโครโฟนและระบบเสียง",category:"สถานที่",phase:"1-3 months",daysBefore:34,description:"กำหนดจำนวนไมค์และผู้ควบคุมเสียง"},
+      {title:"ตรวจสอบระบบแสงและจอภาพ",category:"สถานที่",phase:"1-3 months",daysBefore:32,description:"ยืนยันอุปกรณ์และการทดสอบ"},
+      {title:"เตรียมแผนสำรองกรณีฝนตก",category:"สถานที่",phase:"1-3 months",daysBefore:30,description:"กำหนดพื้นที่หรืออุปกรณ์สำรอง"},
+      {title:"เตรียมแผนสำรองกรณีไฟฟ้าหรืออุปกรณ์ขัดข้อง",category:"สถานที่",phase:"1-3 months",daysBefore:28,description:"สอบถามอุปกรณ์สำรองและผู้รับผิดชอบ"},
+      {title:"ตรวจสอบกำหนดเวลาติดตั้งและรื้อถอน",category:"สถานที่",phase:"1-3 months",daysBefore:26,description:"ยืนยันเวลาที่ผู้ให้บริการเข้าพื้นที่ได้"},
+      {title:"สรุปกำหนดการฉบับใช้งานจริง",category:"กำหนดการ",phase:"1-3 months",daysBefore:25,description:"ส่งฉบับเดียวกันให้ผู้เกี่ยวข้อง"},
+      {title:"ตรวจสอบลำดับพิธีกับผู้ดำเนินพิธี",category:"พิธีการ",phase:"1-3 months",daysBefore:23,description:"ทบทวนลำดับและผู้รับผิดชอบแต่ละช่วง"},
+      {title:"ซักซ้อมลำดับพิธีกับผู้เกี่ยวข้อง",category:"พิธีการ",phase:"1-3 months",daysBefore:21,description:"ชี้แจงจุดยืนและสัญญาณเริ่มกิจกรรม"},
+      {title:"ยืนยันผู้รับผิดชอบถือแหวนและของสำคัญ",category:"พิธีการ",phase:"1-3 months",daysBefore:20,description:"ระบุผู้ดูแลและวิธีส่งมอบ"},
+      {title:"เตรียมกล่องหรือถาดใส่แหวน",category:"พิธีการ",phase:"1-3 months",daysBefore:18,description:"ตรวจความเรียบร้อยและผู้ถือ"},
+      {title:"ตรวจสอบของใช้ในห้องแต่งตัว",category:"เตรียมตัว",phase:"1-3 months",daysBefore:17,description:"เตรียมน้ำ กระจก ทิชชู และของจำเป็น"},
+      {title:"จัดเตรียมชุดปฐมพยาบาลเบื้องต้น",category:"เตรียมตัว",phase:"1-3 months",daysBefore:16,description:"เตรียมพลาสเตอร์ ยาประจำตัว และของจำเป็น"},
+      {title:"เตรียมอุปกรณ์เย็บผ้าฉุกเฉิน",category:"เตรียมตัว",phase:"1-3 months",daysBefore:15,description:"เตรียมเข็ม ด้าย เข็มกลัด และกรรไกร"},
+      {title:"ตรวจสอบยอดชำระและวันครบกำหนดทั้งหมด",category:"งบประมาณ",phase:"1 month",daysBefore:30,description:"ทบทวนยอดคงเหลือและกำหนดชำระ"},
+      {title:"ชำระยอดคงเหลือตามสัญญา",category:"งบประมาณ",phase:"1 month",daysBefore:25,description:"เก็บหลักฐานการชำระเงินทุกครั้ง"},
+      {title:"ยืนยันเวลาเข้าพื้นที่กับสถานที่",category:"สถานที่",phase:"1 month",daysBefore:24,description:"แจ้งเวลาทีมตกแต่งและผู้ให้บริการเข้าทำงาน"},
+      {title:"ยืนยันเวลานัดหมายกับช่างภาพ",category:"ทีมงาน",phase:"1 month",daysBefore:22,description:"แจ้งสถานที่ จุดนัดพบ และช่วงเวลาถ่ายภาพ"},
+      {title:"ยืนยันเวลานัดหมายกับช่างแต่งหน้า",category:"ทีมงาน",phase:"1 month",daysBefore:21,description:"แจ้งเวลาเริ่มแต่งหน้าและสถานที่"},
+      {title:"ยืนยันเวลานัดหมายกับพิธีกรและดนตรี",category:"ทีมงาน",phase:"1 month",daysBefore:20,description:"ส่งกำหนดการและข้อมูลติดต่อ"},
+      {title:"ส่งแผนผังสถานที่ให้ผู้ให้บริการ",category:"สถานที่",phase:"1 month",daysBefore:19,description:"ระบุจุดติดตั้งและพื้นที่ทำงาน"},
+      {title:"เตรียมป้ายชื่อและป้ายบอกทางให้ครบ",category:"การ์ดและสื่อ",phase:"1 month",daysBefore:18,description:"ตรวจจำนวนและจุดติดตั้ง"},
+      {title:"ตรวจสอบอุปกรณ์ตกแต่งที่ต้องนำไปเอง",category:"ตกแต่ง",phase:"1 month",daysBefore:17,description:"ทำรายการและกำหนดผู้ขนย้าย"},
+      {title:"จัดเตรียมของชำร่วยและบรรจุภัณฑ์",category:"ของชำร่วย",phase:"1 month",daysBefore:16,description:"ตรวจความเรียบร้อยก่อนขนย้าย"},
+      {title:"เตรียมซองหรือของขอบคุณผู้เกี่ยวข้อง",category:"เตรียมตัว",phase:"1 month",daysBefore:15,description:"จัดเตรียมตามธรรมเนียมหรือความเหมาะสม"},
+      {title:"เตรียมเงินสดย่อยสำหรับค่าใช้จ่ายหน้างาน",category:"งบประมาณ",phase:"1 month",daysBefore:14,description:"แยกซองและมอบหมายผู้ดูแล"},
+      {title:"ตรวจสอบเอกสารและหลักฐานการจองทั้งหมด",category:"เอกสาร",phase:"1 month",daysBefore:13,description:"เก็บสำเนาสัญญาและใบเสร็จไว้ในที่เดียว"},
+      {title:"ตรวจสอบการสะกดชื่อและข้อมูลบนสื่อรอบสุดท้าย",category:"การ์ดและสื่อ",phase:"1 month",daysBefore:12,description:"ตรวจป้าย เวที และสื่อดิจิทัล"},
+      {title:"เตรียมรายการสิ่งของที่ต้องขนไปสถานที่",category:"เตรียมตัว",phase:"1 month",daysBefore:11,description:"ทำรายการแยกตามกล่องหรือผู้รับผิดชอบ"},
+      {title:"จัดเตรียมกระเป๋าส่วนตัวของเจ้าสาว",category:"เตรียมตัว",phase:"1 week",daysBefore:7,description:"เตรียมเครื่องสำอาง ของใช้ และเสื้อผ้า"},
+      {title:"จัดเตรียมกระเป๋าส่วนตัวของเจ้าบ่าว",category:"เตรียมตัว",phase:"1 week",daysBefore:7,description:"เตรียมเสื้อผ้าและของใช้ส่วนตัว"},
+      {title:"ตรวจรับชุดแต่งงานและเครื่องประดับ",category:"ชุดแต่งงาน",phase:"1 week",daysBefore:6,description:"ตรวจจำนวนและความเรียบร้อย"},
+      {title:"ตรวจรับแหวนแต่งงาน",category:"เครื่องประดับ",phase:"1 week",daysBefore:6,description:"ตรวจขนาด กล่อง และผู้รับผิดชอบ"},
+      {title:"ชาร์จแบตเตอรี่โทรศัพท์และอุปกรณ์",category:"เตรียมตัว",phase:"1 week",daysBefore:5,description:"เตรียมสายชาร์จและแบตเตอรี่สำรอง"},
+      {title:"เตรียมรายชื่อเบอร์ติดต่อฉุกเฉิน",category:"ทีมงาน",phase:"1 week",daysBefore:5,description:"รวมเบอร์ผู้ประสานงานและผู้ให้บริการ"},
+      {title:"มอบหมายผู้ดูแลของมีค่าและซองต่าง ๆ",category:"เตรียมตัว",phase:"1 week",daysBefore:4,description:"ระบุผู้รับผิดชอบชัดเจน"},
+      {title:"ตรวจสอบพยากรณ์อากาศและแผนสำรอง",category:"สถานที่",phase:"1 week",daysBefore:3,description:"ทบทวนแผนกรณีฝนตกหรืออากาศไม่เอื้ออำนวย"},
+      {title:"ยืนยันจำนวนและเวลาส่งอาหารกับผู้ให้บริการ",category:"อาหาร",phase:"1 week",daysBefore:3,description:"ทวนรายละเอียดการจัดส่งและติดตั้ง"},
+      {title:"ยืนยันเวลาส่งดอกไม้และของตกแต่ง",category:"ตกแต่ง",phase:"1 week",daysBefore:3,description:"ยืนยันผู้รับสินค้าและจุดส่งมอบ"},
+      {title:"เตรียมของไหว้หรือของพิธีตามธรรมเนียม",category:"พิธีการ",phase:"1 week",daysBefore:3,description:"ตรวจรายการตามพิธีที่เลือก"},
+      {title:"ตรวจสอบความพร้อมของผู้ช่วยและผู้ประสานงาน",category:"ทีมงาน",phase:"1 week",daysBefore:2,description:"ทบทวนหน้าที่และช่องทางติดต่อ"},
+      {title:"จัดเรียงสิ่งของตามลำดับการใช้งาน",category:"เตรียมตัว",phase:"1 week",daysBefore:2,description:"แยกกล่องและติดป้ายให้ค้นหาง่าย"},
+      {title:"เตรียมอาหารว่างและน้ำดื่มสำหรับทีมงาน",category:"เตรียมตัว",phase:"1 week",daysBefore:2,description:"กำหนดผู้จัดเตรียมและจุดวาง"},
+      {title:"ตรวจสอบชุด รองเท้า และเครื่องประดับครบทุกชุด",category:"ชุดแต่งงาน",phase:"1 week",daysBefore:1,description:"จัดเรียงตามช่วงพิธีและผู้สวมใส่"},
+      {title:"เตรียมแหวนและมอบหมายผู้ถือในวันงาน",category:"เครื่องประดับ",phase:"1 week",daysBefore:1,description:"ยืนยันผู้ดูแลจนถึงช่วงพิธี"},
+      {title:"ตรวจสอบกำหนดการและเบอร์ติดต่อฉบับสุดท้าย",category:"กำหนดการ",phase:"1 week",daysBefore:1,description:"ส่งให้ผู้ประสานงานทุกฝ่าย"},
+      {title:"นำสิ่งของที่ไม่ต้องใช้ในช่วงเช้าไปสถานที่ล่วงหน้า",category:"เตรียมตัว",phase:"1 week",daysBefore:1,description:"ตรวจรับและบันทึกผู้รับมอบ"},
+      {title:"พักผ่อนและเข้านอนให้เพียงพอ",category:"เตรียมตัว",phase:"1 week",daysBefore:1,description:"หลีกเลี่ยงกิจกรรมที่ทำให้เหนื่อยเกินไป"},
+      {title:"ตรวจความเรียบร้อยของสถานที่ก่อนเริ่มพิธี",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ให้ผู้ประสานงานตรวจพื้นที่และอุปกรณ์"},
+      {title:"ตรวจสอบการติดตั้งเวทีและฉากตกแต่ง",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ตรวจตำแหน่งและความปลอดภัย"},
+      {title:"ทดสอบไมโครโฟน เพลง และวิดีโอ",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ทดสอบระบบก่อนแขกเริ่มเข้าพื้นที่"},
+      {title:"ตรวจสอบห้องแต่งตัวและของใช้ส่วนตัว",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"จัดวางของจำเป็นให้พร้อมใช้งาน"},
+      {title:"ส่งมอบแหวนและของสำคัญให้ผู้รับผิดชอบ",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ตรวจสอบก่อนเริ่มพิธี"},
+      {title:"ประสานงานกับผู้ให้บริการก่อนเริ่มงาน",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"เช็กความพร้อมและช่องทางติดต่อ"},
+      {title:"เตรียมตัวแต่งหน้าและทำผมตามเวลานัด",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"เผื่อเวลาสำหรับการแต่งตัว"},
+      {title:"ตรวจชุดและเครื่องประดับก่อนเข้าพิธี",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ตรวจความเรียบร้อยเป็นครั้งสุดท้าย"},
+      {title:"ดำเนินพิธีและงานเลี้ยงตามกำหนดการ",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ให้ผู้ประสานงานดูแลลำดับกิจกรรม"},
+      {title:"ตรวจนับและเก็บของส่วนตัวหลังจบงาน",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ตรวจชุด แหวน เอกสาร และของมีค่า"},
+      {title:"ตรวจสอบการเก็บอุปกรณ์และทรัพย์สินคืนสถานที่",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ประสานงานเรื่องการรื้อถอนและคืนของเช่า"},
+      {title:"ขอบคุณทีมงานและผู้เกี่ยวข้องหลังจบงาน",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"กล่าวขอบคุณผู้ที่ช่วยให้งานสำเร็จ"}
     ];
     function dateBeforeWedding(weddingDate, daysBefore) {
       const date = new Date(weddingDate + "T00:00:00");
@@ -1426,17 +1587,33 @@
       return year+"-"+month+"-"+day;
     }
     async function ensureWeddingChecklist() {
-      if (!currentWorkspace || currentWorkspace.checklist_seeded) return;
-      const rows = weddingChecklistTemplate.map((task,index)=>({
-        workspace_id:currentWorkspace.id,title:task.title,category:task.category,
-        planning_phase:task.phase,due_date:currentWorkspace.wedding_date?dateBeforeWedding(currentWorkspace.wedding_date,task.daysBefore):null,
-        description:task.description,sort_order:index+1,created_by:currentUser.id,auto_scheduled:true
-      }));
-      const {error:insertError}=await supabaseClient.from("wedding_checklist").insert(rows);
-      if(insertError) throw insertError;
-      const {error:updateError}=await supabaseClient.from("workspaces").update({checklist_seeded:true}).eq("id",currentWorkspace.id);
-      if(updateError) throw updateError;
-      currentWorkspace.checklist_seeded=true;
+      if (!currentWorkspace || !currentUser) return;
+      // เติมเฉพาะรายการแม่แบบที่ยังไม่มี โดยไม่ลบหรือเขียนทับงานเดิมและความคืบหน้าของผู้ใช้
+      const {data:existingItems,error:readError}=await supabaseClient
+        .from("wedding_checklist")
+        .select("title")
+        .eq("workspace_id",currentWorkspace.id);
+      if(readError) throw readError;
+      const existingTitles=new Set((existingItems||[]).map(item=>item.title));
+      const missingTasks=weddingChecklistTemplate.filter(task=>!existingTitles.has(task.title));
+      if(missingTasks.length){
+        const rows=missingTasks.map(task=>{
+          const index=weddingChecklistTemplate.indexOf(task);
+          return {
+            workspace_id:currentWorkspace.id,title:task.title,category:task.category,
+            planning_phase:task.phase,
+            due_date:currentWorkspace.wedding_date?dateBeforeWedding(currentWorkspace.wedding_date,task.daysBefore):null,
+            description:task.description,sort_order:index+1,created_by:currentUser.id,auto_scheduled:true
+          };
+        });
+        const {error:insertError}=await supabaseClient.from("wedding_checklist").insert(rows);
+        if(insertError) throw insertError;
+      }
+      if(!currentWorkspace.checklist_seeded){
+        const {error:updateError}=await supabaseClient.from("workspaces").update({checklist_seeded:true}).eq("id",currentWorkspace.id);
+        if(updateError) throw updateError;
+        currentWorkspace.checklist_seeded=true;
+      }
     }
     async function refreshWeddingReminders() {
       const panel=document.getElementById("weddingReminderList");
