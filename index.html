@@ -3415,7 +3415,8 @@ function renderVendorList(){
   if(item.contact_channel)details.push('<div><strong>'+vt("channelShort")+':</strong> '+escapeChecklistText(item.contact_channel)+'</div>');
   if(item.quoted_price!==null&&item.quoted_price!=="")details.push('<div><strong>'+vt("price")+':</strong> '+vendorMoney(item.quoted_price)+'</div>');
   if(item.deposit_amount!==null&&item.deposit_amount!=="")details.push('<div><strong>'+vt("depositShort")+':</strong> '+vendorMoney(item.deposit_amount)+'</div>');
-  return '<article class="vendor-card"><div class="vendor-card-top"><div><div class="vendor-category">'+escapeChecklistText(cat)+'</div><h3>'+escapeChecklistText(item.vendor_name)+'</h3></div><span class="vendor-status '+item.booking_status+'">'+escapeChecklistText(status)+'</span></div><div class="vendor-details">'+details.join("")+'</div>'+(item.notes?'<div class="vendor-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'<div class="vendor-card-actions"><button onclick="editVendor(\''+item.id+'\')">'+vt("edit")+'</button><button onclick="deleteVendor(\''+item.id+'\')">'+vt("delete")+'</button></div></article>';
+  const safeId=escapeChecklistText(item.id);
+  return '<article class="vendor-card"><div class="vendor-card-top"><div><div class="vendor-category">'+escapeChecklistText(cat)+'</div><h3>'+escapeChecklistText(item.vendor_name)+'</h3></div><span class="vendor-status '+item.booking_status+'">'+escapeChecklistText(status)+'</span></div><div class="vendor-details">'+details.join("")+'</div>'+(item.notes?'<div class="vendor-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'<div class="vendor-card-actions"><button type="button" data-vendor-action="edit" data-vendor-id="'+safeId+'">'+vt("edit")+'</button><button type="button" data-vendor-action="delete" data-vendor-id="'+safeId+'">'+vt("delete")+'</button></div></article>';
  }).join("");
 }
 async function openVendorList(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#vendors")history.pushState({appView:"vendors"},"","#vendors");showAppView("vendors");applyVendorLanguage();await refreshVendorList();}
@@ -3425,6 +3426,14 @@ async function refreshVendorList(){
  const {data,error}=await supabaseClient.from("wedding_vendors").select("id,category,vendor_name,contact_name,phone,contact_channel,quoted_price,deposit_amount,booking_status,notes").eq("workspace_id",currentWorkspace.id).order("created_at",{ascending:false});
  if(error){list.innerHTML='<div class="checklist-empty">'+vt("loadFail")+escapeChecklistText(error.message)+'</div>';document.getElementById("vendorStats").textContent="";return;}vendorItems=data||[];renderVendorList();
 }
+document.getElementById("vendorList")?.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-vendor-action][data-vendor-id]");
+ if(!button||!event.currentTarget.contains(button))return;
+ const id=button.dataset.vendorId;
+ if(button.dataset.vendorAction==="edit")editVendor(id);
+ else if(button.dataset.vendorAction==="delete")deleteVendor(id);
+});
+
 function openVendorForm(item=null){
  document.getElementById("vendorForm").reset();document.getElementById("vendorItemId").value=item?item.id:"";document.getElementById("vendorName").value=item?.vendor_name||"";document.getElementById("vendorCategory").value=item?.category||"venue";document.getElementById("vendorStatus").value=item?.booking_status||"not_contacted";document.getElementById("vendorContactName").value=item?.contact_name||"";document.getElementById("vendorPhone").value=item?.phone||"";document.getElementById("vendorChannel").value=item?.contact_channel||"";document.getElementById("vendorQuote").value=item?.quoted_price??"";document.getElementById("vendorDeposit").value=item?.deposit_amount??"";document.getElementById("vendorNotes").value=item?.notes||"";document.getElementById("vendorMessage").textContent="";document.getElementById("vendorFormTitle").textContent=item?vt("editTitle"):vt("addTitle");applyVendorLanguage();document.getElementById("vendorModal").classList.add("show");
 }
