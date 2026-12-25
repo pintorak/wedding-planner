@@ -819,6 +819,77 @@
       #checklistView .checklist-meta{font-size:11px;line-height:1.65}
       #checklistView .checklist-actions{grid-column:2;grid-row:2;width:100%;margin:0;min-width:0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
     }
+
+    /* Strong mobile overrides: Thai text must not inherit editorial tracking */
+    @media screen and (max-width: 600px) {
+      #workspaceView .eyebrow,
+      #workspaceView #workspaceEyebrow,
+      #workspaceView #saveTheDateEyebrow,
+      #workspaceView #nextStepsEyebrow {
+        font-family: var(--sans) !important;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        letter-spacing: normal !important;
+        word-spacing: normal !important;
+        line-height: 1.7 !important;
+        text-transform: none !important;
+      }
+      #workspaceView #workspaceWelcomeText,
+      #workspaceView #weddingDateDescription,
+      #workspaceView #weddingReminderIntro {
+        font-family: var(--sans) !important;
+        letter-spacing: normal !important;
+        word-spacing: normal !important;
+        line-height: 1.75 !important;
+      }
+      #workspaceView #weddingDateHeading,
+      #workspaceView #weddingReminderHeading {
+        font-family: var(--sans) !important;
+        letter-spacing: normal !important;
+        word-spacing: normal !important;
+        line-height: 1.5 !important;
+      }
+      #checklistView .checklist-item {
+        display: grid !important;
+        grid-template-columns: 18px minmax(0, 1fr) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        align-items: start !important;
+        column-gap: 10px !important;
+        row-gap: 10px !important;
+      }
+      #checklistView .checklist-item input[type="checkbox"] {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+      }
+      #checklistView .checklist-item-main {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: initial !important;
+      }
+      #checklistView .checklist-item-title {
+        display: block !important;
+        width: 100% !important;
+        font-family: var(--sans) !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        line-height: 1.7 !important;
+        letter-spacing: normal !important;
+        word-spacing: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
+      }
+      #checklistView .checklist-actions {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        flex: initial !important;
+      }
+    }
   </style>
 </head>
 
