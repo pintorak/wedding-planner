@@ -2,454 +2,897 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wedding Planner | Plan Your Perfect Day</title>
-<meta name="description" content="A beautiful and simple wedding planning workspace.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+Thai:wght@400;500&display=swap');
-:root{--bg:#faf8f4;--white:#fff;--brown:#75614f;--dark:#554637;--gold:#b49a78;--text:#51483f;--muted:#93877b;--line:#eae3d9;--soft:#f0eae1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans KR','Noto Serif Thai',sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-header{height:76px;padding:0 7%;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-family:Georgia,serif;font-size:21px;letter-spacing:3px;color:var(--brown)}
-.header-right{display:flex;align-items:center;gap:12px}
-.language-select,.login-btn{padding:10px 14px;border:1px solid var(--line);background:white;color:var(--text);border-radius:3px}
-.login-btn{border-color:var(--gold);color:var(--brown)}
-.hero{min-height:510px;padding:100px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#eee3d4 0%,#f7f2eb 48%,#faf8f4 100%)}
-.eyebrow{font-size:11px;letter-spacing:5px;color:var(--gold)}
-h1{font-family:Georgia,'Noto Serif Thai',serif;font-size:clamp(38px,6vw,65px);font-weight:400;line-height:1.35;margin:25px 0 15px;color:var(--dark)}
-.hero p{max-width:580px;line-height:2;font-size:15px;color:var(--muted)}
-.primary-btn{margin-top:25px;padding:15px 35px;border:0;background:var(--brown);color:white;letter-spacing:1px}
-.primary-btn:hover,.submit-btn:hover{background:var(--dark)}
-main{max-width:1100px;margin:85px auto;padding:0 25px}
-.section-heading{text-align:center;margin-bottom:45px}
-.section-heading small{font-size:11px;letter-spacing:4px;color:var(--gold)}
-.section-heading h2{font-family:Georgia,'Noto Serif Thai',serif;font-size:34px;font-weight:400;margin:15px 0}
-.section-heading p{font-size:14px;color:var(--muted);line-height:1.8}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.feature{padding:36px;min-height:225px;background:white;border:1px solid var(--line);transition:.25s}
-.feature:hover{transform:translateY(-4px);box-shadow:0 10px 30px #46321e0f}
-.feature-icon{color:var(--gold);font-family:Georgia,serif;font-size:30px}
-.feature h3{margin:18px 0 10px;font-size:19px;font-weight:500;color:var(--dark)}
-.feature p{color:var(--muted);font-size:14px;line-height:1.9}
-.feature-link{color:var(--brown);font-size:13px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
-.bottom{padding:75px 20px;background:var(--soft);text-align:center}
-.bottom h2{font-family:Georgia,'Noto Serif Thai',serif;font-size:31px;font-weight:400;color:var(--dark)}
-.bottom p,footer{color:var(--muted);line-height:1.8}
-footer{padding:30px 15px;text-align:center;font-size:12px;letter-spacing:1px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#30271f88;z-index:50;align-items:center;justify-content:center;padding:18px}
-.modal-backdrop.show{display:flex}
-.modal{width:100%;max-width:440px;background:white;padding:35px;border:1px solid var(--line);box-shadow:0 20px 60px #0002;max-height:90vh;overflow:auto}
-.modal h2{font-family:Georgia,'Noto Serif Thai',serif;font-weight:400;font-size:29px;color:var(--dark);margin:0 0 8px}
-.modal-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:24px}
-.field{margin:15px 0}
-.field label{display:block;font-size:13px;margin-bottom:7px;color:var(--brown)}
-.field input{width:100%;padding:12px;border:1px solid var(--line);background:#fff;color:var(--text);outline:none}
-.field input:focus{border-color:var(--gold)}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:52px}
-.toggle-password{position:absolute;right:0;top:0;height:100%;width:46px;border:0;background:transparent;color:var(--brown);display:flex;align-items:center;justify-content:center}
-.toggle-password svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7}
-.modal-actions{display:flex;gap:10px;margin-top:22px}
-.modal-actions button{flex:1;padding:13px;border:1px solid var(--gold)}
-.submit-btn{background:var(--brown);color:white}
-.cancel-btn{background:white;color:var(--brown)}
-.switch-text{text-align:center;font-size:13px;color:var(--muted);margin-top:20px}
-.text-btn{border:0;background:none;color:var(--brown);text-decoration:underline}
-.message{font-size:13px;line-height:1.7;margin-top:15px;white-space:pre-wrap}
-.message.error{color:#a33}.message.success{color:#42734d}
-.hidden{display:none!important}
-.workspace-area{display:none;max-width:1100px;margin:55px auto;padding:0 25px}
-.workspace-panel{background:white;border:1px solid var(--line);padding:35px}
-.workspace-panel h2{font-family:Georgia,serif;font-weight:400;color:var(--dark)}
-.workspace-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}
-.workspace-card{border:1px solid var(--line);padding:22px;background:#fff}
-.workspace-card h3{font-size:16px;color:var(--dark)}
-.workspace-card p{font-size:13px;color:var(--muted);line-height:1.7}
-.logout-btn{padding:10px 18px;border:1px solid var(--gold);background:white;color:var(--brown)}
-.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){
-header{height:68px;padding:0 5%}.logo{font-size:14px;letter-spacing:1px}
-.header-right{gap:6px}.language-select{padding:8px 5px;font-size:12px}
-.login-btn{padding:8px;font-size:12px}.hero{min-height:420px;padding:75px 20px}
-.features,.workspace-grid{grid-template-columns:1fr}
-main{margin:60px auto;padding:0 18px}.feature{padding:28px}.modal{padding:25px}
-.workspace-panel{padding:22px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Planner | Your Perfect Day</title>
+  <meta name="theme-color" content="#f8f5ef">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --cream: #f8f5ef;
+      --white: #fffefa;
+      --brown: #594638;
+      --brown-light: #8b7562;
+      --gold: #b99a68;
+      --line: #e9e1d6;
+      --muted: #93877b;
+      --danger: #a94442;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--cream);
+      color: var(--brown);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,254,250,.9);
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 23px;
+      letter-spacing: 2px;
+      font-weight: normal;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-top: 5px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, .outline-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--brown);
+      padding: 9px 12px;
+      border-radius: 4px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 55px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-weight: normal;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .primary-btn {
+      background: var(--brown);
+      color: white;
+      border: 1px solid var(--brown);
+      padding: 13px 27px;
+      border-radius: 3px;
+      transition: .2s;
+    }
+
+    .primary-btn:hover {
+      background: #75604d;
+    }
+
+    .features {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 25px 75px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 30px 20px;
+      min-height: 190px;
+      text-align: center;
+    }
+
+    .feature .symbol {
+      font-size: 27px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .feature h3 {
+      font-size: 19px;
+      font-weight: normal;
+      margin: 0 0 12px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .footer {
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding: 25px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40,30,20,.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 10;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      padding: 35px;
+      position: relative;
+      border: 1px solid var(--line);
+      margin: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 24px;
+    }
+
+    .modal h2 {
+      font-weight: normal;
+      text-align: center;
+      margin: 5px 0 8px;
+      font-size: 28px;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 23px;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      padding: 12px;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab.active {
+      color: var(--brown);
+      border-bottom-color: var(--gold);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 12px;
+      outline: none;
+      border-radius: 2px;
+      color: var(--brown);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+    }
+
+    .password-wrap {
+      display: flex;
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 48px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 45px;
+      border: none;
+      background: transparent;
+      color: var(--brown-light);
+      font-size: 17px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .message {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 14px;
+      color: var(--danger);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success { color: #547653; }
+
+    .workspace-view {
+      display: none;
+      max-width: 1050px;
+      margin: 55px auto;
+      padding: 0 22px 70px;
+    }
+
+    .workspace-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .workspace-heading h2 {
+      font-weight: normal;
+      font-size: 36px;
+      margin: 10px 0;
+    }
+
+    .workspace-heading p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .workspace-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 28px;
+      min-height: 150px;
+    }
+
+    .workspace-card .symbol {
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .workspace-card h3 {
+      font-weight: normal;
+      font-size: 21px;
+      margin: 12px 0 7px;
+    }
+
+    .workspace-card p {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .workspace-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding-top: 55px; }
+    }
+
+    @media (max-width: 480px) {
+      .topbar { padding: 15px; }
+      .brand { font-size: 18px; }
+      .top-actions { gap: 6px; }
+      select, .outline-btn { padding: 8px; font-size: 11px; }
+      .features { gap: 10px; padding: 10px 14px 45px; }
+      .feature { padding: 22px 12px; min-height: 175px; }
+      .feature h3 { font-size: 16px; }
+      .feature p { font-size: 11px; }
+      .modal { padding: 30px 22px; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .workspace-heading h2 { font-size: 29px; }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<div class="logo">WEDDING PLANNER</div>
-<div class="header-right">
-<select id="language" class="language-select" aria-label="Select language">
-<option value="th">🇹🇭 ไทย</option>
-<option value="en">🇬🇧 English</option>
-<option value="ko">🇰🇷 한국어</option>
-</select>
-<button class="login-btn" id="headerLogin" data-i18n="login">เข้าสู่ระบบ</button>
-</div>
-</header>
 
-<section class="hero" id="heroSection">
-<div class="eyebrow">THE BEGINNING OF FOREVER</div>
-<h1 data-i18n="heroTitle">วางแผนงานแต่งงานในฝัน</h1>
-<p data-i18n="heroDesc">วางแผนวันสำคัญของคุณอย่างสวยงามและเป็นระบบ รวมทุกสิ่งที่ต้องเตรียมไว้ในพื้นที่เดียว</p>
-<button class="primary-btn" id="startButton" data-i18n="start">เริ่มวางแผนงานแต่งงาน</button>
-</section>
+  <header class="topbar">
+    <div class="brand">
+      PINTO STUDIO
+      <small>WEDDING PLANNER</small>
+    </div>
 
-<main id="features">
-<div class="section-heading">
-<small>YOUR WEDDING JOURNEY</small>
-<h2 data-i18n="sectionTitle">ทุกอย่างสำหรับวันสำคัญของคุณ</h2>
-<p data-i18n="sectionDesc">จัดการทุกขั้นตอนของการเตรียมงานแต่งงานได้ในที่เดียว</p>
-</div>
-<div class="features">
-<div class="feature"><div class="feature-icon">♡</div><h3>Wedding Checklist</h3><p data-i18n="checklistDesc">รายการเตรียมงานแต่งงาน แบ่งตามช่วงเวลา ติดตามงานที่ทำเสร็จและงานที่ยังต้องทำ</p><a href="#" class="feature-link" data-i18n="viewMore">ดูรายละเอียด →</a></div>
-<div class="feature"><div class="feature-icon">◇</div><h3>Wedding Budget</h3><p data-i18n="budgetDesc">วางแผนงบประมาณ บันทึกค่าใช้จ่าย ติดตามยอดชำระและยอดเงินคงเหลือ</p><a href="#" class="feature-link" data-i18n="viewMore">ดูรายละเอียด →</a></div>
-<div class="feature"><div class="feature-icon">⌑</div><h3>Wedding Timeline</h3><p data-i18n="timelineDesc">จัดการกำหนดการ วันครบกำหนด และตารางเวลาสำหรับวันแต่งงาน</p><a href="#" class="feature-link" data-i18n="viewMore">ดูรายละเอียด →</a></div>
-<div class="feature"><div class="feature-icon">✧</div><h3>Vendor List</h3><p data-i18n="vendorDesc">จัดเก็บข้อมูลผู้ให้บริการ รายละเอียดการติดต่อ ราคาและการชำระเงิน</p><a href="#" class="feature-link" data-i18n="viewMore">ดูรายละเอียด →</a></div>
-</div>
-</main>
+    <div class="top-actions">
+      <select id="languageSelect" aria-label="Language">
+        <option value="th">ไทย</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+      </select>
+      <button class="outline-btn" id="loginOpenBtn" onclick="openAuth('login')">
+        เข้าสู่ระบบ
+      </button>
+    </div>
+  </header>
 
-<section class="workspace-area" id="workspaceArea">
-<div class="workspace-panel">
-<div class="workspace-top">
-<div>
-<small class="eyebrow">YOUR PRIVATE WORKSPACE</small>
-<h2 id="workspaceTitle">My Wedding</h2>
-<p id="workspaceSubtitle" class="modal-desc">พื้นที่วางแผนงานแต่งงานของคุณ</p>
-</div>
-<button class="logout-btn" id="logoutButton" data-i18n="logout">ออกจากระบบ</button>
-</div>
-<div class="workspace-grid">
-<div class="workspace-card"><h3>♡ Wedding Checklist</h3><p data-i18n="checklistDesc">รายการเตรียมงานแต่งงาน</p></div>
-<div class="workspace-card"><h3>◇ Wedding Budget</h3><p data-i18n="budgetDesc">วางแผนงบประมาณ</p></div>
-<div class="workspace-card"><h3>⌑ Wedding Timeline</h3><p data-i18n="timelineDesc">กำหนดการและตารางเวลา</p></div>
-<div class="workspace-card"><h3>✧ Vendor List</h3><p data-i18n="vendorDesc">รายชื่อผู้ให้บริการ</p></div>
-</div>
-<p class="message" id="workspaceMessage"></p>
-</div>
-</section>
+  <main id="homeView">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">YOUR WEDDING JOURNEY</div>
+      <h1 data-i18n="heroTitle">Plan Your Perfect Day</h1>
+      <p data-i18n="heroText">
+        วางแผนวันสำคัญของคุณอย่างเป็นระบบ<br>
+        ตั้งแต่วันแรกจนถึงวันแต่งงาน
+      </p>
+      <button class="primary-btn" onclick="openAuth('signup')" data-i18n="startBtn">
+        เริ่มต้นใช้งาน
+      </button>
+    </section>
 
-<section class="bottom" id="bottomSection">
-<h2 data-i18n="bottomTitle">Your Wedding, Your Way</h2>
-<p data-i18n="bottomDesc">ทุกการเตรียมงานจะง่ายขึ้น เมื่อทุกอย่างอยู่ในที่เดียว</p>
-</section>
-<footer>WEDDING PLANNER · MADE WITH LOVE ♡</footer>
+    <section class="features">
+      <article class="feature">
+        <div class="symbol">♡</div>
+        <h3>Wedding Checklist</h3>
+        <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
+      </article>
 
-<div class="modal-backdrop" id="authBackdrop">
-<div class="modal">
-<h2 id="modalTitle">เข้าสู่ระบบ</h2>
-<p class="modal-desc" id="modalDescription">เข้าสู่พื้นที่วางแผนงานแต่งงานของคุณ</p>
-<form id="authForm">
-<div class="field hidden" id="workspaceNameField">
-<label for="workspaceName" data-i18n="workspaceName">ชื่อ Workspace / ชื่อคู่บ่าวสาว</label>
-<input id="workspaceName" type="text" autocomplete="organization" placeholder="เช่น Our Wedding">
-</div>
-<div class="field">
-<label for="email" data-i18n="emailLabel">อีเมล</label>
-<input id="email" type="email" autocomplete="email" required>
-</div>
-<div class="field">
-<label for="password" data-i18n="passwordLabel">รหัสผ่าน</label>
-<div class="password-wrap">
-<input id="password" type="password" minlength="6" autocomplete="current-password" required>
-<button type="button" class="toggle-password" id="togglePassword" aria-label="แสดงรหัสผ่าน" title="แสดง/ซ่อนรหัสผ่าน">
-<svg id="eyeIcon" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-</button>
-</div>
-</div>
-<div class="modal-actions">
-<button type="submit" class="submit-btn" id="submitAuth">เข้าสู่ระบบ</button>
-<button type="button" class="cancel-btn" id="closeModal" data-i18n="cancel">ยกเลิก</button>
-</div>
-</form>
-<div class="switch-text"><span id="switchPrompt">ยังไม่มีบัญชี?</span> <button class="text-btn" id="switchMode" type="button">สมัครสมาชิก</button></div>
-<div class="message" id="authMessage" role="status"></div>
-</div>
-</div>
+      <article class="feature">
+        <div class="symbol">◇</div>
+        <h3>Wedding Budget</h3>
+        <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
+      </article>
 
-<script>
-const SUPABASE_URL="https://cdvcgsrpypaemdfekniw.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Ux5uKmQCS0UtK7l3va2KzQ_FInrn2Wf";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+      <article class="feature">
+        <div class="symbol">✧</div>
+        <h3>Wedding Timeline</h3>
+        <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
+      </article>
 
-const translations={
-th:{
-login:"เข้าสู่ระบบ",logout:"ออกจากระบบ",heroTitle:"วางแผนงานแต่งงานในฝัน",
-heroDesc:"วางแผนวันสำคัญของคุณอย่างสวยงามและเป็นระบบ รวมทุกสิ่งที่ต้องเตรียมไว้ในพื้นที่เดียว",
-start:"เริ่มวางแผนงานแต่งงาน",sectionTitle:"ทุกอย่างสำหรับวันสำคัญของคุณ",
-sectionDesc:"จัดการทุกขั้นตอนของการเตรียมงานแต่งงานได้ในที่เดียว",
-checklistDesc:"รายการเตรียมงานแต่งงาน แบ่งตามช่วงเวลา ติดตามงานที่ทำเสร็จและงานที่ยังต้องทำ",
-budgetDesc:"วางแผนงบประมาณ บันทึกค่าใช้จ่าย ติดตามยอดชำระและยอดเงินคงเหลือ",
-timelineDesc:"จัดการกำหนดการ วันครบกำหนด และตารางเวลาสำหรับวันแต่งงาน",
-vendorDesc:"จัดเก็บข้อมูลผู้ให้บริการ รายละเอียดการติดต่อ ราคาและการชำระเงิน",
-viewMore:"ดูรายละเอียด →",bottomTitle:"Your Wedding, Your Way",
-bottomDesc:"ทุกการเตรียมงานจะง่ายขึ้น เมื่อทุกอย่างอยู่ในที่เดียว",
-workspaceName:"ชื่อ Workspace / ชื่อคู่บ่าวสาว",emailLabel:"อีเมล",passwordLabel:"รหัสผ่าน",
-cancel:"ยกเลิก",signup:"สมัครสมาชิก",switchSignup:"ยังไม่มีบัญชี?",switchLogin:"มีบัญชีแล้ว?",
-loginDescription:"เข้าสู่พื้นที่วางแผนงานแต่งงานของคุณ",
-signupDescription:"สร้างบัญชีเพื่อเริ่มวางแผนงานแต่งงาน",
-creating:"กำลังดำเนินการ...",loginSuccess:"เข้าสู่ระบบสำเร็จ",
-workspaceError:"ไม่สามารถสร้างหรือโหลด Workspace ได้: ",
-workspaceCreated:"สร้าง Workspace เรียบร้อยแล้ว",
-loginError:"เข้าสู่ระบบไม่สำเร็จ: ",signupError:"สมัครสมาชิกไม่สำเร็จ: ",
-logoutError:"ออกจากระบบไม่สำเร็จ: ",passwordShow:"แสดงรหัสผ่าน",passwordHide:"ซ่อนรหัสผ่าน",
-signupSuccess:"สมัครสมาชิกสำเร็จ กำลังเข้าสู่ Workspace..."
-},
-en:{
-login:"Login",logout:"Log out",heroTitle:"Plan Your Dream Wedding",
-heroDesc:"Plan your special day beautifully and effortlessly. Keep everything you need in one place.",
-start:"Start Planning",sectionTitle:"Everything for Your Special Day",
-sectionDesc:"Manage every step of your wedding preparation in one place.",
-checklistDesc:"Organize wedding tasks by timeline and track completed and pending tasks.",
-budgetDesc:"Plan your budget, record expenses and track payments and remaining balances.",
-timelineDesc:"Manage important dates, deadlines and your wedding day schedule.",
-vendorDesc:"Store vendor details, contact information, prices and payment records.",
-viewMore:"Learn More →",bottomTitle:"Your Wedding, Your Way",
-bottomDesc:"Wedding planning becomes easier when everything is in one place.",
-workspaceName:"Workspace / Couple name",emailLabel:"Email",passwordLabel:"Password",
-cancel:"Cancel",signup:"Sign up",switchSignup:"Don't have an account?",switchLogin:"Already have an account?",
-loginDescription:"Log in to your wedding planning workspace",
-signupDescription:"Create an account to start planning your wedding",
-creating:"Please wait...",loginSuccess:"Login successful",
-workspaceError:"Could not create or load workspace: ",
-workspaceCreated:"Workspace created successfully",
-loginError:"Login failed: ",signupError:"Sign up failed: ",
-logoutError:"Logout failed: ",passwordShow:"Show password",passwordHide:"Hide password",
-signupSuccess:"Account created. Opening your workspace..."
-},
-ko:{
-login:"로그인",logout:"로그아웃",heroTitle:"꿈꾸던 결혼식을 계획하세요",
-heroDesc:"소중한 날을 아름답고 체계적으로 준비하세요. 필요한 모든 것을 한곳에서 관리할 수 있습니다.",
-start:"결혼 준비 시작하기",sectionTitle:"특별한 날을 위한 모든 것",
-sectionDesc:"결혼 준비의 모든 과정을 한곳에서 관리하세요.",
-checklistDesc:"결혼 준비 항목을 일정별로 정리하고 완료 여부를 확인하세요.",
-budgetDesc:"예산을 계획하고 지출과 결제 내역 및 잔액을 관리하세요.",
-timelineDesc:"중요한 날짜와 마감일, 결혼식 당일 일정을 관리하세요.",
-vendorDesc:"업체 정보와 연락처, 가격 및 결제 내역을 저장하세요.",
-viewMore:"자세히 보기 →",bottomTitle:"Your Wedding, Your Way",
-bottomDesc:"모든 준비를 한곳에서 더욱 편리하게 관리하세요.",
-workspaceName:"워크스페이스 / 커플 이름",emailLabel:"이메일",passwordLabel:"비밀번호",
-cancel:"취소",signup:"회원가입",switchSignup:"계정이 없으신가요?",switchLogin:"이미 계정이 있으신가요?",
-loginDescription:"웨딩 플래너에 로그인하세요",
-signupDescription:"결혼 준비를 위한 계정을 만드세요",
-creating:"처리 중...",loginSuccess:"로그인 성공",
-workspaceError:"워크스페이스를 불러오거나 만들 수 없습니다: ",
-workspaceCreated:"워크스페이스가 생성되었습니다.",
-loginError:"로그인 실패: ",signupError:"가입 실패: ",
-logoutError:"로그아웃 실패: ",passwordShow:"비밀번호 표시",passwordHide:"비밀번호 숨기기",
-signupSuccess:"가입이 완료되었습니다. 워크스페이스로 이동합니다..."
-}
-};
+      <article class="feature">
+        <div class="symbol">❀</div>
+        <h3>Vendor List</h3>
+        <p data-i18n="vendorDesc">รวบรวมข้อมูลผู้ให้บริการและการจอง</p>
+      </article>
+    </section>
+  </main>
 
-const languageSelect=document.getElementById("language");
-let currentLanguage=localStorage.getItem("wedding-language")||"th";
-function changeLanguage(lang){
-currentLanguage=translations[lang]?lang:"th";
-document.documentElement.lang=currentLanguage;
-document.querySelectorAll("[data-i18n]").forEach(el=>{
-const key=el.dataset.i18n;
-if(translations[currentLanguage][key])el.textContent=translations[currentLanguage][key];
-});
-languageSelect.value=currentLanguage;
-localStorage.setItem("wedding-language",currentLanguage);
-updateModalText();
-updatePasswordButton();
-}
-languageSelect.addEventListener("change",e=>changeLanguage(e.target.value));
+  <section id="workspaceView" class="workspace-view">
+    <div class="workspace-heading">
+      <div class="eyebrow">YOUR PRIVATE WORKSPACE</div>
+      <h2 id="workspaceTitle">My Wedding</h2>
+      <p data-i18n="workspaceWelcome">พื้นที่วางแผนงานแต่งงานของคุณ</p>
+    </div>
 
-const backdrop=document.getElementById("authBackdrop");
-const authForm=document.getElementById("authForm");
-const authMessage=document.getElementById("authMessage");
-const modalTitle=document.getElementById("modalTitle");
-const modalDescription=document.getElementById("modalDescription");
-const submitAuth=document.getElementById("submitAuth");
-const workspaceNameField=document.getElementById("workspaceNameField");
-const switchPrompt=document.getElementById("switchPrompt");
-const switchModeButton=document.getElementById("switchMode");
-const passwordInput=document.getElementById("password");
-const togglePassword=document.getElementById("togglePassword");
-let authMode="login";
+    <div class="workspace-grid">
+      <article class="workspace-card">
+        <div class="symbol">♡</div>
+        <h3>Wedding Checklist</h3>
+        <p data-i18n="checklistDesc">รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน</p>
+      </article>
 
-function updatePasswordButton(){
-const visible=passwordInput.type==="text";
-const t=translations[currentLanguage];
-togglePassword.setAttribute("aria-label",visible?t.passwordHide:t.passwordShow);
-togglePassword.title=visible?t.passwordHide:t.passwordShow;
-document.getElementById("eyeIcon").innerHTML=visible
-?'<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 4.1"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.8-.8"/>'
-:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
-}
-togglePassword.addEventListener("click",()=>{
-passwordInput.type=passwordInput.type==="password"?"text":"password";
-updatePasswordButton();
-});
+      <article class="workspace-card">
+        <div class="symbol">◇</div>
+        <h3>Wedding Budget</h3>
+        <p data-i18n="budgetDesc">วางแผนงบประมาณและติดตามค่าใช้จ่าย</p>
+      </article>
 
-function updateModalText(){
-const t=translations[currentLanguage];
-modalTitle.textContent=authMode==="login"?t.login:t.signup;
-modalDescription.textContent=authMode==="login"?t.loginDescription:t.signupDescription;
-submitAuth.textContent=authMode==="login"?t.login:t.signup;
-switchPrompt.textContent=authMode==="login"?t.switchSignup:t.switchLogin;
-switchModeButton.textContent=authMode==="login"?t.signup:t.login;
-workspaceNameField.classList.toggle("hidden",authMode==="login");
-passwordInput.autocomplete=authMode==="login"?"current-password":"new-password";
-}
-function openAuth(mode="login"){
-authMode=mode;
-authMessage.textContent="";
-authMessage.className="message";
-authForm.reset();
-passwordInput.type="password";
-updatePasswordButton();
-updateModalText();
-backdrop.classList.add("show");
-}
-function closeAuth(){backdrop.classList.remove("show")}
-document.getElementById("headerLogin").addEventListener("click",()=>openAuth("login"));
-document.getElementById("startButton").addEventListener("click",()=>openAuth("signup"));
-document.getElementById("closeModal").addEventListener("click",closeAuth);
-switchModeButton.addEventListener("click",()=>{
-authMode=authMode==="login"?"signup":"login";
-authMessage.textContent="";
-passwordInput.type="password";
-updatePasswordButton();
-updateModalText();
-});
-backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeAuth()});
-function showAuthMessage(message,type="error"){
-authMessage.textContent=message;
-authMessage.className="message "+type;
-}
+      <article class="workspace-card">
+        <div class="symbol">✧</div>
+        <h3>Wedding Timeline</h3>
+        <p data-i18n="timelineDesc">กำหนดการเตรียมงานและตารางวันแต่งงาน</p>
+      </article>
 
-/* Load an existing workspace or create one automatically */
-async function loadWorkspace(user,preferredName=""){
-const t=translations[currentLanguage];
-const {data:members,error:memberError}=await supabaseClient
-.from("workspace_members").select("workspace_id,role").eq("user_id",user.id);
-if(memberError)throw memberError;
+      <article class="workspace-card">
+        <div class="symbol">❀</div>
+        <h3>Vendor List</h3>
+        <p data-i18n="vendorDesc">รวบรวมข้อมูลผู้ให้บริการและการจอง</p>
+      </article>
+    </div>
+  </section>
 
-if(members&&members.length){
-const ids=members.map(m=>m.workspace_id);
-const {data:workspaces,error:workspaceError}=await supabaseClient
-.from("workspaces").select("id,name").in("id",ids);
-if(workspaceError)throw workspaceError;
-if(workspaces&&workspaces.length){
-showWorkspace(workspaces[0]);
-return;
-}
-}
+  <div class="footer">PINTO STUDIO · YOUR SPECIAL DAY</div>
 
-/* No workspace exists: create one automatically */
-const workspaceName=(preferredName||"").trim()||"My Wedding";
-const {data:newWorkspace,error:createError}=await supabaseClient
-.from("workspaces")
-.insert({name:workspaceName,owner_id:user.id})
-.select("id,name").single();
-if(createError)throw createError;
-showWorkspace(newWorkspace);
-document.getElementById("workspaceMessage").textContent=t.workspaceCreated;
-}
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeAuth()" aria-label="Close">×</button>
 
-function showWorkspace(workspace){
-document.getElementById("heroSection").classList.add("hidden");
-document.getElementById("features").classList.add("hidden");
-document.getElementById("bottomSection").classList.add("hidden");
-document.getElementById("workspaceArea").style.display="block";
-document.getElementById("workspaceTitle").textContent=workspace.name;
-document.getElementById("workspaceSubtitle").textContent="Your private wedding planning workspace";
-closeAuth();
-window.scrollTo({top:0,behavior:"smooth"});
-}
+      <h2 data-i18n="modalTitle">Welcome</h2>
+      <div class="modal-subtitle" data-i18n="modalSubtitle">
+        เริ่มต้นวางแผนวันสำคัญของคุณ
+      </div>
 
-authForm.addEventListener("submit",async e=>{
-e.preventDefault();
-const t=translations[currentLanguage];
-const email=document.getElementById("email").value.trim();
-const password=passwordInput.value;
-const workspaceName=document.getElementById("workspaceName").value.trim();
-const submittedMode=authMode;
+      <div class="tabs">
+        <button class="tab active" id="signupTab" onclick="switchTab('signup')" data-i18n="signup">
+          สมัครสมาชิก
+        </button>
+        <button class="tab" id="loginTab" onclick="switchTab('login')" data-i18n="login">
+          เข้าสู่ระบบ
+        </button>
+      </div>
 
-submitAuth.disabled=true;
-submitAuth.textContent=t.creating;
-authMessage.textContent="";
-try{
-if(submittedMode==="signup"){
-if(!workspaceName){
-showAuthMessage(t.workspaceName);
-return;
-}
-const {data,error}=await supabaseClient.auth.signUp({
-email,password,
-options:{data:{workspace_name:workspaceName}}
-});
-if(error)throw error;
-if(!data.session||!data.user){
-throw new Error("ยังไม่ได้รับ Session จากระบบ กรุณาตรวจสอบว่า Supabase ปิด Confirm email แล้ว และบันทึกการตั้งค่าเรียบร้อย");
-}
-await loadWorkspace(data.user,workspaceName);
-}else{
-const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error)throw error;
-await loadWorkspace(data.user);
-}
-}catch(error){
-const prefix=submittedMode==="signup"?t.signupError:t.loginError;
-showAuthMessage(prefix+(error.message||"Unknown error"),"error");
-}finally{
-submitAuth.disabled=false;
-updateModalText();
-}
-});
+      <form id="authForm">
+        <div class="field" id="nameField">
+          <label for="workspaceName" data-i18n="workspaceNameLabel">ชื่อ Workspace</label>
+          <input id="workspaceName" type="text" placeholder="เช่น My Wedding">
+        </div>
 
-/* Sign out */
-document.getElementById("logoutButton").addEventListener("click",async()=>{
-const {error}=await supabaseClient.auth.signOut();
-if(error){
-document.getElementById("workspaceMessage").textContent=
-translations[currentLanguage].logoutError+error.message;
-return;
-}
-document.getElementById("workspaceArea").style.display="none";
-document.getElementById("heroSection").classList.remove("hidden");
-document.getElementById("features").classList.remove("hidden");
-document.getElementById("bottomSection").classList.remove("hidden");
-openAuth("login");
-});
+        <div class="field">
+          <label for="email" data-i18n="emailLabel">อีเมล</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="your@email.com">
+        </div>
 
-/* Restore an existing login session */
-async function initializeApp(){
-changeLanguage(currentLanguage);
-const {data,error}=await supabaseClient.auth.getSession();
-if(error){
-console.error("Session error:",error.message);
-return;
-}
-if(data.session){
-try{
-await loadWorkspace(data.session.user);
-}catch(error){
-console.error("Workspace error:",error.message);
-document.getElementById("workspaceArea").style.display="block";
-document.getElementById("workspaceMessage").textContent=
-translations[currentLanguage].workspaceError+error.message;
-}
-}
-}
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT"){
-document.getElementById("workspaceArea").style.display="none";
-document.getElementById("heroSection").classList.remove("hidden");
-document.getElementById("features").classList.remove("hidden");
-document.getElementById("bottomSection").classList.remove("hidden");
-}
-});
-initializeApp();
-</script>
+        <div class="field">
+          <label for="password" data-i18n="passwordLabel">รหัสผ่าน</label>
+          <div class="password-wrap">
+            <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร">
+            <button class="eye-btn" type="button" onclick="togglePassword()" id="eyeBtn" aria-label="Show password">◉</button>
+          </div>
+        </div>
+
+        <button class="primary-btn submit-btn" id="submitBtn" type="submit" data-i18n="signup">
+          สมัครสมาชิก
+        </button>
+      </form>
+
+      <div class="message" id="authMessage"></div>
+    </div>
+  </div>
+
+  <div id="loadingView" class="loading" style="display:none;">
+    กำลังโหลดข้อมูล...
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://cdvcgsrpypaemdfekniw.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Ux5uKmQCS0UtK7l3va2KzQ_FInrn2Wf";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    let currentTab = "signup";
+    let currentUser = null;
+    let currentWorkspace = null;
+
+    const translations = {
+      th: {
+        eyebrow: "YOUR WEDDING JOURNEY",
+        heroTitle: "Plan Your Perfect Day",
+        heroText: "วางแผนวันสำคัญของคุณอย่างเป็นระบบ ตั้งแต่วันแรกจนถึงวันแต่งงาน",
+        startBtn: "เริ่มต้นใช้งาน",
+        checklistDesc: "รายการสิ่งที่ต้องเตรียมสำหรับงานแต่งงาน",
+        budgetDesc: "วางแผนงบประมาณและติดตามค่าใช้จ่าย",
+        timelineDesc: "กำหนดการเตรียมงานและตารางวันแต่งงาน",
+        vendorDesc: "รวบรวมข้อมูลผู้ให้บริการและการจอง",
+        workspaceWelcome: "พื้นที่วางแผนงานแต่งงานของคุณ",
+        modalTitle: "Welcome",
+        modalSubtitle: "เริ่มต้นวางแผนวันสำคัญของคุณ",
+        signup: "สมัครสมาชิก",
+        login: "เข้าสู่ระบบ",
+        workspaceNameLabel: "ชื่อ Workspace",
+        emailLabel: "อีเมล",
+        passwordLabel: "รหัสผ่าน",
+        loginOpen: "เข้าสู่ระบบ",
+        logout: "ออกจากระบบ",
+        loading: "กำลังโหลดข้อมูล...",
+        signupSuccess: "สมัครสมาชิกสำเร็จ กำลังเข้าสู่ Workspace...",
+        loginSuccess: "เข้าสู่ระบบสำเร็จ กำลังโหลด Workspace...",
+        noSession: "สมัครสมาชิกแล้ว แต่ยังไม่ได้รับ Session กรุณาตรวจสอบการตั้งค่า Confirm email ใน Supabase",
+        error: "เกิดข้อผิดพลาด: "
+      },
+      en: {
+        eyebrow: "YOUR WEDDING JOURNEY",
+        heroTitle: "Plan Your Perfect Day",
+        heroText: "Organize every detail of your special day, from the first step to the wedding day.",
+        startBtn: "Get Started",
+        checklistDesc: "Keep track of everything you need to prepare.",
+        budgetDesc: "Plan your budget and track expenses.",
+        timelineDesc: "Organize your planning dates and wedding-day schedule.",
+        vendorDesc: "Keep your wedding vendor information in one place.",
+        workspaceWelcome: "Your private wedding planning space",
+        modalTitle: "Welcome",
+        modalSubtitle: "Start planning your special day",
+        signup: "Sign Up",
+        login: "Log In",
+        workspaceNameLabel: "Workspace Name",
+        emailLabel: "Email",
+        passwordLabel: "Password",
+        loginOpen: "Log In",
+        logout: "Log Out",
+        loading: "Loading...",
+        signupSuccess: "Account created. Opening your workspace...",
+        loginSuccess: "Login successful. Loading your workspace...",
+        noSession: "Account created, but no session was returned. Please check the Confirm email setting in Supabase.",
+        error: "Something went wrong: "
+      },
+      ko: {
+        eyebrow: "YOUR WEDDING JOURNEY",
+        heroTitle: "Plan Your Perfect Day",
+        heroText: "처음부터 결혼식 당일까지 특별한 날을 체계적으로 준비하세요.",
+        startBtn: "시작하기",
+        checklistDesc: "결혼식 준비 항목을 관리하세요.",
+        budgetDesc: "예산과 지출을 관리하세요.",
+        timelineDesc: "준비 일정과 결혼식 당일 일정을 계획하세요.",
+        vendorDesc: "웨딩 업체 정보를 한곳에 모아 관리하세요.",
+        workspaceWelcome: "나만의 웨딩 플래닝 공간",
+        modalTitle: "Welcome",
+        modalSubtitle: "특별한 날을 계획해 보세요",
+        signup: "회원가입",
+        login: "로그인",
+        workspaceNameLabel: "워크스페이스 이름",
+        emailLabel: "이메일",
+        passwordLabel: "비밀번호",
+        loginOpen: "로그인",
+        logout: "로그아웃",
+        loading: "불러오는 중...",
+        signupSuccess: "가입 성공. 워크스페이스로 이동합니다...",
+        loginSuccess: "로그인 성공. 워크스페이스를 불러옵니다...",
+        noSession: "가입은 완료되었지만 세션이 없습니다. Supabase의 Confirm email 설정을 확인하세요.",
+        error: "오류가 발생했습니다: "
+      }
+    };
+
+    function t(key) {
+      const lang = document.getElementById("languageSelect").value;
+      return translations[lang][key] || translations.th[key] || key;
+    }
+
+    function applyLanguage() {
+      const lang = document.getElementById("languageSelect").value;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+
+      document.getElementById("loginOpenBtn").textContent = t("loginOpen");
+      document.getElementById("loadingView").textContent = t("loading");
+    }
+
+    document.getElementById("languageSelect").addEventListener("change", applyLanguage);
+
+    function openAuth(tab) {
+      document.getElementById("authModal").classList.add("show");
+      switchTab(tab);
+    }
+
+    function closeAuth() {
+      document.getElementById("authModal").classList.remove("show");
+      setMessage("");
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+
+      document.getElementById("signupTab").classList.toggle("active", tab === "signup");
+      document.getElementById("loginTab").classList.toggle("active", tab === "login");
+
+      document.getElementById("nameField").style.display =
+        tab === "signup" ? "block" : "none";
+
+      document.getElementById("submitBtn").textContent =
+        tab === "signup" ? t("signup") : t("login");
+
+      document.getElementById("password").autocomplete =
+        tab === "signup" ? "new-password" : "current-password";
+
+      setMessage("");
+    }
+
+    function togglePassword() {
+      const password = document.getElementById("password");
+      const eye = document.getElementById("eyeBtn");
+
+      if (password.type === "password") {
+        password.type = "text";
+        eye.textContent = "◎";
+      } else {
+        password.type = "password";
+        eye.textContent = "◉";
+      }
+    }
+
+    function setMessage(message, success = false) {
+      const box = document.getElementById("authMessage");
+      box.textContent = message;
+      box.className = success ? "message success" : "message";
+    }
+
+    function setLoading(isLoading) {
+      const button = document.getElementById("submitBtn");
+      button.disabled = isLoading;
+      button.style.opacity = isLoading ? ".6" : "1";
+    }
+
+    async function loadWorkspace(user, requestedName = "My Wedding") {
+      currentUser = user;
+
+      document.getElementById("authModal").classList.remove("show");
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("workspaceView").style.display = "none";
+      document.getElementById("loadingView").style.display = "block";
+
+      try {
+        // ตรวจสอบก่อนว่าผู้ใช้นี้มี Workspace อยู่แล้วหรือไม่
+        const { data: memberships, error: memberError } = await supabaseClient
+          .from("workspace_members")
+          .select("workspace_id, role")
+          .eq("user_id", user.id);
+
+        if (memberError) throw memberError;
+
+        let workspace = null;
+
+        if (memberships && memberships.length > 0) {
+          const workspaceId = memberships[0].workspace_id;
+
+          const { data: existingWorkspace, error: workspaceError } =
+            await supabaseClient
+              .from("workspaces")
+              .select("id, name")
+              .eq("id", workspaceId)
+              .single();
+
+          if (workspaceError) throw workspaceError;
+          workspace = existingWorkspace;
+        } else {
+          // ถ้ายังไม่มี Workspace ให้เรียก RPC ที่สร้างไว้ใน Supabase
+          const { data: createdRows, error: createError } =
+            await supabaseClient.rpc("create_my_workspace", {
+              p_name: requestedName
+            });
+
+          if (createError) throw createError;
+
+          const created = Array.isArray(createdRows)
+            ? createdRows[0]
+            : createdRows;
+
+          if (!created || !created.workspace_id) {
+            throw new Error("ไม่พบข้อมูล Workspace ที่สร้างใหม่");
+          }
+
+          workspace = {
+            id: created.workspace_id,
+            name: created.workspace_name
+          };
+        }
+
+        currentWorkspace = workspace;
+
+        document.getElementById("workspaceTitle").textContent =
+          workspace.name;
+
+        document.getElementById("loadingView").style.display = "none";
+        document.getElementById("workspaceView").style.display = "block";
+
+        showLogoutButton();
+
+      } catch (error) {
+        console.error("Workspace error:", error);
+        document.getElementById("loadingView").style.display = "none";
+        document.getElementById("homeView").style.display = "block";
+        showLogoutButton();
+
+        alert(t("error") + error.message);
+      }
+    }
+
+    function showLogoutButton() {
+      const oldButton = document.getElementById("logoutBtn");
+      if (oldButton) oldButton.remove();
+
+      const button = document.createElement("button");
+      button.id = "logoutBtn";
+      button.className = "outline-btn";
+      button.textContent = t("logout");
+      button.onclick = logout;
+
+      document.querySelector(".top-actions").appendChild(button);
+      document.getElementById("loginOpenBtn").style.display = "none";
+    }
+
+    function hideLogoutButton() {
+      const button = document.getElementById("logoutBtn");
+      if (button) button.remove();
+
+      document.getElementById("loginOpenBtn").style.display = "inline-block";
+    }
+
+    async function logout() {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        alert(t("error") + error.message);
+        return;
+      }
+
+      currentUser = null;
+      currentWorkspace = null;
+
+      document.getElementById("workspaceView").style.display = "none";
+      document.getElementById("loadingView").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+
+      hideLogoutButton();
+    }
+
+    document.getElementById("authForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const workspaceName =
+        document.getElementById("workspaceName").value.trim() || "My Wedding";
+
+      setLoading(true);
+      setMessage("");
+
+      try {
+        if (currentTab === "signup") {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password
+          });
+
+          if (error) throw error;
+
+          if (!data.session || !data.user) {
+            setMessage(t("noSession"));
+            return;
+          }
+
+          setMessage(t("signupSuccess"), true);
+          await loadWorkspace(data.user, workspaceName);
+
+        } else {
+          const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          setMessage(t("loginSuccess"), true);
+          await loadWorkspace(data.user);
+        }
+
+      } catch (error) {
+        console.error(error);
+        setMessage(t("error") + error.message);
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // เมื่อเปิดเว็บไซต์ ให้ตรวจสอบว่ามีผู้ใช้ล็อกอินค้างไว้หรือไม่
+    async function restoreSession() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      if (data.session && data.session.user) {
+        await loadWorkspace(data.session.user);
+      }
+    }
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentWorkspace = null;
+        document.getElementById("workspaceView").style.display = "none";
+        document.getElementById("homeView").style.display = "block";
+        hideLogoutButton();
+      }
+    });
+
+    applyLanguage();
+    restoreSession();
+  </script>
+
 </body>
 </html>
+
