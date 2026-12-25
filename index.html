@@ -2639,13 +2639,6 @@ function applyLanguage() {
         if (location.hash === "#checklist") {
           showAppView("checklist");
           await refreshChecklist();
-        } else if (location.hash === "#budget") {
-          showAppView("budget");
-          await refreshBudget();
-        } else if (location.hash === "#timeline") {
-          showAppView("timeline");
-          applyTimelineLanguage();
-          await refreshTimeline();
         } else {
           document.getElementById("workspaceView").style.display = "block";
         }
