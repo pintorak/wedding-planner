@@ -2506,7 +2506,15 @@ function applyLanguage() {
 
     document.getElementById("languageSelect").addEventListener("change", applyLanguage);
 
+    function clearAppRoute() {
+      if (location.hash) history.replaceState({ appView: "workspace" }, "", location.pathname + location.search);
+    }
+
     function openAuth(tab) {
+      if (!currentUser) {
+        clearAppRoute();
+        showAppView("home");
+      }
       document.getElementById("authModal").classList.add("show");
       switchTab(tab);
     }
@@ -2516,8 +2524,40 @@ function applyLanguage() {
       setMessage("");
     }
 
-    function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
-    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();});
+    function showAppView(view) {
+      ["homeView", "workspaceView", "checklistView", "budgetView", "timelineView", "vendorView"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+      const views = {
+        home: "homeView",
+        workspace: "workspaceView",
+        checklist: "checklistView",
+        budget: "budgetView",
+        timeline: "timelineView",
+        vendors: "vendorView"
+      };
+      const target = document.getElementById(views[view] || "workspaceView");
+      if (target) target.style.display = "block";
+    }
+
+    window.addEventListener("popstate", () => {
+      const view = location.hash === "#checklist" ? "checklist"
+        : location.hash === "#budget" ? "budget"
+        : location.hash === "#timeline" ? "timeline"
+        : location.hash === "#vendors" ? "vendors" : "workspace";
+      if (!currentUser || !currentWorkspace) {
+        clearAppRoute();
+        closeAuth();
+        showAppView("home");
+        return;
+      }
+      showAppView(view);
+      if (view === "checklist") refreshChecklist();
+      if (view === "budget") refreshBudget();
+      if (view === "timeline") refreshTimeline();
+      if (view === "vendors") refreshVendors();
+    });
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       document.getElementById("timelineView").style.display = "none";
@@ -2576,11 +2616,13 @@ function applyLanguage() {
 
     async function loadWorkspace(user, requestedName = "My Wedding") {
       currentUser = user;
-
-      document.getElementById("authModal").classList.remove("show");
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("workspaceView").style.display = "none";
+      currentWorkspace = null;
+      clearAppRoute();
+      closeAuth();
+      showAppView("workspace");
       document.getElementById("loadingView").style.display = "block";
+      document.getElementById("loginOpenBtn").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "inline-block";
 
       try {
         const { data: memberships, error: memberError } = await supabaseClient
@@ -2638,19 +2680,19 @@ function applyLanguage() {
         renderWeddingDate();
 
         document.getElementById("loadingView").style.display = "none";
-        document.getElementById("workspaceView").style.display = "block";
+        showAppView("workspace");
+        closeAuth();
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
 
       } catch (error) {
         console.error("Workspace error:", error);
-
+        currentWorkspace = null;
         document.getElementById("loadingView").style.display = "none";
-        document.getElementById("homeView").style.display = "block";
-
+        closeAuth();
+        showAppView("home");
         document.getElementById("loginOpenBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "inline-block";
-
         alert(t("error") + error.message);
       }
     }
@@ -3172,6 +3214,8 @@ async function saveWeddingDate(){
 
       currentUser = null;
       currentWorkspace = null;
+      clearAppRoute();
+      closeAuth();
 
       document.getElementById("workspaceView").style.display = "none";
       document.getElementById("checklistView").style.display = "none";
@@ -3250,6 +3294,8 @@ async function saveWeddingDate(){
       if (event === "SIGNED_OUT") {
         currentUser = null;
         currentWorkspace = null;
+        clearAppRoute();
+        closeAuth();
 
         document.getElementById("workspaceView").style.display = "none";
         document.getElementById("timelineView").style.display = "none";
