@@ -16,6 +16,7 @@ create table if not exists public.after_wedding_checklist (
 
 alter table public.after_wedding_checklist enable row level security;
 
+-- All Workspace members can view checklist items.
 drop policy if exists "Workspace members can view after wedding checklist" on public.after_wedding_checklist;
 create policy "Workspace members can view after wedding checklist"
 on public.after_wedding_checklist for select to authenticated
@@ -25,36 +26,45 @@ using (exists (
     and wm.user_id = auth.uid()
 ));
 
+-- Only owners/admins/editors can create, edit, or delete checklist items.
 drop policy if exists "Workspace members can insert after wedding checklist" on public.after_wedding_checklist;
-create policy "Workspace members can insert after wedding checklist"
+drop policy if exists "Workspace members can update after wedding checklist" on public.after_wedding_checklist;
+drop policy if exists "Workspace members can delete after wedding checklist" on public.after_wedding_checklist;
+drop policy if exists "Workspace editors can insert after wedding checklist" on public.after_wedding_checklist;
+drop policy if exists "Workspace editors can update after wedding checklist" on public.after_wedding_checklist;
+drop policy if exists "Workspace editors can delete after wedding checklist" on public.after_wedding_checklist;
+
+create policy "Workspace editors can insert after wedding checklist"
 on public.after_wedding_checklist for insert to authenticated
 with check (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = after_wedding_checklist.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
-drop policy if exists "Workspace members can update after wedding checklist" on public.after_wedding_checklist;
-create policy "Workspace members can update after wedding checklist"
+create policy "Workspace editors can update after wedding checklist"
 on public.after_wedding_checklist for update to authenticated
 using (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = after_wedding_checklist.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ))
 with check (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = after_wedding_checklist.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
-drop policy if exists "Workspace members can delete after wedding checklist" on public.after_wedding_checklist;
-create policy "Workspace members can delete after wedding checklist"
+create policy "Workspace editors can delete after wedding checklist"
 on public.after_wedding_checklist for delete to authenticated
 using (exists (
   select 1 from public.workspace_members wm
   where wm.workspace_id = after_wedding_checklist.workspace_id
     and wm.user_id = auth.uid()
+    and wm.role in ('owner','admin','editor')
 ));
 
 create index if not exists after_wedding_checklist_workspace_id_idx
