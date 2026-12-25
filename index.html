@@ -644,6 +644,22 @@
     .checklist-empty{padding:45px 20px;border:1px dashed var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:2}
     .checklist-modal{display:none;position:fixed;inset:0;z-index:30;background:rgba(38,31,25,.48);padding:18px;overflow:auto;align-items:center;justify-content:center}
     .checklist-modal.show{display:flex}.checklist-form-panel{width:100%;max-width:520px;background:var(--ivory);border:1px solid var(--line);padding:30px;margin:auto}
+    .vendor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:24px 0 18px;flex-wrap:wrap}
+    .vendor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .vendor-card{background:var(--ivory);border:1px solid var(--line);padding:21px 23px;min-width:0}
+    .vendor-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .vendor-card h3{font-family:var(--serif);font-size:25px;font-weight:500;margin:5px 0 8px;overflow-wrap:anywhere}
+    .vendor-category{font-size:9px;letter-spacing:1.2px;color:var(--gold);text-transform:uppercase}
+    .vendor-status{font-size:9px;padding:6px 9px;border:1px solid var(--line);white-space:nowrap;color:var(--brown);background:#f7f3eb}
+    .vendor-status.booked{background:#edf1e9;border-color:#dce5d4;color:#52664b}.vendor-status.contacted{background:#f4eee2;border-color:#e8dcc7;color:#8a6b3e}
+    .vendor-details{display:grid;gap:7px;margin:13px 0;color:var(--muted);font-size:11px;line-height:1.7;overflow-wrap:anywhere}.vendor-details strong{color:var(--brown);font-weight:500}
+    .vendor-notes{padding:10px 12px;background:#f8f5ef;color:var(--brown);font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+    .vendor-card-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:14px}.vendor-card-actions button{background:transparent;border:0;color:var(--brown);padding:4px 0;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+    .vendor-modal{display:none;position:fixed;inset:0;z-index:36;background:rgba(38,31,25,.5);padding:18px;overflow:auto;align-items:center;justify-content:center}.vendor-modal.show{display:flex}
+    .vendor-form-panel{width:100%;max-width:570px;background:var(--ivory);border:1px solid var(--line);padding:30px;margin:auto}
+    .vendor-form-panel input,.vendor-form-panel select,.vendor-form-panel textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);font:12px var(--sans);border-radius:0}
+    .vendor-form-panel textarea{resize:vertical}.vendor-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vendor-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+    @media(max-width:700px){.vendor-list{grid-template-columns:1fr}}@media(max-width:520px){.vendor-form-grid{grid-template-columns:1fr;gap:0}.vendor-form-panel{padding:22px 18px}}
     .budget-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.budget-summary-card,.budget-panel{background:var(--ivory);border:1px solid var(--line);padding:22px}.budget-summary-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:10px}.budget-summary-card strong{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--brown);overflow-wrap:anywhere}.budget-content-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.budget-panel h2{font-family:var(--serif);font-size:27px;font-weight:500;margin:8px 0 18px}.budget-donut-wrap{display:flex;justify-content:center;padding:8px 0 18px}.budget-donut{width:210px;height:210px;border-radius:50%;background:conic-gradient(#ad9068 0deg 360deg);display:grid;place-items:center;position:relative}.budget-donut:before{content:"";position:absolute;inset:25px;border-radius:50%;background:var(--ivory)}.budget-donut>div{position:relative;text-align:center;display:grid;gap:4px}.budget-donut strong{font-family:var(--serif);font-size:25px;font-weight:500}.budget-donut span{font-size:10px;color:var(--muted)}.budget-legend{display:grid;gap:8px}.budget-legend-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--brown)}.budget-legend-name{display:flex;align-items:center;gap:8px}.budget-legend-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}.budget-expense-list{display:grid;gap:0}.budget-expense-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.budget-expense-row:last-child{border-bottom:0}.budget-expense-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.budget-expense-row strong{white-space:nowrap;font-weight:500}.budget-footnote{color:var(--muted);font-size:11px;line-height:1.8;margin-top:18px}.checklist-cost-details{border:1px solid var(--line);padding:14px;margin:18px 0;background:#faf7f1}.checklist-cost-details summary{cursor:pointer;color:var(--brown);font-size:12px}.checklist-cost-details p{font-size:10px;color:var(--muted);line-height:1.7;margin:10px 0}.checklist-form-panel textarea,.checklist-form-panel select,.checklist-form-panel input{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);font:12px var(--sans);border-radius:0}
     .checklist-form-panel textarea{min-height:75px;resize:vertical}.checklist-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.checklist-form-actions button{min-height:42px;padding:0 18px}
     @media(max-width:700px){.budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.budget-content-grid{grid-template-columns:1fr}.budget-summary-card{padding:17px}.budget-summary-card strong{font-size:25px}}
@@ -964,7 +980,7 @@
         <p data-i18n="timelineDesc">กำหนดเวลาและกิจกรรมในวันแต่งงาน</p>
       </article>
 
-      <article class="workspace-card">
+      <article class="workspace-card" onclick="openVendorList()" role="button" tabindex="0">
         <div class="card-icon">
           <svg viewBox="0 0 32 32">
             <path d="M5 27V9l11-5 11 5v18"/>
@@ -997,6 +1013,22 @@
     <section class="timeline-sample-panel"><div class="timeline-panel-heading"><div><div class="eyebrow">SAMPLE SCHEDULE</div><h2 id="timelineSampleTitle">ตัวอย่างกำหนดการ</h2><p id="timelineSampleIntro">ตัวอย่างเพื่อดูรูปแบบเท่านั้น คุณสามารถปรับเวลาและกิจกรรมให้เหมาะกับงานของคุณ</p></div><span class="timeline-sample-tag" id="timelineSampleTag">ตัวอย่างเท่านั้น</span></div><div id="timelineSampleList" class="timeline-sample-grid"></div><button type="button" class="secondary-button timeline-use-sample" id="timelineUseSampleBtn" onclick="useTimelineSample()">ใช้ตัวอย่างนี้เป็นต้นแบบ</button></section>
     <section class="timeline-own-section"><div class="timeline-own-heading"><div><div class="eyebrow">OUR WEDDING DAY</div><h2 id="timelineOwnTitle">กำหนดการของเรา</h2><p id="timelineOwnIntro">เพิ่มกิจกรรมและเลือกเวลาให้ตรงกับลำดับงานจริงของคุณ</p></div><button type="button" class="checklist-add" id="timelineAddBtn" onclick="openTimelineForm()">＋ เพิ่มกำหนดการ</button></div><div id="timelineOwnList" class="timeline-own-list"></div></section>
   </section>
+  <section id="vendorView" class="module-view">
+    <div class="module-header"><div><div class="eyebrow">YOUR WEDDING TEAM</div><h1 class="module-title">Vendor List</h1><div class="module-subtitle" id="vendorSubtitle">รวบรวมข้อมูลผู้ให้บริการ ราคา และสถานะการจองไว้ในที่เดียว</div></div><button class="secondary-button" onclick="backFromVendorList()" id="vendorBackBtn">← กลับไปหน้าหลัก</button></div>
+    <div class="vendor-toolbar"><div class="checklist-stats" id="vendorStats">กำลังโหลดข้อมูล...</div><button class="checklist-add" id="vendorAddBtn" onclick="openVendorForm()">＋ เพิ่มผู้ให้บริการ</button></div>
+    <div class="vendor-list" id="vendorList"><div class="checklist-empty">กำลังโหลดข้อมูล...</div></div>
+  </section>
+  <div class="vendor-modal" id="vendorModal"><div class="vendor-form-panel">
+    <button class="modal-close" type="button" onclick="closeVendorForm()">×</button><div class="eyebrow">YOUR WEDDING TEAM</div><h2 class="module-title" id="vendorFormTitle" style="font-size:36px">เพิ่มผู้ให้บริการ</h2>
+    <form id="vendorForm"><input type="hidden" id="vendorItemId">
+      <div class="form-field"><label id="vendorNameLabel" for="vendorName">ชื่อร้าน / ผู้ให้บริการ *</label><input id="vendorName" required maxlength="180"></div>
+      <div class="vendor-form-grid"><div class="form-field"><label id="vendorCategoryLabel" for="vendorCategory">หมวดหมู่ *</label><select id="vendorCategory"><option value="venue">สถานที่จัดงาน</option><option value="photography">ช่างภาพ / วิดีโอ</option><option value="makeup">ช่างแต่งหน้า / ทำผม</option><option value="dress">ชุดแต่งงาน</option><option value="decoration">ตกแต่ง / ดอกไม้</option><option value="catering">อาหาร / เครื่องดื่ม</option><option value="music">ดนตรี / เครื่องเสียง</option><option value="cake">เค้กแต่งงาน</option><option value="planner">ออแกไนซ์ / Wedding Planner</option><option value="other">อื่น ๆ</option></select></div><div class="form-field"><label id="vendorStatusLabel" for="vendorStatus">สถานะการจอง</label><select id="vendorStatus"><option value="not_contacted">ยังไม่ติดต่อ</option><option value="contacted">ติดต่อแล้ว</option><option value="booked">จองแล้ว</option></select></div></div>
+      <div class="vendor-form-grid"><div class="form-field"><label id="vendorContactNameLabel" for="vendorContactName">ชื่อผู้ติดต่อ</label><input id="vendorContactName" maxlength="120"></div><div class="form-field"><label id="vendorPhoneLabel" for="vendorPhone">เบอร์โทรศัพท์</label><input id="vendorPhone" maxlength="40"></div></div>
+      <div class="form-field"><label id="vendorChannelLabel" for="vendorChannel">ช่องทางติดต่อเพิ่มเติม</label><input id="vendorChannel" maxlength="180" placeholder="เช่น LINE, Facebook, Instagram"></div>
+      <div class="vendor-form-grid"><div class="form-field"><label id="vendorQuoteLabel" for="vendorQuote">ราคาเสนอ (บาท)</label><input id="vendorQuote" type="number" min="0" step="0.01"></div><div class="form-field"><label id="vendorDepositLabel" for="vendorDeposit">เงินมัดจำ (บาท)</label><input id="vendorDeposit" type="number" min="0" step="0.01"></div></div>
+      <div class="form-field"><label id="vendorNotesLabel" for="vendorNotes">หมายเหตุ</label><textarea id="vendorNotes" rows="3" maxlength="2000"></textarea></div>
+      <div class="vendor-form-actions"><button type="button" class="secondary-button" onclick="closeVendorForm()" id="vendorCancelBtn">ยกเลิก</button><button type="submit" class="checklist-add" id="vendorSaveBtn">บันทึกข้อมูล</button></div><div class="auth-message" id="vendorMessage"></div>
+    </form></div></div>
   <div class="timeline-modal" id="timelineModal"><div class="timeline-form-panel"><button class="modal-close" type="button" onclick="closeTimelineForm()">×</button><div class="eyebrow">OUR WEDDING DAY</div><h2 class="module-title" id="timelineFormTitle" style="font-size:36px">เพิ่มกำหนดการ</h2>
     <form id="timelineForm"><input type="hidden" id="timelineItemId">
       <div class="form-field"><label id="timelineActivityLabel" for="timelineActivity">กิจกรรม *</label><input id="timelineActivity" required maxlength="180" placeholder="เช่น พิธีหมั้น"></div>
@@ -2497,6 +2529,7 @@ function applyLanguage() {
  applyGlobalUiLanguage();
  applyChecklistLanguage();
  applyTimelineLanguage();
+ applyVendorLanguage();
  document.querySelectorAll("[data-i18n]").forEach(element=>{const key=element.getAttribute("data-i18n");if(translations[lang][key])element.textContent=translations[lang][key];});
  document.getElementById("loadingView").textContent=t("loading");
  document.getElementById("loginOpenBtn").textContent=t("login");
@@ -2516,8 +2549,8 @@ function applyLanguage() {
       setMessage("");
     }
 
-    function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
-    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();});
+    function showAppView(view){["homeView","workspaceView","checklistView","budgetView","timelineView","vendorView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
+    window.addEventListener("popstate",()=>{const view=location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();});
     function showHome() {
       document.getElementById("checklistView").style.display = "none";
       if (currentUser && currentWorkspace) {
@@ -3096,6 +3129,56 @@ async function saveWeddingDate(){
     async function setChecklistAssignee(id,value){const {error}=await supabaseClient.from("wedding_checklist").update({assigned_to:value||null}).eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert(clt("assigneeFail")+error.message);await refreshChecklist();return;}await refreshChecklist();}
     async function toggleChecklistItem(id,checked){const {error}=await supabaseClient.from("wedding_checklist").update({is_completed:checked,completed_at:checked?new Date().toISOString():null}).eq("id",id).eq("workspace_id",currentWorkspace.id);if(error)alert(clt("toggleFail")+error.message);await refreshChecklist();await refreshWeddingReminders();}
     async function deleteChecklistItem(id){if(!confirm(clt("deleteConfirm")))return;const {error}=await supabaseClient.from("wedding_checklist").delete().eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert(clt("deleteFail")+error.message);return;}await refreshChecklist();await refreshWeddingReminders();}
+
+
+const vendorI18n={
+th:{subtitle:"รวบรวมข้อมูลผู้ให้บริการ ราคา และสถานะการจองไว้ในที่เดียว",back:"← กลับไปหน้าหลัก",loading:"กำลังโหลดข้อมูล...",loadFail:"โหลดข้อมูลไม่สำเร็จ: ",empty:"ยังไม่มีข้อมูลผู้ให้บริการ",emptyHint:"กด “＋ เพิ่มผู้ให้บริการ” เพื่อเริ่มรวบรวมร้านและบริการสำหรับงานแต่งงาน",add:"＋ เพิ่มผู้ให้บริการ",stats:"ผู้ให้บริการทั้งหมด {n} ราย",category:{venue:"สถานที่จัดงาน",photography:"ช่างภาพ / วิดีโอ",makeup:"ช่างแต่งหน้า / ทำผม",dress:"ชุดแต่งงาน",decoration:"ตกแต่ง / ดอกไม้",catering:"อาหาร / เครื่องดื่ม",music:"ดนตรี / เครื่องเสียง",cake:"เค้กแต่งงาน",planner:"ออแกไนซ์ / Wedding Planner",other:"อื่น ๆ"},status:{not_contacted:"ยังไม่ติดต่อ",contacted:"ติดต่อแล้ว",booked:"จองแล้ว"},addTitle:"เพิ่มผู้ให้บริการ",editTitle:"แก้ไขข้อมูลผู้ให้บริการ",name:"ชื่อร้าน / ผู้ให้บริการ *",categoryLabel:"หมวดหมู่ *",statusLabel:"สถานะการจอง",contactName:"ชื่อผู้ติดต่อ",phone:"เบอร์โทรศัพท์",channel:"ช่องทางติดต่อเพิ่มเติม",quote:"ราคาเสนอ (บาท)",deposit:"เงินมัดจำ (บาท)",notes:"หมายเหตุ",cancel:"ยกเลิก",save:"บันทึกข้อมูล",edit:"แก้ไข",delete:"ลบ",deleteConfirm:"ต้องการลบข้อมูลผู้ให้บริการรายนี้ใช่ไหม?",saveFail:"บันทึกไม่สำเร็จ: ",deleteFail:"ลบข้อมูลไม่สำเร็จ: ",price:"ราคาเสนอ",depositShort:"มัดจำ",contact:"ผู้ติดต่อ",phoneShort:"โทร",channelShort:"ช่องทางติดต่อ"},
+en:{subtitle:"Keep vendor details, quotes and booking status together in one place.",back:"← Back to My Wedding",loading:"Loading vendors...",loadFail:"Could not load vendors: ",empty:"No vendors added yet",emptyHint:"Select “＋ Add Vendor” to start organizing wedding services.",add:"＋ Add Vendor",stats:"{n} vendors in total",category:{venue:"Venue",photography:"Photography / Videography",makeup:"Hair & Makeup",dress:"Wedding Attire",decoration:"Decorations / Flowers",catering:"Food & Beverage",music:"Music / Sound",cake:"Wedding Cake",planner:"Wedding Planner",other:"Other"},status:{not_contacted:"Not contacted",contacted:"Contacted",booked:"Booked"},addTitle:"Add Vendor",editTitle:"Edit Vendor",name:"Vendor / Business Name *",categoryLabel:"Category *",statusLabel:"Booking Status",contactName:"Contact Person",phone:"Phone Number",channel:"Additional Contact",quote:"Quoted Price (THB)",deposit:"Deposit (THB)",notes:"Notes",cancel:"Cancel",save:"Save Vendor",edit:"Edit",delete:"Delete",deleteConfirm:"Delete this vendor?",saveFail:"Could not save: ",deleteFail:"Could not delete: ",price:"Quoted price",depositShort:"Deposit",contact:"Contact",phoneShort:"Phone",channelShort:"Contact channel"},
+ko:{subtitle:"웨딩 업체 정보와 견적, 예약 상태를 한곳에서 관리하세요.",back:"← 마이 웨딩으로",loading:"업체 정보를 불러오는 중...",loadFail:"업체 정보를 불러오지 못했습니다: ",empty:"등록된 업체가 없습니다",emptyHint:"‘＋ 업체 추가’를 눌러 웨딩 업체 정보를 정리해 보세요.",add:"＋ 업체 추가",stats:"총 {n}개 업체",category:{venue:"예식장",photography:"사진 / 영상",makeup:"헤어 / 메이크업",dress:"웨딩 의상",decoration:"장식 / 꽃",catering:"음식 / 음료",music:"음악 / 음향",cake:"웨딩 케이크",planner:"웨딩 플래너",other:"기타"},status:{not_contacted:"연락 전",contacted:"연락 완료",booked:"예약 완료"},addTitle:"업체 추가",editTitle:"업체 정보 수정",name:"업체명 *",categoryLabel:"분류 *",statusLabel:"예약 상태",contactName:"담당자",phone:"전화번호",channel:"추가 연락처",quote:"견적 금액 (THB)",deposit:"예약금 (THB)",notes:"메모",cancel:"취소",save:"저장",edit:"수정",delete:"삭제",deleteConfirm:"이 업체 정보를 삭제할까요?",saveFail:"저장하지 못했습니다: ",deleteFail:"삭제하지 못했습니다: ",price:"견적 금액",depositShort:"예약금",contact:"담당자",phoneShort:"전화",channelShort:"연락처"}
+};
+let vendorItems=[];
+function vt(key){const lang=document.getElementById("languageSelect").value;return vendorI18n[lang]?.[key]??vendorI18n.en[key]??key;}
+function applyVendorLanguage(){
+ const lang=document.getElementById("languageSelect").value,put=(id,key)=>{const el=document.getElementById(id);if(el)el.textContent=vt(key);};
+ put("vendorSubtitle","subtitle");put("vendorBackBtn","back");put("vendorAddBtn","add");put("vendorNameLabel","name");put("vendorCategoryLabel","categoryLabel");put("vendorStatusLabel","statusLabel");put("vendorContactNameLabel","contactName");put("vendorPhoneLabel","phone");put("vendorChannelLabel","channel");put("vendorQuoteLabel","quote");put("vendorDepositLabel","deposit");put("vendorNotesLabel","notes");put("vendorCancelBtn","cancel");put("vendorSaveBtn","save");
+ const cat=document.getElementById("vendorCategory"),st=document.getElementById("vendorStatus");if(cat)Array.from(cat.options).forEach(o=>o.textContent=vendorI18n[lang].category[o.value]);if(st)Array.from(st.options).forEach(o=>o.textContent=vendorI18n[lang].status[o.value]);
+ const title=document.getElementById("vendorFormTitle");if(title)title.textContent=document.getElementById("vendorItemId").value?vt("editTitle"):vt("addTitle");
+ if(document.getElementById("vendorView").style.display!=="none")renderVendorList();
+}
+function vendorMoney(v){return new Intl.NumberFormat("th-TH",{style:"currency",currency:"THB",maximumFractionDigits:0}).format(Number(v)||0);}
+function renderVendorList(){
+ const list=document.getElementById("vendorList"),stats=document.getElementById("vendorStats");if(!list||!stats)return;stats.textContent=vt("stats").replace("{n}",vendorItems.length);
+ if(!vendorItems.length){list.innerHTML='<div class="checklist-empty"><strong>'+vt("empty")+'</strong><br>'+vt("emptyHint")+'</div>';return;}
+ const lang=document.getElementById("languageSelect").value;
+ list.innerHTML=vendorItems.map(item=>{
+  const cat=vendorI18n[lang].category[item.category]||item.category,status=vendorI18n[lang].status[item.booking_status]||item.booking_status,details=[];
+  if(item.contact_name)details.push('<div><strong>'+vt("contact")+':</strong> '+escapeChecklistText(item.contact_name)+'</div>');
+  if(item.phone)details.push('<div><strong>'+vt("phoneShort")+':</strong> '+escapeChecklistText(item.phone)+'</div>');
+  if(item.contact_channel)details.push('<div><strong>'+vt("channelShort")+':</strong> '+escapeChecklistText(item.contact_channel)+'</div>');
+  if(item.quoted_price!==null&&item.quoted_price!=="")details.push('<div><strong>'+vt("price")+':</strong> '+vendorMoney(item.quoted_price)+'</div>');
+  if(item.deposit_amount!==null&&item.deposit_amount!=="")details.push('<div><strong>'+vt("depositShort")+':</strong> '+vendorMoney(item.deposit_amount)+'</div>');
+  return '<article class="vendor-card"><div class="vendor-card-top"><div><div class="vendor-category">'+escapeChecklistText(cat)+'</div><h3>'+escapeChecklistText(item.vendor_name)+'</h3></div><span class="vendor-status '+item.booking_status+'">'+escapeChecklistText(status)+'</span></div><div class="vendor-details">'+details.join("")+'</div>'+(item.notes?'<div class="vendor-notes">'+escapeChecklistText(item.notes)+'</div>':"")+'<div class="vendor-card-actions"><button onclick="editVendor(\''+item.id+'\')">'+vt("edit")+'</button><button onclick="deleteVendor(\''+item.id+'\')">'+vt("delete")+'</button></div></article>';
+ }).join("");
+}
+async function openVendorList(){if(!currentUser||!currentWorkspace){openAuth("login");return;}if(location.hash!=="#vendors")history.pushState({appView:"vendors"},"","#vendors");showAppView("vendors");applyVendorLanguage();await refreshVendorList();}
+function backFromVendorList(){if(location.hash==="#vendors"){history.back();return;}showAppView("workspace");}
+async function refreshVendorList(){
+ const list=document.getElementById("vendorList");if(!list||!currentWorkspace)return;list.innerHTML='<div class="checklist-empty">'+vt("loading")+'</div>';
+ const {data,error}=await supabaseClient.from("wedding_vendors").select("id,category,vendor_name,contact_name,phone,contact_channel,quoted_price,deposit_amount,booking_status,notes").eq("workspace_id",currentWorkspace.id).order("created_at",{ascending:false});
+ if(error){list.innerHTML='<div class="checklist-empty">'+vt("loadFail")+escapeChecklistText(error.message)+'</div>';document.getElementById("vendorStats").textContent="";return;}vendorItems=data||[];renderVendorList();
+}
+function openVendorForm(item=null){
+ document.getElementById("vendorForm").reset();document.getElementById("vendorItemId").value=item?item.id:"";document.getElementById("vendorName").value=item?.vendor_name||"";document.getElementById("vendorCategory").value=item?.category||"venue";document.getElementById("vendorStatus").value=item?.booking_status||"not_contacted";document.getElementById("vendorContactName").value=item?.contact_name||"";document.getElementById("vendorPhone").value=item?.phone||"";document.getElementById("vendorChannel").value=item?.contact_channel||"";document.getElementById("vendorQuote").value=item?.quoted_price??"";document.getElementById("vendorDeposit").value=item?.deposit_amount??"";document.getElementById("vendorNotes").value=item?.notes||"";document.getElementById("vendorMessage").textContent="";document.getElementById("vendorFormTitle").textContent=item?vt("editTitle"):vt("addTitle");applyVendorLanguage();document.getElementById("vendorModal").classList.add("show");
+}
+function closeVendorForm(){document.getElementById("vendorModal").classList.remove("show");}
+function editVendor(id){const item=vendorItems.find(x=>x.id===id);if(item)openVendorForm(item);}
+document.getElementById("vendorForm").addEventListener("submit",async function(event){
+ event.preventDefault();const button=document.getElementById("vendorSaveBtn");button.disabled=true;const id=document.getElementById("vendorItemId").value,numberOrNull=field=>{const v=document.getElementById(field).value;return v===""?null:Number(v);};
+ const payload={workspace_id:currentWorkspace.id,category:document.getElementById("vendorCategory").value,vendor_name:document.getElementById("vendorName").value.trim(),contact_name:document.getElementById("vendorContactName").value.trim()||null,phone:document.getElementById("vendorPhone").value.trim()||null,contact_channel:document.getElementById("vendorChannel").value.trim()||null,quoted_price:numberOrNull("vendorQuote"),deposit_amount:numberOrNull("vendorDeposit"),booking_status:document.getElementById("vendorStatus").value,notes:document.getElementById("vendorNotes").value.trim()||null};
+ const result=id?await supabaseClient.from("wedding_vendors").update(payload).eq("id",id).eq("workspace_id",currentWorkspace.id):await supabaseClient.from("wedding_vendors").insert(payload);button.disabled=false;
+ if(result.error){document.getElementById("vendorMessage").textContent=vt("saveFail")+result.error.message;return;}closeVendorForm();await refreshVendorList();
+});
+async function deleteVendor(id){if(!confirm(vt("deleteConfirm")))return;const {error}=await supabaseClient.from("wedding_vendors").delete().eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert(vt("deleteFail")+error.message);return;}await refreshVendorList();}
 
     async function logout() {
       const { error } = await supabaseClient.auth.signOut();
