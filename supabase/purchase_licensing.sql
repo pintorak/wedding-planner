@@ -1,3 +1,13 @@
+-- ⚠️ ARCHIVED / LEGACY MIGRATION — DO NOT RUN ON THE CURRENT PRODUCTION PROJECT.
+-- This file belongs to the previous workspace-first purchase flow.
+-- The current production flow is purchase-first: purchase_orders.workspace_id is NULL
+-- until admin approval creates the Workspace and lifetime license.
+-- The current RPCs/signatures and RLS policies differ from this legacy script.
+-- Running this file may recreate obsolete functions/policies and weaken or break
+-- the tested purchase flow. Keep this file for historical reference only.
+-- For current production changes, create a new, reviewed migration based on the
+-- live Supabase schema. Do not use this file to modify production.
+--
 -- Pinto Studio Wedding Planner: purchase and lifetime licensing foundation
 -- Additive migration: does not alter or delete existing wedding data.
 -- Run in Supabase SQL Editor after reviewing the notes below.
