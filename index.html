@@ -535,6 +535,14 @@
       color: var(--muted);
     }
 
+    .wedding-reminder-panel{margin:26px 0 34px;padding:26px 30px;background:#f8f4ec;border:1px solid #e8dfd0;border-radius:3px}
+    .wedding-reminder-panel h2{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;margin:5px 0}
+    .wedding-reminder-panel p{color:#786e61;font-size:14px;margin:0 0 16px}
+    .wedding-reminder-list{display:grid;gap:9px}
+    .wedding-reminder-item{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 14px;background:rgba(255,255,255,.72);border:1px solid #eee7dc;font-size:14px}
+    .wedding-reminder-item small{color:#8b7962;white-space:nowrap}
+    .wedding-reminder-empty{font-size:14px;color:#786e61;padding:8px 0}
+    @media(max-width:640px){.wedding-reminder-panel{padding:20px 16px}.wedding-reminder-item{align-items:flex-start;flex-direction:column;gap:4px}.wedding-reminder-item small{white-space:normal}}
     .workspace-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -899,6 +907,13 @@
       </div>
     </section>
 
+    <section class="wedding-reminder-panel" id="weddingReminderPanel">
+      <div class="eyebrow">YOUR NEXT STEPS</div>
+      <h2>สิ่งที่ควรเตรียมต่อไป</h2>
+      <p id="weddingReminderIntro">ระบบจะช่วยเตือนตามระยะเวลาก่อนถึงวันแต่งงาน</p>
+      <div id="weddingReminderList" class="wedding-reminder-list">กำลังตรวจสอบรายการ...</div>
+    </section>
+
     <div class="workspace-grid">
 
       <article class="workspace-card" onclick="openChecklist()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openChecklist()">
@@ -1236,7 +1251,7 @@
           const { data: existingWorkspace, error: workspaceError } =
             await supabaseClient
               .from("workspaces")
-              .select("id, name, wedding_date")
+              .select("id, name, wedding_date, checklist_seeded")
               .eq("id", workspaceId)
               .single();
 
@@ -1260,11 +1275,15 @@
 
           workspace = {
             id: created.workspace_id,
-            name: created.workspace_name
+            name: created.workspace_name,
+            wedding_date: null,
+            checklist_seeded: false
           };
         }
 
         currentWorkspace = workspace;
+        await ensureWeddingChecklist();
+        await refreshWeddingReminders();
 
         document.getElementById("workspaceTitle").textContent =
           workspace.name;
@@ -1338,8 +1357,109 @@
         return;
       }
       currentWorkspace = data;
+      if (dateValue) {
+        const { data: scheduledItems, error: scheduledReadError } = await supabaseClient
+          .from("wedding_checklist")
+          .select("id, title")
+          .eq("workspace_id", currentWorkspace.id)
+          .eq("auto_scheduled", true);
+        if (scheduledReadError) {
+          message.textContent = "บันทึกวันแล้ว แต่โหลดกำหนดการไม่สำเร็จ: " + scheduledReadError.message;
+          renderWeddingDate();
+          return;
+        }
+        for (const item of (scheduledItems || [])) {
+          const task = weddingChecklistTemplate.find(row => row.title === item.title);
+          if (!task) continue;
+          const { error: updateError } = await supabaseClient
+            .from("wedding_checklist")
+            .update({ due_date: dateBeforeWedding(dateValue, task.daysBefore) })
+            .eq("id", item.id)
+            .eq("workspace_id", currentWorkspace.id);
+          if (updateError) {
+            message.textContent = "บันทึกวันแล้ว แต่ปรับบางรายการไม่สำเร็จ: " + updateError.message;
+            renderWeddingDate();
+            return;
+          }
+        }
+      }
       renderWeddingDate();
-      message.textContent = dateValue ? "บันทึกวันแต่งงานแล้ว" : "ล้างวันแต่งงานแล้ว";
+      await refreshWeddingReminders();
+      message.textContent = dateValue ? "บันทึกวันแต่งงานแล้ว และปรับกำหนดการอัตโนมัติแล้ว" : "ล้างวันแต่งงานแล้ว";
+    }
+
+    const weddingChecklistTemplate = [
+      {title:"กำหนดงบประมาณเบื้องต้น",category:"งบประมาณ",phase:"12+ months",daysBefore:365,description:"กำหนดงบรวมและแบ่งงบสำหรับแต่ละส่วน"},
+      {title:"พูดคุยรูปแบบและธีมงานแต่งงาน",category:"วางแผน",phase:"12+ months",daysBefore:350,description:"รวบรวมไอเดีย สี และบรรยากาศที่ต้องการ"},
+      {title:"เลือกวันและช่วงเวลาจัดงาน",category:"สถานที่",phase:"12+ months",daysBefore:340,description:"ตรวจสอบวันที่สะดวกของครอบครัวและสถานที่"},
+      {title:"ค้นหาและจองสถานที่จัดงาน",category:"สถานที่",phase:"9-12 months",daysBefore:300,description:"เปรียบเทียบราคา แพ็กเกจ และเงื่อนไขการจอง"},
+      {title:"วางแผนรูปแบบพิธีและงานเลี้ยง",category:"พิธีการ",phase:"9-12 months",daysBefore:270,description:"สรุปลำดับพิธีและรูปแบบงาน"},
+      {title:"ค้นหาช่างภาพและวิดีโอ",category:"ทีมงาน",phase:"9-12 months",daysBefore:250,description:"ดูผลงาน แพ็กเกจ และจองคิว"},
+      {title:"ค้นหาช่างแต่งหน้าและทำผม",category:"ทีมงาน",phase:"6-9 months",daysBefore:220,description:"เปรียบเทียบผลงานและจองวัน"},
+      {title:"เลือกชุดแต่งงาน",category:"ชุดแต่งงาน",phase:"6-9 months",daysBefore:200,description:"นัดลองชุดและวางแผนการแก้ชุด"},
+      {title:"เลือกแหวนแต่งงาน",category:"เครื่องประดับ",phase:"6-9 months",daysBefore:180,description:"กำหนดงบและตรวจสอบระยะเวลาผลิต"},
+      {title:"จองดอกไม้และตกแต่งสถานที่",category:"ตกแต่ง",phase:"6-9 months",daysBefore:170,description:"สรุปโทนสีและรูปแบบการตกแต่ง"},
+      {title:"เลือกอาหารและเครื่องดื่ม",category:"อาหาร",phase:"6-9 months",daysBefore:160,description:"ทดลองเมนูและตรวจสอบรายละเอียดแพ็กเกจ"},
+      {title:"จัดทำเว็บไซต์หรือการ์ดเชิญ",category:"การ์ดและสื่อ",phase:"3-6 months",daysBefore:140,description:"เตรียมข้อมูลวัน เวลา สถานที่ และรายละเอียดงาน"},
+      {title:"เตรียมเอกสารสำหรับพิธี",category:"เอกสาร",phase:"3-6 months",daysBefore:120,description:"ตรวจสอบเอกสารที่จำเป็นตามรูปแบบพิธี"},
+      {title:"สรุปรายละเอียดกับผู้ให้บริการ",category:"ทีมงาน",phase:"3-6 months",daysBefore:100,description:"ยืนยันขอบเขตงาน ราคา และเงื่อนไข"},
+      {title:"ส่งการ์ดเชิญหรือแจ้งข่าววันงาน",category:"การ์ดและสื่อ",phase:"3-6 months",daysBefore:90,description:"แจ้งรายละเอียดให้ผู้เกี่ยวข้องทราบ"},
+      {title:"นัดทดลองแต่งหน้าและทำผม",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:75,description:"ทดลองลุคและบันทึกแบบที่ต้องการ"},
+      {title:"ตรวจสอบชุดแต่งงานและนัดลองครั้งสุดท้าย",category:"ชุดแต่งงาน",phase:"1-3 months",daysBefore:60,description:"ตรวจขนาดและความเรียบร้อยของชุด"},
+      {title:"ยืนยันเมนูอาหารและเครื่องดื่ม",category:"อาหาร",phase:"1-3 months",daysBefore:45,description:"สรุปรายการอาหารและข้อจำกัดด้านอาหาร"},
+      {title:"สรุปกำหนดการวันแต่งงาน",category:"กำหนดการ",phase:"1-3 months",daysBefore:40,description:"ประสานงานกับพิธีกรและผู้ให้บริการ"},
+      {title:"ชำระยอดตามกำหนดของผู้ให้บริการ",category:"งบประมาณ",phase:"1 month",daysBefore:30,description:"ตรวจสอบยอดคงเหลือและกำหนดชำระ"},
+      {title:"ยืนยันรายละเอียดกับสถานที่จัดงาน",category:"สถานที่",phase:"1 month",daysBefore:21,description:"ตรวจสอบเวลาเข้าพื้นที่ จุดติดตั้ง และสิ่งอำนวยความสะดวก"},
+      {title:"เตรียมของใช้และสิ่งของสำหรับวันงาน",category:"เตรียมตัว",phase:"1 month",daysBefore:14,description:"รวบรวมแหวน เอกสาร และของจำเป็น"},
+      {title:"ยืนยันเวลานัดหมายกับทีมงานทุกฝ่าย",category:"ทีมงาน",phase:"1 week",daysBefore:7,description:"ส่งตารางเวลาและช่องทางติดต่อให้ทุกฝ่าย"},
+      {title:"เตรียมชุดและอุปกรณ์ทั้งหมดให้พร้อม",category:"เตรียมตัว",phase:"1 week",daysBefore:5,description:"ตรวจเช็กรองเท้า เครื่องประดับ และของสำรอง"},
+      {title:"พักผ่อนและเตรียมตัวให้พร้อม",category:"เตรียมตัว",phase:"1 week",daysBefore:2,description:"พักผ่อนให้เพียงพอและเตรียมของส่วนตัว"},
+      {title:"ตรวจสอบความเรียบร้อยขั้นสุดท้าย",category:"เตรียมตัว",phase:"1 week",daysBefore:1,description:"เช็กกำหนดการและสิ่งของที่ต้องนำไป"},
+      {title:"วันแต่งงานของเรา",category:"วันแต่งงาน",phase:"wedding day",daysBefore:0,description:"ขอให้เป็นวันที่เต็มไปด้วยความสุข"}
+    ];
+    function dateBeforeWedding(weddingDate, daysBefore) {
+      const date = new Date(weddingDate + "T00:00:00");
+      date.setDate(date.getDate() - daysBefore);
+      const year = date.getFullYear();
+      const month = String(date.getMonth()+1).padStart(2,"0");
+      const day = String(date.getDate()).padStart(2,"0");
+      return year+"-"+month+"-"+day;
+    }
+    async function ensureWeddingChecklist() {
+      if (!currentWorkspace || currentWorkspace.checklist_seeded) return;
+      const rows = weddingChecklistTemplate.map((task,index)=>({
+        workspace_id:currentWorkspace.id,title:task.title,category:task.category,
+        planning_phase:task.phase,due_date:currentWorkspace.wedding_date?dateBeforeWedding(currentWorkspace.wedding_date,task.daysBefore):null,
+        description:task.description,sort_order:index+1,created_by:currentUser.id,auto_scheduled:true
+      }));
+      const {error:insertError}=await supabaseClient.from("wedding_checklist").insert(rows);
+      if(insertError) throw insertError;
+      const {error:updateError}=await supabaseClient.from("workspaces").update({checklist_seeded:true}).eq("id",currentWorkspace.id);
+      if(updateError) throw updateError;
+      currentWorkspace.checklist_seeded=true;
+    }
+    async function refreshWeddingReminders() {
+      const panel=document.getElementById("weddingReminderList");
+      const intro=document.getElementById("weddingReminderIntro");
+      if(!panel||!currentWorkspace)return;
+      if(!currentWorkspace.wedding_date){
+        intro.textContent="ตั้งวันแต่งงานก่อน แล้วระบบจะคำนวณสิ่งที่ควรเตรียมให้";
+        panel.innerHTML='<div class="wedding-reminder-empty">ยังไม่ได้ตั้งวันแต่งงาน</div>';
+        return;
+      }
+      const today=new Date();today.setHours(0,0,0,0);
+      const horizon=new Date(today);horizon.setDate(horizon.getDate()+30);
+      const iso=value=>value.getFullYear()+"-"+String(value.getMonth()+1).padStart(2,"0")+"-"+String(value.getDate()).padStart(2,"0");
+      const {data,error}=await supabaseClient.from("wedding_checklist").select("id,title,due_date").eq("workspace_id",currentWorkspace.id).eq("is_completed",false).not("due_date","is",null).lte("due_date",iso(horizon)).order("due_date",{ascending:true}).limit(5);
+      if(error){panel.textContent="โหลดการแจ้งเตือนไม่สำเร็จ: "+error.message;return;}
+      const rows=data||[];
+      intro.textContent="รายการที่ใกล้ถึงกำหนดหรือเลยกำหนดแล้ว (แสดงสูงสุด 5 รายการ)";
+      if(!rows.length){panel.innerHTML='<div class="wedding-reminder-empty">ตอนนี้ยังไม่มีรายการที่ใกล้ถึงกำหนด ลองตรวจสอบรายการใน Wedding Checklist ได้เลย</div>';return;}
+      panel.innerHTML=rows.map(item=>{
+        const due=new Date(item.due_date+"T00:00:00");const diff=Math.round((due-today)/86400000);
+        const status=diff<0?"เลยกำหนด "+Math.abs(diff)+" วัน":diff===0?"ครบกำหนดวันนี้":"อีก "+diff+" วัน";
+        return '<div class="wedding-reminder-item"><span>'+escapeChecklistText(item.title)+'</span><small>'+escapeChecklistText(status)+'</small></div>';
+      }).join("");
     }
 
     let checklistItems = [];
@@ -1370,8 +1490,8 @@
       const result=itemId?await supabaseClient.from("wedding_checklist").update(payload).eq("id",itemId).eq("workspace_id",currentWorkspace.id):await supabaseClient.from("wedding_checklist").insert(payload);
       button.disabled=false;if(result.error){document.getElementById("checklistMessage").textContent="บันทึกไม่สำเร็จ: "+result.error.message;return;}closeChecklistForm();await refreshChecklist();
     });
-    async function toggleChecklistItem(id,checked){const {error}=await supabaseClient.from("wedding_checklist").update({is_completed:checked,completed_at:checked?new Date().toISOString():null}).eq("id",id).eq("workspace_id",currentWorkspace.id);if(error)alert("เปลี่ยนสถานะไม่สำเร็จ: "+error.message);await refreshChecklist();}
-    async function deleteChecklistItem(id){if(!confirm("ต้องการลบรายการนี้ใช่ไหม?"))return;const {error}=await supabaseClient.from("wedding_checklist").delete().eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert("ลบรายการไม่สำเร็จ: "+error.message);return;}await refreshChecklist();}
+    async function toggleChecklistItem(id,checked){const {error}=await supabaseClient.from("wedding_checklist").update({is_completed:checked,completed_at:checked?new Date().toISOString():null}).eq("id",id).eq("workspace_id",currentWorkspace.id);if(error)alert("เปลี่ยนสถานะไม่สำเร็จ: "+error.message);await refreshChecklist();await refreshWeddingReminders();}
+    async function deleteChecklistItem(id){if(!confirm("ต้องการลบรายการนี้ใช่ไหม?"))return;const {error}=await supabaseClient.from("wedding_checklist").delete().eq("id",id).eq("workspace_id",currentWorkspace.id);if(error){alert("ลบรายการไม่สำเร็จ: "+error.message);return;}await refreshChecklist();await refreshWeddingReminders();}
 
     async function logout() {
       const { error } = await supabaseClient.auth.signOut();
