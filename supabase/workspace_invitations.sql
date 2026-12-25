@@ -159,7 +159,7 @@ begin
   from public.workspaces w where w.id = v_invitation.workspace_id;
 
   insert into public.workspace_members (workspace_id, user_id, role)
-  values (v_invitation.workspace_id, v_user_id, 'member');
+  values (v_invitation.workspace_id, v_user_id, 'editor');
 
   update public.workspace_invitations
   set accepted_at = now(), accepted_by = v_user_id
