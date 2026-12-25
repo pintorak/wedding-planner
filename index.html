@@ -891,6 +891,19 @@
         flex: initial !important;
       }
     }
+    .payment-view{display:none;max-width:760px;margin:48px auto 80px;padding:0 22px}
+    .payment-card{background:#fff;border:1px solid #e8e0d8;border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 36px rgba(60,45,35,.06)}
+    .payment-card h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,42px);margin:8px 0 12px}
+    .payment-price{font-family:var(--serif);font-size:42px;margin:18px 0;color:#8b6f59}
+    .payment-bank{background:#f8f5f1;border-radius:12px;padding:18px;margin:22px 0;line-height:1.9}
+    .payment-bank-row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e7ded4;padding:7px 0}
+    .payment-bank-row:last-child{border:0}
+    .payment-bank-row strong{text-align:right;overflow-wrap:anywhere}
+    .payment-upload{display:block;width:100%;margin:16px 0;padding:14px;border:1px dashed #bca995;border-radius:10px;background:#fff}
+    .payment-note{color:#756b62;font-size:13px;line-height:1.7}
+    .payment-message{margin-top:14px;line-height:1.7;overflow-wrap:anywhere}
+    .payment-message.success{color:#397451}
+    @media(max-width:560px){.payment-bank-row{display:block}.payment-bank-row strong{display:block;text-align:left}}
   </style>
 </head>
 
@@ -1259,6 +1272,27 @@
     </div>
   </div>
 
+  <section class="payment-view" id="paymentView">
+    <div class="payment-card">
+      <div class="eyebrow" data-i18n="paymentEyebrow">PINTO STUDIO · WEDDING PLANNER</div>
+      <h1 data-i18n="paymentTitle">ชำระเงินเพื่อเริ่มใช้งาน</h1>
+      <p data-i18n="paymentDescription">ชำระครั้งเดียว ใช้งาน Wedding Planner ได้ตลอดชีพต่อหนึ่ง Workspace</p>
+      <div class="payment-price">฿159</div>
+      <h3 data-i18n="paymentBankTitle">โอนเงินผ่านบัญชีธนาคาร</h3>
+      <div class="payment-bank">
+        <div class="payment-bank-row"><span data-i18n="paymentBank">ธนาคาร</span><strong>ไทยพาณิชย์ (SCB)</strong></div>
+        <div class="payment-bank-row"><span data-i18n="paymentAccountName">ชื่อบัญชี</span><strong>ศิริขวัญ ชอบเพื่อน</strong></div>
+        <div class="payment-bank-row"><span data-i18n="paymentAccountNumber">เลขที่บัญชี</span><strong>421-086-9662</strong></div>
+        <div class="payment-bank-row"><span data-i18n="paymentAmount">ยอดชำระ</span><strong>159 บาท</strong></div>
+      </div>
+      <label for="paymentProof" data-i18n="paymentUploadLabel">แนบหลักฐานการโอนเงิน</label>
+      <input class="payment-upload" id="paymentProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+      <p class="payment-note" data-i18n="paymentFileNote">รองรับ JPG, PNG, WEBP หรือ PDF ขนาดไม่เกิน 5 MB</p>
+      <button class="primary-button" id="paymentSubmitBtn" type="button" onclick="submitPaymentProof()" data-i18n="paymentSubmit">ส่งหลักฐานการชำระเงิน</button>
+      <div class="payment-message" id="paymentMessage" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
   <div class="loading-view" id="loadingView">กำลังโหลดข้อมูล...</div>
 
   <footer class="site-footer">
@@ -1357,7 +1391,22 @@
         signupSuccess: "สมัครสมาชิกสำเร็จ กำลังเข้าสู่ Workspace...",
         loginSuccess: "เข้าสู่ระบบสำเร็จ กำลังโหลด Workspace...",
         noSession: "สมัครสมาชิกแล้ว แต่ยังไม่ได้รับ Session กรุณาตรวจสอบการตั้งค่า Confirm email ใน Supabase",
-        error: "เกิดข้อผิดพลาด: "
+        error: "เกิดข้อผิดพลาด: ",
+        paymentEyebrow: "PINTO STUDIO · WEDDING PLANNER",
+        paymentTitle: "ชำระเงินเพื่อเริ่มใช้งาน",
+        paymentDescription: "ชำระครั้งเดียว ใช้งาน Wedding Planner ได้ตลอดชีพต่อหนึ่ง Workspace",
+        paymentBankTitle: "โอนเงินผ่านบัญชีธนาคาร",
+        paymentBank: "ธนาคาร",
+        paymentAccountName: "ชื่อบัญชี",
+        paymentAccountNumber: "เลขที่บัญชี",
+        paymentAmount: "ยอดชำระ",
+        paymentUploadLabel: "แนบหลักฐานการโอนเงิน",
+        paymentFileNote: "รองรับ JPG, PNG, WEBP หรือ PDF ขนาดไม่เกิน 5 MB กรุณาตรวจสอบยอดและบัญชีก่อนส่งหลักฐาน",
+        paymentSubmit: "ส่งหลักฐานการชำระเงิน",
+        paymentChooseFile: "กรุณาเลือกไฟล์หลักฐานการโอนเงิน",
+        paymentUploading: "กำลังส่งหลักฐานการชำระเงิน...",
+        paymentSent: "ส่งหลักฐานเรียบร้อยแล้ว กรุณารอ Pinto Studio ตรวจสอบการชำระเงิน",
+        paymentFileInvalid: "ไฟล์ไม่ถูกต้อง กรุณาใช้ JPG, PNG, WEBP หรือ PDF ขนาดไม่เกิน 5 MB"
       },
       en: {
         login: "Log In",
@@ -1390,7 +1439,22 @@
         signupSuccess: "Account created. Opening your workspace...",
         loginSuccess: "Login successful. Loading your workspace...",
         noSession: "Account created, but no session was returned. Please check the Confirm email setting in Supabase.",
-        error: "Something went wrong: "
+        error: "Something went wrong: ",
+        paymentEyebrow: "PINTO STUDIO · WEDDING PLANNER",
+        paymentTitle: "Complete your payment",
+        paymentDescription: "One-time payment for lifetime access to one Wedding Planner workspace.",
+        paymentBankTitle: "Bank transfer",
+        paymentBank: "Bank",
+        paymentAccountName: "Account name",
+        paymentAccountNumber: "Account number",
+        paymentAmount: "Amount due",
+        paymentUploadLabel: "Upload your payment slip",
+        paymentFileNote: "Accepted: JPG, PNG, WEBP or PDF, up to 5 MB. Please verify the amount and account before submitting.",
+        paymentSubmit: "Submit payment proof",
+        paymentChooseFile: "Please choose your payment proof file.",
+        paymentUploading: "Submitting your payment proof...",
+        paymentSent: "Payment proof submitted. Please wait for Pinto Studio to review your payment.",
+        paymentFileInvalid: "Invalid file. Use JPG, PNG, WEBP or PDF up to 5 MB."
       },
       ko: {
         login: "로그인",
@@ -1423,7 +1487,22 @@
         signupSuccess: "가입 성공. 워크스페이스로 이동합니다...",
         loginSuccess: "로그인 성공. 워크스페이스를 불러옵니다...",
         noSession: "가입은 완료되었지만 세션이 없습니다. Supabase의 Confirm email 설정을 확인하세요.",
-        error: "오류가 발생했습니다: "
+        error: "오류가 발생했습니다: ",
+        paymentEyebrow: "PINTO STUDIO · WEDDING PLANNER",
+        paymentTitle: "결제를 완료해 주세요",
+        paymentDescription: "웨딩 플래너 워크스페이스 하나당 1회 결제로 평생 이용할 수 있습니다.",
+        paymentBankTitle: "은행 계좌 이체",
+        paymentBank: "은행",
+        paymentAccountName: "예금주",
+        paymentAccountNumber: "계좌번호",
+        paymentAmount: "결제 금액",
+        paymentUploadLabel: "송금 확인증 첨부",
+        paymentFileNote: "JPG, PNG, WEBP 또는 PDF 파일(최대 5MB)을 지원합니다.",
+        paymentSubmit: "결제 증빙 제출",
+        paymentChooseFile: "송금 확인 파일을 선택해 주세요.",
+        paymentUploading: "결제 증빙을 제출하는 중...",
+        paymentSent: "결제 증빙이 제출되었습니다. Pinto Studio의 확인을 기다려 주세요.",
+        paymentFileInvalid: "JPG, PNG, WEBP 또는 5MB 이하 PDF 파일을 선택해 주세요."
       }
     };
 
@@ -2772,7 +2851,7 @@ function applyLanguage() {
       setMessage("");
     }
 
-    function showAppView(view){["homeView","workspaceView","settingsView","checklistView","budgetView","timelineView","vendorView","afterWeddingView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="settings"?"settingsView":view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="afterWedding"?"afterWeddingView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
+    function showAppView(view){["homeView","workspaceView","settingsView","checklistView","budgetView","timelineView","vendorView","afterWeddingView","paymentView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});const id=view==="payment"?"paymentView":view==="settings"?"settingsView":view==="checklist"?"checklistView":view==="budget"?"budgetView":view==="timeline"?"timelineView":view==="vendors"?"vendorView":view==="afterWedding"?"afterWeddingView":view==="home"?"homeView":"workspaceView";const target=document.getElementById(id);if(target)target.style.display="block";}
     window.addEventListener("popstate",()=>{const view=location.hash==="#settings"?"settings":location.hash==="#checklist"?"checklist":location.hash==="#budget"?"budget":location.hash==="#timeline"?"timeline":location.hash==="#vendors"?"vendors":location.hash==="#after-wedding"?"afterWedding":"workspace";showAppView(view);if(view==="checklist"&&currentUser&&currentWorkspace)refreshChecklist();if(view==="budget"&&currentUser&&currentWorkspace)refreshBudget();if(view==="timeline"&&currentUser&&currentWorkspace)refreshTimeline();if(view==="vendors"&&currentUser&&currentWorkspace)refreshVendorList();if(view==="afterWedding"&&currentUser&&currentWorkspace)refreshAfterWedding();if(view==="workspace"&&currentUser&&currentWorkspace)refreshWeddingProgress();});
     function showHome() {
       document.getElementById("settingsView").style.display = "none";
@@ -2909,6 +2988,38 @@ function applyLanguage() {
       currentInvitationToken=null;document.getElementById("inviteLinkArea").style.display="none";document.getElementById("inviteMessage").textContent=ui("inviteRevoked");
     }
 
+    function showPaymentView() {
+      currentWorkspace=null;
+      document.getElementById("authModal").classList.remove("show");
+      ["homeView","workspaceView","settingsView","checklistView","budgetView","timelineView","vendorView","afterWeddingView","loadingView"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+      document.getElementById("paymentView").style.display="block";
+      document.getElementById("loginOpenBtn").style.display="none";
+      document.getElementById("logoutBtn").style.display="inline-block";
+      document.getElementById("settingsBtn").style.display="none";
+      document.getElementById("paymentMessage").textContent="";
+      applyLanguage();
+    }
+
+    async function submitPaymentProof(){
+      const file=document.getElementById("paymentProof").files[0],button=document.getElementById("paymentSubmitBtn"),message=document.getElementById("paymentMessage"),lang=document.getElementById("languageSelect").value;
+      const say=(key)=>{message.textContent=t(key);};
+      if(!currentUser){message.textContent=lang==="th"?"กรุณาเข้าสู่ระบบก่อนส่งหลักฐาน":"Please sign in before submitting proof.";return;}
+      if(!file){say("paymentChooseFile");return;}
+      if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)||file.size>5242880){say("paymentFileInvalid");return;}
+      button.disabled=true;say("paymentUploading");
+      try{
+        const {data:order,error:orderError}=await supabaseClient.from("purchase_orders").insert({user_id:currentUser.id,workspace_id:null,amount:159,currency:"THB",status:"pending",payment_proof_path:null}).select("id").single();
+        if(orderError)throw orderError;
+        const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+        const storagePath=currentUser.id+"/"+order.id+"/"+Date.now()+"-"+safeName;
+        const {error:uploadError}=await supabaseClient.storage.from("payment-proofs").upload(storagePath,file,{contentType:file.type,upsert:false});
+        if(uploadError)throw uploadError;
+        const {error:submitError}=await supabaseClient.rpc("submit_purchase_proof",{p_order_id:order.id,p_storage_path:storagePath});
+        if(submitError)throw submitError;
+        document.getElementById("paymentProof").value="";say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":lang==="ko"?"제출 완료":"Proof submitted";
+      }catch(error){console.error("Payment submission error:",error);message.textContent=(lang==="th"?"ส่งหลักฐานไม่สำเร็จ: ":lang==="ko"?"제출 실패: ":"Could not submit payment proof: ")+error.message;button.disabled=false;}
+    }
+
     async function loadWorkspace(user, requestedName = "My Wedding") {
       currentUser = user;
 
@@ -2940,27 +3051,8 @@ function applyLanguage() {
           if (workspaceError) throw workspaceError;
           workspace = existingWorkspace;
         } else {
-          const { data: createdRows, error: createError } =
-            await supabaseClient.rpc("create_my_workspace", {
-              p_name: requestedName
-            });
-
-          if (createError) throw createError;
-
-          const created = Array.isArray(createdRows)
-            ? createdRows[0]
-            : createdRows;
-
-          if (!created || !created.workspace_id) {
-            throw new Error("ไม่พบข้อมูล Workspace ที่สร้างใหม่");
-          }
-
-          workspace = {
-            id: created.workspace_id,
-            name: created.workspace_name,
-            wedding_date: null,
-            checklist_seeded: false
-          };
+          showPaymentView();
+          return;
         }
 
         currentWorkspace = workspace;
@@ -3519,6 +3611,7 @@ async function deleteVendor(id){if(!confirm(vt("deleteConfirm")))return;const {e
 
       document.getElementById("workspaceView").style.display = "none";
       document.getElementById("checklistView").style.display = "none";
+      document.getElementById("paymentView").style.display = "none";
       document.getElementById("loadingView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
 
@@ -3632,6 +3725,7 @@ async function deleteVendor(id){if(!confirm(vt("deleteConfirm")))return;const {e
         currentWorkspace = null;
 
         document.getElementById("workspaceView").style.display = "none";
+        document.getElementById("paymentView").style.display = "none";
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
 
