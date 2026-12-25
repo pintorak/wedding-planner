@@ -2559,9 +2559,10 @@ function applyLanguage() {
       if (view === "vendors") refreshVendors();
     });
     function showHome() {
-      document.getElementById("checklistView").style.display = "none";
-      document.getElementById("timelineView").style.display = "none";
-      document.getElementById("vendorView").style.display = "none";
+      ["checklistView", "budgetView", "timelineView", "vendorView"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
       if (currentUser && currentWorkspace) {
         document.getElementById("homeView").style.display = "none";
         document.getElementById("workspaceView").style.display = "block";
@@ -2671,8 +2672,18 @@ function applyLanguage() {
         }
 
         currentWorkspace = workspace;
-        await ensureWeddingChecklist();
-        await refreshWeddingReminders();
+
+        // Checklist seeding/reminders must never block a valid sign-in or Workspace access.
+        try {
+          await ensureWeddingChecklist();
+        } catch (seedError) {
+          console.error("Wedding checklist setup error:", seedError);
+        }
+        try {
+          await refreshWeddingReminders();
+        } catch (reminderError) {
+          console.error("Wedding reminders error:", reminderError);
+        }
 
         document.getElementById("workspaceTitle").textContent =
           workspace.name;
@@ -2691,8 +2702,8 @@ function applyLanguage() {
         document.getElementById("loadingView").style.display = "none";
         closeAuth();
         showAppView("home");
-        document.getElementById("loginOpenBtn").style.display = "none";
-        document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("loginOpenBtn").style.display = "inline-block";
+        document.getElementById("logoutBtn").style.display = "none";
         alert(t("error") + error.message);
       }
     }
@@ -3298,8 +3309,10 @@ async function saveWeddingDate(){
         closeAuth();
 
         document.getElementById("workspaceView").style.display = "none";
-        document.getElementById("timelineView").style.display = "none";
-        document.getElementById("vendorView").style.display = "none";
+        ["checklistView", "budgetView", "timelineView", "vendorView"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "none";
+        });
         document.getElementById("loadingView").style.display = "none";
         document.getElementById("homeView").style.display = "block";
 
