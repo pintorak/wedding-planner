@@ -2,106 +2,522 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Wedding Planner</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, "Noto Serif Thai", serif;
-      background: #faf8f5;
-      color: #51483f;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee6dc;
-      background: #fff;
-    }
-    .brand { font-size: 21px; letter-spacing: 2px; }
-    .hero {
-      text-align: center;
-      padding: 85px 20px 75px;
-      background: #f1e9df;
-    }
-    .hero small { letter-spacing: 4px; color: #9b826d; }
-    h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 400; }
-    .hero p { line-height: 1.9; color: #75695e; }
-    .start {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 28px;
-      background: #88735f;
-      color: white;
-      text-decoration: none;
-      border-radius: 3px;
-    }
-    main {
-      max-width: 900px;
-      margin: 55px auto;
-      padding: 0 20px;
-    }
-    .section-title { text-align: center; margin-bottom: 30px; }
-    .section-title h2 { font-weight: 400; font-size: 30px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border: 1px solid #eee6dc;
-      border-radius: 6px;
-    }
-    .card h3 { font-weight: 400; }
-    .card p { color: #8b8178; line-height: 1.7; }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #998d81;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Planner | Plan Your Perfect Day</title>
+
+<meta name="description" content="A beautiful and simple wedding planning workspace.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+Thai:wght@400;500&display=swap');
+
+:root {
+  --bg: #faf8f4;
+  --white: #ffffff;
+  --brown: #75614f;
+  --brown-dark: #554637;
+  --gold: #b49a78;
+  --text: #51483f;
+  --muted: #93877b;
+  --line: #eae3d9;
+  --soft: #f0eae1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', 'Noto Sans KR', 'Noto Serif Thai', sans-serif;
+}
+
+button, select {
+  font: inherit;
+}
+
+header {
+  width: 100%;
+  height: 76px;
+  padding: 0 7%;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-select {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text);
+  background: white;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 10px 19px;
+  border: 1px solid var(--gold);
+  color: var(--brown);
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 510px;
+  padding: 100px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #eee3d4 0%, #f7f2eb 48%, #faf8f4 100%);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+h1 {
+  font-family: Georgia, 'Noto Serif Thai', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 25px 0 15px;
+  color: var(--brown-dark);
+}
+
+.hero p {
+  max-width: 580px;
+  line-height: 2;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.primary-btn {
+  margin-top: 25px;
+  padding: 15px 35px;
+  border: none;
+  background: var(--brown);
+  color: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--brown-dark);
+}
+
+main {
+  max-width: 1100px;
+  margin: 85px auto;
+  padding: 0 25px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.section-heading h2 {
+  font-family: Georgia, 'Noto Serif Thai', serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.feature {
+  padding: 36px;
+  min-height: 225px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  transition: .25s;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(70,50,30,.06);
+}
+
+.feature-icon {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.feature h3 {
+  margin: 18px 0 10px;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--brown-dark);
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.feature-link {
+  color: var(--brown);
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 4px;
+}
+
+.feature-link:hover {
+  color: var(--gold);
+}
+
+.bottom {
+  padding: 75px 20px;
+  background: var(--soft);
+  text-align: center;
+}
+
+.bottom h2 {
+  font-family: Georgia, 'Noto Serif Thai', serif;
+  font-size: 31px;
+  font-weight: 400;
+  color: var(--brown-dark);
+}
+
+.bottom p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:700px) {
+  header {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .header-right {
+    gap: 6px;
+  }
+
+  .language-select {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+
+  .login-btn {
+    display: none;
+  }
+
+  .hero {
+    min-height: 420px;
+    padding: 75px 20px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    margin: 60px auto;
+    padding: 0 18px;
+  }
+
+  .feature {
+    padding: 28px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="brand">WEDDING PLANNER</div>
-    <div>Our Special Day</div>
-  </header>
 
-  <section class="hero">
-    <small>THE BEGINNING OF FOREVER</small>
-    <h1>Plan Your Perfect Wedding</h1>
-    <p>วางแผนวันสำคัญของคุณอย่างสวยงามและเป็นระบบ<br>
-    ทุกเรื่องราวของงานแต่งงาน เริ่มต้นได้ที่นี่</p>
-    <a class="start" href="#features">เริ่มวางแผนงานแต่งงาน</a>
-  </section>
+<header>
+  <div class="logo">WEDDING PLANNER</div>
 
-  <main id="features">
-    <div class="section-title">
-      <h2>Your Wedding, Your Way</h2>
-      <p>พื้นที่วางแผนงานแต่งงานสำหรับคุณสองคน</p>
+  <div class="header-right">
+    <select id="language" class="language-select" aria-label="Select language">
+      <option value="th">🇹🇭 ไทย</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ko">🇰🇷 한국어</option>
+    </select>
+
+    <button class="login-btn" data-i18n="login">
+      เข้าสู่ระบบ
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">THE BEGINNING OF FOREVER</div>
+
+  <h1 data-i18n="heroTitle">
+    วางแผนงานแต่งงานในฝัน
+  </h1>
+
+  <p data-i18n="heroDesc">
+    วางแผนวันสำคัญของคุณอย่างสวยงามและเป็นระบบ
+    รวมทุกสิ่งที่ต้องเตรียมไว้ในพื้นที่เดียว
+  </p>
+
+  <button class="primary-btn" data-i18n="start">
+    เริ่มวางแผนงานแต่งงาน
+  </button>
+</section>
+
+<main id="features">
+
+  <div class="section-heading">
+    <small>YOUR WEDDING JOURNEY</small>
+
+    <h2 data-i18n="sectionTitle">
+      ทุกอย่างสำหรับวันสำคัญของคุณ
+    </h2>
+
+    <p data-i18n="sectionDesc">
+      จัดการทุกขั้นตอนของการเตรียมงานแต่งงานได้ในที่เดียว
+    </p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">♡</div>
+
+      <h3 data-i18n="checklistTitle">
+        Wedding Checklist
+      </h3>
+
+      <p data-i18n="checklistDesc">
+        รายการเตรียมงานแต่งงาน แบ่งตามช่วงเวลา
+        ติดตามงานที่ทำเสร็จและงานที่ยังต้องทำ
+      </p>
+
+      <a href="#" class="feature-link" data-i18n="viewMore">
+        ดูรายละเอียด →
+      </a>
     </div>
-    <div class="cards">
-      <div class="card">
-        <h3>♡ Wedding Checklist</h3>
-        <p>จัดการรายการเตรียมงานแต่งงานตามช่วงเวลา</p>
-      </div>
-      <div class="card">
-        <h3>♡ Wedding Budget</h3>
-        <p>วางแผนและติดตามค่าใช้จ่ายในงานแต่งงาน</p>
-      </div>
-      <div class="card">
-        <h3>♡ Wedding Timeline</h3>
-        <p>กำหนดวันสำคัญและตารางเตรียมงาน</p>
-      </div>
-    </div>
-  </main>
 
-  <footer>Made with love for your special day ♡</footer>
+    <div class="feature">
+      <div class="feature-icon">◇</div>
+
+      <h3 data-i18n="budgetTitle">
+        Wedding Budget
+      </h3>
+
+      <p data-i18n="budgetDesc">
+        วางแผนงบประมาณ บันทึกค่าใช้จ่าย
+        ติดตามยอดชำระและยอดเงินคงเหลือ
+      </p>
+
+      <a href="#" class="feature-link" data-i18n="viewMore">
+        ดูรายละเอียด →
+      </a>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⌑</div>
+
+      <h3 data-i18n="timelineTitle">
+        Wedding Timeline
+      </h3>
+
+      <p data-i18n="timelineDesc">
+        จัดการกำหนดการ วันครบกำหนด
+        และตารางเวลาสำหรับวันแต่งงาน
+      </p>
+
+      <a href="#" class="feature-link" data-i18n="viewMore">
+        ดูรายละเอียด →
+      </a>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✧</div>
+
+      <h3 data-i18n="vendorTitle">
+        Vendor List
+      </h3>
+
+      <p data-i18n="vendorDesc">
+        จัดเก็บข้อมูลผู้ให้บริการ
+        รายละเอียดการติดต่อ ราคาและการชำระเงิน
+      </p>
+
+      <a href="#" class="feature-link" data-i18n="viewMore">
+        ดูรายละเอียด →
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<section class="bottom">
+  <h2 data-i18n="bottomTitle">
+    Your Wedding, Your Way
+  </h2>
+
+  <p data-i18n="bottomDesc">
+    ทุกการเตรียมงานจะง่ายขึ้น เมื่อทุกอย่างอยู่ในที่เดียว
+  </p>
+</section>
+
+<footer>
+  WEDDING PLANNER · MADE WITH LOVE ♡
+</footer>
+
+<script>
+const translations = {
+
+  th: {
+    login: "เข้าสู่ระบบ",
+    heroTitle: "วางแผนงานแต่งงานในฝัน",
+    heroDesc: "วางแผนวันสำคัญของคุณอย่างสวยงามและเป็นระบบ รวมทุกสิ่งที่ต้องเตรียมไว้ในพื้นที่เดียว",
+    start: "เริ่มวางแผนงานแต่งงาน",
+    sectionTitle: "ทุกอย่างสำหรับวันสำคัญของคุณ",
+    sectionDesc: "จัดการทุกขั้นตอนของการเตรียมงานแต่งงานได้ในที่เดียว",
+    checklistTitle: "Wedding Checklist",
+    checklistDesc: "รายการเตรียมงานแต่งงาน แบ่งตามช่วงเวลา ติดตามงานที่ทำเสร็จและงานที่ยังต้องทำ",
+    budgetTitle: "Wedding Budget",
+    budgetDesc: "วางแผนงบประมาณ บันทึกค่าใช้จ่าย ติดตามยอดชำระและยอดเงินคงเหลือ",
+    timelineTitle: "Wedding Timeline",
+    timelineDesc: "จัดการกำหนดการ วันครบกำหนด และตารางเวลาสำหรับวันแต่งงาน",
+    vendorTitle: "Vendor List",
+    vendorDesc: "จัดเก็บข้อมูลผู้ให้บริการ รายละเอียดการติดต่อ ราคาและการชำระเงิน",
+    viewMore: "ดูรายละเอียด →",
+    bottomTitle: "Your Wedding, Your Way",
+    bottomDesc: "ทุกการเตรียมงานจะง่ายขึ้น เมื่อทุกอย่างอยู่ในที่เดียว"
+  },
+
+  en: {
+    login: "Login",
+    heroTitle: "Plan Your Dream Wedding",
+    heroDesc: "Plan your special day beautifully and effortlessly. Keep everything you need in one place.",
+    start: "Start Planning",
+    sectionTitle: "Everything for Your Special Day",
+    sectionDesc: "Manage every step of your wedding preparation in one place.",
+    checklistTitle: "Wedding Checklist",
+    checklistDesc: "Organize wedding tasks by timeline and track completed and pending tasks.",
+    budgetTitle: "Wedding Budget",
+    budgetDesc: "Plan your budget, record expenses and track payments and remaining balances.",
+    timelineTitle: "Wedding Timeline",
+    timelineDesc: "Manage important dates, deadlines and your wedding day schedule.",
+    vendorTitle: "Vendor List",
+    vendorDesc: "Store vendor details, contact information, prices and payment records.",
+    viewMore: "Learn More →",
+    bottomTitle: "Your Wedding, Your Way",
+    bottomDesc: "Wedding planning becomes easier when everything is in one place."
+  },
+
+  ko: {
+    login: "로그인",
+    heroTitle: "꿈꾸던 결혼식을 계획하세요",
+    heroDesc: "소중한 날을 아름답고 체계적으로 준비하세요. 필요한 모든 것을 한곳에서 관리할 수 있습니다.",
+    start: "결혼 준비 시작하기",
+    sectionTitle: "특별한 날을 위한 모든 것",
+    sectionDesc: "결혼 준비의 모든 과정을 한곳에서 관리하세요.",
+    checklistTitle: "웨딩 체크리스트",
+    checklistDesc: "결혼 준비 항목을 일정별로 정리하고 완료 여부를 확인하세요.",
+    budgetTitle: "웨딩 예산",
+    budgetDesc: "예산을 계획하고 지출과 결제 내역 및 잔액을 관리하세요.",
+    timelineTitle: "웨딩 타임라인",
+    timelineDesc: "중요한 날짜와 마감일, 결혼식 당일 일정을 관리하세요.",
+    vendorTitle: "업체 목록",
+    vendorDesc: "업체 정보와 연락처, 가격 및 결제 내역을 저장하세요.",
+    viewMore: "자세히 보기 →",
+    bottomTitle: "Your Wedding, Your Way",
+    bottomDesc: "모든 준비를 한곳에서 더욱 편리하게 관리하세요."
+  }
+
+};
+
+const languageSelect = document.getElementById("language");
+
+function changeLanguage(lang) {
+  const words = translations[lang];
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (words[key]) {
+      element.textContent = words[key];
+    }
+  });
+
+  localStorage.setItem("wedding-language", lang);
+}
+
+const savedLanguage =
+  localStorage.getItem("wedding-language") || "th";
+
+languageSelect.value = savedLanguage;
+changeLanguage(savedLanguage);
+
+languageSelect.addEventListener("change", event => {
+  changeLanguage(event.target.value);
+});
+</script>
+
 </body>
 </html>
