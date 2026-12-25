@@ -798,6 +798,27 @@
     .timeline-modal{display:none;position:fixed;inset:0;z-index:40;background:rgba(38,31,25,.5);padding:18px;overflow:auto;align-items:center;justify-content:center}.timeline-modal.show{display:flex}.timeline-form-panel{width:100%;max-width:570px;background:var(--ivory);border:1px solid var(--line);padding:30px;margin:auto;position:relative}.timeline-form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.timeline-form-panel input,.timeline-form-panel select,.timeline-form-panel textarea{width:100%;min-height:43px;border:1px solid var(--line);background:var(--white);padding:10px;color:var(--ink);font:12px var(--sans);border-radius:0}.timeline-form-panel textarea{resize:vertical}.timeline-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
     @media(max-width:650px){.timeline-sample-panel,.timeline-own-section{padding:20px 15px}.timeline-sample-grid{grid-template-columns:1fr}.timeline-panel-heading,.timeline-own-heading{flex-direction:column}.timeline-own-heading .checklist-add{width:100%}.timeline-form-grid{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:65px minmax(0,1fr);gap:10px;padding:14px}.timeline-item-actions{grid-column:2;justify-content:flex-start}.timeline-item-title{font-size:20px}.timeline-date-strip{align-items:flex-start;flex-direction:column}}
 
+
+    /* Mobile typography and checklist layout refinements */
+    @media(max-width:600px){
+      #workspaceView .workspace-top{margin-bottom:30px}
+      #workspaceView #workspaceEyebrow,
+      #workspaceView #saveTheDateEyebrow,
+      #workspaceView #nextStepsEyebrow{letter-spacing:0;line-height:1.5}
+      #workspaceView #workspaceTitle{font-size:clamp(36px,10vw,46px);line-height:1.15;margin:10px 0 8px}
+      #workspaceView #workspaceWelcomeText{font-size:13px;line-height:1.7;letter-spacing:0}
+      #workspaceView #weddingDateHeading,
+      #workspaceView #weddingReminderHeading{font-size:25px;line-height:1.35;letter-spacing:0;overflow-wrap:normal;word-break:normal}
+      #workspaceView #weddingDateDescription,
+      #workspaceView #weddingReminderIntro{font-size:13px;line-height:1.75;letter-spacing:0}
+      #workspaceView #weddingReminderHeading{margin:7px 0 8px}
+      #checklistView .checklist-item{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;column-gap:10px;row-gap:9px}
+      #checklistView .checklist-item input[type=checkbox]{grid-column:1;grid-row:1;margin-top:5px}
+      #checklistView .checklist-item-main{grid-column:2;grid-row:1;min-width:0;width:100%}
+      #checklistView .checklist-item-title{font-size:20px;line-height:1.4;letter-spacing:0;overflow-wrap:normal;word-break:normal}
+      #checklistView .checklist-meta{font-size:11px;line-height:1.65}
+      #checklistView .checklist-actions{grid-column:2;grid-row:2;width:100%;margin:0;min-width:0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+    }
   </style>
 </head>
 
