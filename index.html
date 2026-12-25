@@ -2856,7 +2856,7 @@ function applyLanguage() {
         const storagePath=currentUser.id+"/"+order.id+"/"+Date.now()+"-"+safeName;
         const {error:uploadError}=await supabaseClient.storage.from("payment-proofs").upload(storagePath,file,{contentType:file.type,upsert:false});
         if(uploadError)throw uploadError;
-        const {error:submitError}=await supabaseClient.rpc("submit_purchase_proof",{p_order_id:order.id,p_storage_path:storagePath});
+        const {error:submitError}=await supabaseClient.rpc("submit_purchase_proof",{p_order_id:order.id,p_file_path:storagePath});
         if(submitError)throw submitError;
         document.getElementById("paymentProof").value="";say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";
       }catch(error){console.error("Payment submission error:",error);message.textContent=(lang==="th"?"ส่งหลักฐานไม่สำเร็จ: ":"Could not submit payment proof: ")+error.message;button.disabled=false;}
