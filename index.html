@@ -2848,10 +2848,25 @@ function applyLanguage() {
       const say=(key)=>{message.textContent=t(key);};
       if(!currentUser){message.textContent=lang==="th"?"กรุณาเข้าสู่ระบบก่อนส่งหลักฐาน":"Please sign in before submitting proof.";return;}
       if(pendingPaymentSubmission&&pendingPaymentSubmission.userId!==currentUser.id)pendingPaymentSubmission=null;
-      const file=pendingPaymentSubmission?.file||selectedFile;
-      if(!pendingPaymentSubmission?.uploaded){
+      if(pendingPaymentSubmission?.uploaded===false){
+        const file=pendingPaymentSubmission.file||selectedFile;
         if(!file){say("paymentChooseFile");return;}
         if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)||file.size>5242880){say("paymentFileInvalid");return;}
+      }else if(!pendingPaymentSubmission&&!selectedFile){
+        button.disabled=true;
+        try{
+          const {data:existingOrder,error}=await supabaseClient.from("purchase_orders").select("id,payment_proof_path").eq("user_id",currentUser.id).eq("status","pending").order("created_at",{ascending:false}).limit(1).maybeSingle();
+          if(error)throw error;
+          if(existingOrder?.payment_proof_path){
+            say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";return;
+          }
+          say("paymentChooseFile");
+        }catch(error){
+          message.textContent=(lang==="th"?"ตรวจสอบรายการชำระเงินไม่สำเร็จ: ":"Could not check your payment order: ")+error.message;
+        }finally{button.disabled=false;}
+        return;
+      }else if(!pendingPaymentSubmission&&selectedFile&&(!["image/jpeg","image/png","image/webp","application/pdf"].includes(selectedFile.type)||selectedFile.size>5242880)){
+        say("paymentFileInvalid");return;
       }
       button.disabled=true;say("paymentUploading");
       try{
@@ -2859,7 +2874,7 @@ function applyLanguage() {
           const {data:existingOrder,error:existingError}=await supabaseClient.from("purchase_orders").select("id,payment_proof_path").eq("user_id",currentUser.id).eq("status","pending").order("created_at",{ascending:false}).limit(1).maybeSingle();
           if(existingError)throw existingError;
           if(existingOrder?.payment_proof_path){
-            say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";button.disabled=true;return;
+            say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";return;
           }
           let orderId=existingOrder?.id;
           if(!orderId){
@@ -2887,7 +2902,6 @@ function applyLanguage() {
         button.disabled=false;
       }
     }
-
     async function loadWorkspace(user, requestedName = "My Wedding") {
       currentUser = user;
 
