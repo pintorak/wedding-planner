@@ -1358,6 +1358,7 @@
     let currentTab = "signup";
     let currentUser = null;
     let currentWorkspace = null;
+    let pendingPaymentSubmission = null;
 
     const translations = {
       th: {
@@ -2843,23 +2844,48 @@ function applyLanguage() {
     }
 
     async function submitPaymentProof(){
-      const file=document.getElementById("paymentProof").files[0],button=document.getElementById("paymentSubmitBtn"),message=document.getElementById("paymentMessage"),lang=document.getElementById("languageSelect").value;
+      const fileInput=document.getElementById("paymentProof"),selectedFile=fileInput.files[0],button=document.getElementById("paymentSubmitBtn"),message=document.getElementById("paymentMessage"),lang=document.getElementById("languageSelect").value;
       const say=(key)=>{message.textContent=t(key);};
       if(!currentUser){message.textContent=lang==="th"?"กรุณาเข้าสู่ระบบก่อนส่งหลักฐาน":"Please sign in before submitting proof.";return;}
-      if(!file){say("paymentChooseFile");return;}
-      if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)||file.size>5242880){say("paymentFileInvalid");return;}
+      if(pendingPaymentSubmission&&pendingPaymentSubmission.userId!==currentUser.id)pendingPaymentSubmission=null;
+      const file=pendingPaymentSubmission?.file||selectedFile;
+      if(!pendingPaymentSubmission?.uploaded){
+        if(!file){say("paymentChooseFile");return;}
+        if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)||file.size>5242880){say("paymentFileInvalid");return;}
+      }
       button.disabled=true;say("paymentUploading");
       try{
-        const {data:order,error:orderError}=await supabaseClient.from("purchase_orders").insert({user_id:currentUser.id,workspace_id:null,amount:159,currency:"THB",status:"pending",payment_proof_path:null}).select("id").single();
-        if(orderError)throw orderError;
-        const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-        const storagePath=currentUser.id+"/"+order.id+"/"+Date.now()+"-"+safeName;
-        const {error:uploadError}=await supabaseClient.storage.from("payment-proofs").upload(storagePath,file,{contentType:file.type,upsert:false});
-        if(uploadError)throw uploadError;
-        const {error:submitError}=await supabaseClient.rpc("submit_purchase_proof",{p_order_id:order.id,p_file_path:storagePath});
+        if(!pendingPaymentSubmission){
+          const {data:existingOrder,error:existingError}=await supabaseClient.from("purchase_orders").select("id,payment_proof_path").eq("user_id",currentUser.id).eq("status","pending").order("created_at",{ascending:false}).limit(1).maybeSingle();
+          if(existingError)throw existingError;
+          if(existingOrder?.payment_proof_path){
+            say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";button.disabled=true;return;
+          }
+          let orderId=existingOrder?.id;
+          if(!orderId){
+            const {data:order,error:orderError}=await supabaseClient.from("purchase_orders").insert({user_id:currentUser.id,workspace_id:null,amount:159,currency:"THB",status:"pending",payment_proof_path:null}).select("id").single();
+            if(orderError)throw orderError;
+            orderId=order.id;
+          }
+          pendingPaymentSubmission={userId:currentUser.id,orderId,file:selectedFile,uploaded:false,storagePath:null};
+        }
+        if(!pendingPaymentSubmission.uploaded){
+          const uploadFile=pendingPaymentSubmission.file||selectedFile;
+          if(!uploadFile)throw new Error(lang==="th"?"กรุณาเลือกไฟล์หลักฐานการโอนเงินอีกครั้ง":"Please select your payment proof file again.");
+          const safeName=uploadFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+          pendingPaymentSubmission.storagePath=currentUser.id+"/"+pendingPaymentSubmission.orderId+"/"+Date.now()+"-"+safeName;
+          const {error:uploadError}=await supabaseClient.storage.from("payment-proofs").upload(pendingPaymentSubmission.storagePath,uploadFile,{contentType:uploadFile.type,upsert:false});
+          if(uploadError)throw uploadError;
+          pendingPaymentSubmission.uploaded=true;
+        }
+        const {error:submitError}=await supabaseClient.rpc("submit_purchase_proof",{p_order_id:pendingPaymentSubmission.orderId,p_file_path:pendingPaymentSubmission.storagePath});
         if(submitError)throw submitError;
-        document.getElementById("paymentProof").value="";say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";
-      }catch(error){console.error("Payment submission error:",error);message.textContent=(lang==="th"?"ส่งหลักฐานไม่สำเร็จ: ":"Could not submit payment proof: ")+error.message;button.disabled=false;}
+        pendingPaymentSubmission=null;fileInput.value="";say("paymentSent");message.className="payment-message success";button.textContent=lang==="th"?"ส่งหลักฐานแล้ว":"Proof submitted";
+      }catch(error){
+        console.error("Payment submission error:",error);
+        message.textContent=(lang==="th"?"ส่งหลักฐานไม่สำเร็จ สามารถกดส่งอีกครั้งได้โดยไม่สร้างคำสั่งซื้อใหม่: ":"Could not submit payment proof. You can retry without creating another order: ")+error.message;
+        button.disabled=false;
+      }
     }
 
     async function loadWorkspace(user, requestedName = "My Wedding") {
