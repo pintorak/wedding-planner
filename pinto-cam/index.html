@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211e1b">
+<meta name="description" content="Pinto Cam — a disposable digital camera for wedding celebrations.">
+<title>Pinto Cam — Wedding Disposable Camera</title>
+<style>
+:root{color-scheme:dark;--ink:#211e1b;--panel:#302b26;--cream:#f1e6d6;--muted:#b9aa98;--gold:#c8a77a;--line:#51463b;--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font-family:Arial,'Noto Sans Thai',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{width:min(100%,520px);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:18px 18px calc(18px + var(--safe-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-family:Georgia,serif;letter-spacing:.2em;font-size:18px}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.13em;color:var(--muted);margin-top:4px}.lang{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--cream);padding:8px 12px;font-size:12px}
+.event{text-align:center;margin:26px 0 14px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}.event h1{font:normal 27px Georgia,serif;margin:8px 0 5px}.event p{margin:0;color:var(--muted);font-size:12px}
+.camera-shell{position:relative;background:#0d0d0c;border:7px solid #40372e;border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:58svh;min-height:340px;box-shadow:0 18px 50px #0008}
+#video,#still{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:none}#video.active{display:block}#still.active{display:block}
+.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(ellipse at center,#51483e,#171512 75%)}.camera-placeholder.hidden{display:none}.camera-placeholder .mark{font:48px Georgia,serif;color:var(--gold)}.camera-placeholder p{font-size:12px;color:var(--muted);line-height:1.7}
+.viewfinder{position:absolute;inset:12px;border:1px solid #ffffff70;border-radius:12px;pointer-events:none}.viewfinder:before,.viewfinder:after{content:"";position:absolute;width:18px;height:18px;border-color:#fff9;border-style:solid}.viewfinder:before{top:8px;left:8px;border-width:1px 0 0 1px}.viewfinder:after{right:8px;bottom:8px;border-width:0 1px 1px 0}
+.cam-meta{position:absolute;z-index:2;left:18px;right:18px;top:17px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.12em;text-shadow:0 1px 5px #000}.film-tag{border:1px solid #ffffff90;padding:5px 8px;border-radius:4px;background:#0004}.counter{font:20px Georgia,serif}.counter small{font:10px Arial,sans-serif;color:#fff9}
+.bottom-meta{position:absolute;z-index:2;bottom:17px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;font:10px Georgia,serif;letter-spacing:.1em;text-shadow:0 1px 5px #000}.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;z-index:5}.flash.burst{animation:burst .22s ease-out}@keyframes burst{0%{opacity:0}20%{opacity:.95}100%{opacity:0}}
+.filters{display:flex;gap:8px;overflow:auto;padding:14px 1px 4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{flex:1;min-width:68px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);padding:9px 7px;font-size:10px}.filter.active{border-color:var(--gold);color:var(--cream);background:#514334}.filter b{display:block;font:16px Georgia,serif;margin-bottom:4px;color:var(--cream)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:17px 4px 8px}.tool{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#302b26;color:var(--cream);display:grid;place-items:center;font-size:17px}.shutter{width:76px;height:76px;border-radius:50%;border:5px solid #a58a68;background:var(--cream);box-shadow:0 0 0 5px #514334;color:var(--ink);font-size:24px}.shutter:disabled{opacity:.35;cursor:not-allowed}.hint{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0 0}.notice{border:1px solid #80663f;background:#3a3024;color:#e8d8bf;border-radius:12px;padding:11px 13px;font-size:11px;line-height:1.6;margin-top:15px}.gallery{margin-top:18px}.gallery-head{display:flex;justify-content:space-between;align-items:center;font-size:12px}.thumbs{display:flex;gap:7px;overflow:auto;margin-top:10px}.thumbs img{width:58px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.start{border:1px solid var(--gold);background:var(--gold);color:#211e1b;border-radius:999px;padding:12px 18px;font-weight:bold}.permission{display:flex;justify-content:center;margin-top:16px}.hidden{display:none!important}.footer{margin-top:auto;text-align:center;color:#80766b;font-size:9px;letter-spacing:.12em;padding-top:24px}
+@media(min-height:800px){.event{margin-top:34px}.camera-shell{max-height:56svh}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">PINTO CAM<small>DISPOSABLE WEDDING CAMERA</small></div><button class="lang" id="langBtn" type="button">EN</button></header>
+<section class="event"><div class="eyebrow" id="eyebrow">A LITTLE MOMENT, KEPT FOREVER</div><h1 id="eventName">A &amp; B's Wedding</h1><p id="eventSub">Capture the day from your point of view.</p></section>
+<section class="camera-shell" aria-label="Camera viewfinder">
+<video id="video" autoplay playsinline muted></video><img id="still" alt="Captured photo preview">
+<div class="camera-placeholder" id="placeholder"><div><div class="mark">✳</div><p id="placeholderText">แตะปุ่มเปิดกล้อง<br>เพื่อเริ่มเก็บภาพความทรงจำ</p></div></div>
+<div class="viewfinder"></div><div class="cam-meta"><span class="film-tag" id="filmTag">COLOR 400</span><span class="counter"><span id="count">00</span><small> / 20</small></span></div>
+<div class="bottom-meta"><span>PINTO CAM • 35 MM</span><span id="dateStamp"></span></div><div class="flash" id="flash"></div>
+</section>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="none"><b>01</b><span data-th="ORIGINAL" data-en="ORIGINAL">ORIGINAL</span></button>
+<button class="filter" data-filter="warm"><b>02</b><span data-th="WARM" data-en="WARM">WARM</span></button>
+<button class="filter" data-filter="fade"><b>03</b><span data-th="FADED" data-en="FADED">FADED</span></button>
+<button class="filter" data-filter="mono"><b>04</b><span data-th="B&W" data-en="B&W">B&amp;W</span></button>
+<button class="filter" data-filter="vivid"><b>05</b><span data-th="VIVID" data-en="VIVID">VIVID</span></button>
+</div>
+<div class="controls">
+<button class="tool" id="switchBtn" type="button" aria-label="Switch camera">↻</button>
+<button class="shutter" id="shutter" type="button" aria-label="Take photo" disabled>●</button>
+<button class="tool" id="flashBtn" type="button" aria-label="Flash">⚡</button>
+</div>
+<div class="permission"><button class="start" id="startBtn" type="button">เปิดกล้อง / START CAMERA</button></div>
+<p class="hint" id="hint">ถ่ายได้สูงสุด 20 รูปต่ออุปกรณ์ในห้องนี้</p>
+<div class="notice" id="notice">โหมดทดลอง: กล้องและฟิลเตอร์ใช้งานได้ แต่ยังไม่ได้เชื่อมระบบอัปโหลดออนไลน์ รูปจะอยู่ในหน้านี้ชั่วคราวเท่านั้น</div>
+<section class="gallery"><div class="gallery-head"><span id="galleryTitle">ภาพที่ถ่ายแล้ว</span><span id="remaining">เหลือ 20 รูป</span></div><div class="thumbs" id="thumbs"></div></section>
+<footer class="footer">MADE WITH LOVE BY PINTO STUDIO</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let stream=null,facing='environment',selected='none',flashOn=true,photos=[],lang='th';
+const filters={none:'none',warm:'sepia(.22) saturate(1.18) contrast(1.04)',fade:'sepia(.28) saturate(.78) brightness(1.08) contrast(.88)',mono:'grayscale(1) contrast(1.08)',vivid:'saturate(1.35) contrast(1.08)'};
+const copy={th:{eyebrow:'เก็บช่วงเวลาเล็ก ๆ ไว้ตลอดไป',eventSub:'เก็บภาพวันนี้จากมุมมองของคุณ',placeholder:'แตะปุ่มเปิดกล้อง เพื่อเริ่มเก็บภาพความทรงจำ',start:'เปิดกล้อง',hint:'ถ่ายได้สูงสุด 20 รูปต่ออุปกรณ์ในห้องนี้',notice:'โหมดทดลอง: กล้องและฟิลเตอร์ใช้งานได้ แต่ยังไม่ได้เชื่อมระบบอัปโหลดออนไลน์ รูปจะอยู่ในหน้านี้ชั่วคราวเท่านั้น',gallery:'ภาพที่ถ่ายแล้ว',remaining:n=>'เหลือ '+n+' รูป',limit:'ถ่ายครบ 20 รูปแล้ว',cameraError:'เปิดกล้องไม่สำเร็จ กรุณาอนุญาตการใช้กล้องและเปิดผ่าน HTTPS',cameraOff:'กล้องยังไม่เปิด'},en:{eyebrow:'A LITTLE MOMENT, KEPT FOREVER',eventSub:'Capture the day from your point of view.',placeholder:'Tap START CAMERA to begin capturing memories.',start:'START CAMERA',hint:'Up to 20 photos per device in this room.',notice:'Prototype mode: camera and filters work, but online upload is not connected yet. Photos are temporary and will be lost when you leave this page.',gallery:'PHOTOS TAKEN',remaining:n=>n+' shots left',limit:'You have used all 20 shots.',cameraError:'Could not open camera. Allow camera access and use HTTPS.',cameraOff:'Camera is not on.'}};
+function updateText(){let c=copy[lang];$('eyebrow').textContent=c.eyebrow;$('eventSub').textContent=c.eventSub;$('placeholderText').textContent=c.placeholder;$('startBtn').textContent=c.start;$('hint').textContent=c.hint;$('notice').textContent=c.notice;$('galleryTitle').textContent=c.gallery;$('remaining').textContent=c.remaining(20-photos.length);$('langBtn').textContent=lang==='th'?'EN':'TH';document.documentElement.lang=lang;}
+function updateCount(){$('count').textContent=String(photos.length).padStart(2,'0');$('remaining').textContent=copy[lang].remaining(20-photos.length);$('shutter').disabled=!stream||photos.length>=20;if(photos.length>=20)$('hint').textContent=copy[lang].limit;else $('hint').textContent=copy[lang].hint;}
+function applyFilter(){let f=filters[selected];$('video').style.filter=f;$('still').style.filter=f;$('filmTag').textContent=({none:'COLOR 400',warm:'GOLD 200',fade:'VINTAGE 100',mono:'MONO 400',vivid:'COLOR 800'})[selected];document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===selected));}
+async function startCamera(){try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1600},height:{ideal:2000}}});$('video').srcObject=stream;$('video').classList.add('active');$('still').classList.remove('active');$('placeholder').classList.add('hidden');$('shutter').disabled=false;$('startBtn').classList.add('hidden');applyFilter();updateCount();}catch(e){alert(copy[lang].cameraError);}}
+function beep(){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.12);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.13);o.onended=()=>c.close();}catch(e){}}
+function takePhoto(){if(!stream||photos.length>=20)return;let v=$('video');if(!v.videoWidth)return;let canvas=document.createElement('canvas');canvas.width=v.videoWidth;canvas.height=v.videoHeight;let ctx=canvas.getContext('2d');if(facing==='user'){ctx.translate(canvas.width,0);ctx.scale(-1,1);}ctx.filter=filters[selected];ctx.drawImage(v,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.88);photos.push(data);$('still').src=data;$('still').classList.add('active');$('video').classList.remove('active');$('flash').classList.remove('burst');void $('flash').offsetWidth;if(flashOn)$('flash').classList.add('burst');beep();setTimeout(()=>{$('still').classList.remove('active');$('video').classList.add('active');},450);let img=document.createElement('img');img.src=data;img.alt='Photo '+photos.length;$('thumbs').prepend(img);updateCount();}
+$('startBtn').addEventListener('click',startCamera);$('shutter').addEventListener('click',takePhoto);$('switchBtn').addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';if(stream)startCamera();});$('flashBtn').addEventListener('click',()=>{flashOn=!flashOn;$('flashBtn').style.color=flashOn?'#f1e6d6':'#8c8175';$('flashBtn').textContent=flashOn?'⚡':'◌';});$('langBtn').addEventListener('click',()=>{lang=lang==='th'?'en':'th';updateText();updateCount();});document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;applyFilter();}));$('dateStamp').textContent=new Date().toLocaleDateString('en-GB').replaceAll('/','.');
+updateText();updateCount();applyFilter();
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
+</script>
+</body></html>
