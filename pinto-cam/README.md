@@ -27,8 +27,8 @@ A disposable-film-style wedding guest camera for Pinto Studio.
 - Quota RPC functions are executable only by `service_role`.
 
 ## Remaining before production
-- Couple sign-in and dashboard to create/edit/close events, view/download photos, and generate QR codes.
-- End-to-end browser test on iPhone and Android over HTTPS.
+- Couple dashboard added at `dashboard.html`: email/password sign-up and sign-in, create wedding rooms, open/close uploads, view guest photos through short-lived signed URLs, and generate/download QR codes. Couple actions are scoped by RLS and the gallery Edge Function verifies the signed-in owner.
+- End-to-end browser test on iPhone and Android over HTTPS, including email confirmation settings and signed photo downloads.
 - Retry UX for network interruption and stale reservations cleanup.
 - Add production deployment as a separate Cloudflare Pages project using this repository and the `pinto-cam-prototype` branch, with `pinto-cam` as the root directory. Do not change the existing Wedding Planner deployment.
 
