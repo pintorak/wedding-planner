@@ -1,25 +1,36 @@
-# Pinto Cam
+# Pinto Snap
 
-A wedding disposable-camera web app prototype for Pinto Studio.
+A disposable-film-style wedding guest camera for Pinto Studio.
 
-## Current prototype
-- Responsive mobile-first camera interface.
-- Uses the device camera through browser permission (HTTPS required).
-- Front/back camera switching.
-- Five live capture filters, flash overlay, shutter sound.
-- 20-shot counter for the current browser session.
-- Thai / English interface toggle.
+## Current implementation
+- Mobile-first camera UI with Thai and English.
+- Front/back camera switching, five capture filters, flash overlay, shutter sound, and date stamp.
+- Guest room is opened with a unique event URL: `?event=<event-uuid>`.
+- Guest device token is stored per event in browser local storage; only a hash is stored in Supabase.
+- Photos are captured as JPEG and uploaded immediately to a private Supabase Storage bucket using short-lived signed upload tokens.
+- Server-side reservation logic serializes quota checks and limits each registered browser device to 20 completed or active uploads per event. Expired/failed reservations can be released.
+- Supabase Edge Function: `pinto-snap-api`.
+- Storage bucket: `pinto-snap-photos` (private).
 
-## Important: prototype limitations
-This first milestone does **not** upload images to cloud storage yet. Captures are held temporarily in page memory and are lost when the page is closed or refreshed. The 20-shot counter is also client-side only and is not secure against clearing browser data or switching browsers/devices.
+## Supabase project
+- Project: `pinto-snap`
+- Region: `ap-southeast-1` (Singapore)
+- Project URL: `https://hzzfickquncldubnwcmd.supabase.co`
+- The browser uses only the publishable key. Secret keys remain inside the Edge Function runtime.
 
-## Production architecture (next milestone)
-- Supabase database: events, guest device sessions, photo records.
-- Supabase Storage: private event photo storage.
-- Server-side/RPC quota reservation to enforce 20 successful uploads per device per event.
-- Signed or authenticated upload flow; no service-role key in the browser.
-- Couple dashboard with event-owner authentication, gallery, download and event close controls.
-- QR codes point to a unique event URL.
+## Database
+- `snap_events`: wedding rooms and owner.
+- `snap_guest_devices`: per-event browser device token hashes.
+- `snap_photos`: completed photo records.
+- `snap_upload_reservations`: atomic quota reservations and upload state.
+- RLS is enabled. Owner policies scope event, device, photo, and reservation records to the authenticated event owner.
+- Quota RPC functions are executable only by `service_role`.
 
-## Deploy
-This project is intended to be deployed as a separate Cloudflare Pages project using this repository and the `pinto-cam-prototype` branch, with `pinto-cam` as the root directory. Do not change the existing Wedding Planner deployment.
+## Remaining before production
+- Couple sign-in and dashboard to create/edit/close events, view/download photos, and generate QR codes.
+- End-to-end browser test on iPhone and Android over HTTPS.
+- Retry UX for network interruption and stale reservations cleanup.
+- Add production deployment as a separate Cloudflare Pages project using this repository and the `pinto-cam-prototype` branch, with `pinto-cam` as the root directory. Do not change the existing Wedding Planner deployment.
+
+## Important limitation
+The guest camera upload flow and backend are connected, but couples do not yet have a dashboard to create an event or obtain its QR code. Do not share an event link with guests until the dashboard and end-to-end tests are complete.
