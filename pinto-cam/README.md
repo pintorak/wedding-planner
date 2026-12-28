@@ -8,7 +8,7 @@ A disposable-film-style wedding guest camera for Pinto Studio.
 - Guest room is opened with a unique event URL: `?event=<event-uuid>`.
 - Guest device token is stored per event in browser local storage; only a hash is stored in Supabase.
 - Photos are captured as JPEG and uploaded immediately to a private Supabase Storage bucket using short-lived signed upload tokens.
-- Server-side reservation logic serializes quota checks and limits each registered browser device to 20 completed or active uploads per event. Expired/failed reservations can be released.
+- Server-side reservation logic serializes quota checks and limits each browser token to 20 completed or active uploads per event. Expired/failed reservations can be released. This is not hardware-level identity: clearing site data or switching browsers creates a new token, so a strict physical-device limit would need a stronger guest identity or verification step.
 - Supabase Edge Function: `pinto-snap-api`.
 - Storage bucket: `pinto-snap-photos` (private).
 
