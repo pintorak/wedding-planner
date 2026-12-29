@@ -3000,7 +3000,7 @@ async function saveWeddingDate(){
   renderWeddingDate();
   if(dateValue){
    message.textContent=ui("dateSaved");
-   const schedule=weddingChecklistTemplate.map(task=>({title:task.title,days_before:task.daysBefore}));
+   const schedule=Array.from(new Map(weddingChecklistTemplate.map(task=>[task.title,{title:task.title,days_before:task.daysBefore}])).values());
    const {error:scheduleError}=await supabaseClient.rpc("reschedule_auto_wedding_checklist",{p_workspace_id:workspaceId,p_wedding_date:dateValue,p_schedule:schedule});
    if(scheduleError){
     message.textContent=ui("dateSavedUpdateFail")+scheduleError.message;
