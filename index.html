@@ -225,6 +225,21 @@
       z-index: 1;
     }
 
+    .art-note {
+      position: absolute;
+      right: 0;
+      bottom: 34px;
+      z-index: 2;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: .02em;
+      color: #51463b;
+      white-space: nowrap;
+    }
+
     .section-divider {
       max-width: 1100px;
       margin: 0 auto;
@@ -707,7 +722,11 @@
       }
 
       .art-note {
-        right: 0;
+        position: static;
+        transform: none;
+        margin-top: 14px;
+        align-self: center;
+        font-size: 22px;
       }
 
       .features-section {
